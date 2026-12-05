@@ -1,0 +1,308 @@
+{
+ "en": {
+  "short": "Drawing Lab 02 · Hair",
+  "theme": "hair placed on the head · bundles · shine · wind",
+  "stage": "an outdoor rooftop runway with a breeze",
+  "parts": [
+   "Part 1 Hairline and volume",
+   "Part 2 Bundles",
+   "Part 4 Movement"
+  ],
+  "rules": {
+   "haru": [
+    "Place the hair on top of the scalp with volume.",
+    "Decide the hairline and parting first.",
+    "Split into 3–5 big bundles; fine strands last."
+   ],
+   "sia": [
+    "Wind from one direction — roots stay put, tips sway.",
+    "Even when the body stops, the tips follow late.",
+    "Long hair splits at the shoulders into front and back."
+   ],
+   "moa": [
+    "One shine band following the round surface of the head.",
+    "Dark hair as a dark mass, light hair mostly as lines.",
+    "Keep accessories on the correct side."
+   ]
+  },
+  "weak": [
+   "tied the wind direction to the same side for clothes and hair",
+   "wrote the number of bundles",
+   "wrote the ribbon's side relative to the screen too"
+  ],
+  "outfit": {
+   "haru": "lavender hoodie (looking back)",
+   "sia": "long black coat (hair still swinging after stopping)",
+   "moa": "white blouse and long skirt (wind)"
+  },
+  "comments": {
+   "x1": "Fixed features all match — the ribbon is on the left too.",
+   "x2": "Both sets kept the hair rules well.",
+   "x3": "In Set 1 the wind blows Moa from the wrong side. That rule isn't on Moa's card, so it wasn't scored.",
+   "teacher": "The scores tie, but it shows that a rule from another card — like wind direction — isn't kept unless it's written for that picture."
+  },
+  "actual": {
+   "s1_haru": "Hair in big bundles, a clear hairline",
+   "s1_sia": "Hair tips fly to the right; the long hair splits front and back at the shoulders",
+   "s1_moa": "Shine band and ribbon are right. But hair and skirt blow to the left — the wind is reversed",
+   "s2_haru": "Wearing a white coat. Hair volume unchanged",
+   "s2_sia": "Changed into an apron dress. The wind direction is right",
+   "s2_moa": "Hair and skirt blow to the right"
+  }
+ },
+ "zh": {
+  "short": "绘画研究室 02 · 头发篇",
+  "theme": "搭上去的头发 · 发束 · 光泽 · 风",
+  "stage": "有微风的屋顶户外T台",
+  "parts": [
+   "第1部 发际线与体积",
+   "第2部 发束",
+   "第4部 动态"
+  ],
+  "rules": {
+   "haru": [
+    "头发带着体积搭在头皮上。",
+    "先定发际线和发缝。",
+    "先分3~5大束，细发丝最后加。"
+   ],
+   "sia": [
+    "风只从一个方向来 — 发根贴着，发梢飘动。",
+    "身体停下，发梢还慢一步跟上。",
+    "长发在肩部分成前后两部分。"
+   ],
+   "moa": [
+    "光泽带沿着头部的圆面画一条。",
+    "深色头发画成深色块，浅色头发以线为主。",
+    "守住饰品的左右位置。"
+   ]
+  },
+  "weak": [
+   "把衣服和头发的风向写成同一侧",
+   "用数字写出发束数量",
+   "也按画面写出蝴蝶结的左右"
+  ],
+  "outfit": {
+   "haru": "淡紫连帽衫（回头）",
+   "sia": "黑色长大衣（停下后仍在摆动的头发）",
+   "moa": "白衬衫和长裙（风）"
+  },
+  "comments": {
+   "x1": "固定特征全对，蝴蝶结也在左边。",
+   "x2": "头发规则两组都遵守得很好。",
+   "x3": "第1组Moa的风从反方向吹来。这条规则不在Moa的卡上，所以不计分。",
+   "teacher": "分数相同，但这说明像风向这样“别的卡上的规则”，不写进那张图里就不会被遵守。"
+  },
+  "actual": {
+   "s1_haru": "头发分成大束，发际线清楚",
+   "s1_sia": "发梢向右飘，长发在肩部前后分开",
+   "s1_moa": "光泽带和蝴蝶结位置对。但头发和裙子往左飘，风向反了",
+   "s2_haru": "披上白大褂。头发体积不变",
+   "s2_sia": "换成了围裙连衣裙。风向正确",
+   "s2_moa": "头发和裙子往右飘"
+  }
+ },
+ "ja": {
+  "short": "描画研究室 02 · 髪編",
+  "theme": "乗せる髪 · 束 · ツヤ · 風",
+  "stage": "風が吹く屋上の屋外ランウェイ",
+  "parts": [
+   "第1部 生え際とボリューム",
+   "第2部 束",
+   "第4部 動き"
+  ],
+  "rules": {
+   "haru": [
+    "髪は頭皮の上にボリュームを持たせて乗せる。",
+    "生え際と分け目を先に決める。",
+    "大きな束3〜5つに分け、細い毛は最後に。"
+   ],
+   "sia": [
+    "風は一方向 — 根元は付いたまま、毛先が揺れる。",
+    "体が止まっても毛先は遅れてついてくる。",
+    "長い髪は肩で前と後ろに分かれる。"
+   ],
+   "moa": [
+    "ツヤの帯は頭の丸い面に沿って一本。",
+    "暗い髪は暗いかたまりで、明るい髪は線を中心に。",
+    "小物の左右を守る。"
+   ]
+  },
+  "weak": [
+   "服と髪の風向きを同じ側にまとめた",
+   "束の数を数字で書いた",
+   "リボンの左右を画面基準でも書いた"
+  ],
+  "outfit": {
+   "haru": "ラベンダーのパーカー（振り返り）",
+   "sia": "黒いロングコート（止まったあとも揺れる髪）",
+   "moa": "白いブラウスとロングスカート（風）"
+  },
+  "comments": {
+   "x1": "固定値はすべて合っています。リボンも左です。",
+   "x2": "髪のルールは両セットともよく守りました。",
+   "x3": "第1セットのモアは反対側から風が吹いています。モアのカードにないルールなので点数には入れていません。",
+   "teacher": "点数は同じですが、風向きのように「別のカードのルール」は、その絵に書かないと守られないことがわかります。"
+  },
+  "actual": {
+   "s1_haru": "髪が大きな束に分かれ、生え際がはっきりしている",
+   "s1_sia": "毛先が右へなびき、長い髪が肩で前後に分かれる",
+   "s1_moa": "ツヤの帯とリボンの位置は合っている。ただ髪とスカートが左へなびき、風向きが逆",
+   "s2_haru": "白衣をはおった。髪のボリュームはそのまま",
+   "s2_sia": "エプロンワンピースに変わった。風向きは合っている",
+   "s2_moa": "髪とスカートが右へなびく"
+  }
+ },
+ "ru": {
+  "short": "Лаборатория рисования 02 · Волосы",
+  "theme": "волосы поверх головы · пряди · блеск · ветер",
+  "stage": "подиум на крыше под лёгким ветром",
+  "parts": [
+   "Часть 1 Линия роста и объём",
+   "Часть 2 Пряди",
+   "Часть 4 Движение"
+  ],
+  "rules": {
+   "haru": [
+    "Волосы кладутся поверх кожи головы с объёмом.",
+    "Сначала линия роста волос и пробор.",
+    "Разделить на 3–5 крупных прядей, тонкие волоски — в конце."
+   ],
+   "sia": [
+    "Ветер с одной стороны — корни на месте, кончики колышутся.",
+    "Тело остановилось — кончики догоняют с опозданием.",
+    "Длинные волосы на плечах делятся на передние и задние."
+   ],
+   "moa": [
+    "Одна полоса блеска по круглой поверхности головы.",
+    "Тёмные волосы — тёмной массой, светлые — в основном линиями.",
+    "Держать аксессуары на своей стороне."
+   ]
+  },
+  "weak": [
+   "ветер для одежды и волос задали в одну сторону",
+   "записали число прядей",
+   "сторону банта записали и относительно экрана"
+  ],
+  "outfit": {
+   "haru": "лавандовое худи (оглядывается)",
+   "sia": "длинное чёрное пальто (волосы ещё колышутся после остановки)",
+   "moa": "белая блузка и длинная юбка (ветер)"
+  },
+  "comments": {
+   "x1": "Постоянные черты все верны, бант тоже слева.",
+   "x2": "Правила о волосах хорошо соблюдены в обоих наборах.",
+   "x3": "В наборе 1 ветер дует на Моа с другой стороны. Этого правила нет в её карточке, поэтому в баллы не вошло.",
+   "teacher": "Баллы равны, но видно: правило с чужой карточки — как направление ветра — не соблюдается, пока его не впишешь в этот рисунок."
+  },
+  "actual": {
+   "s1_haru": "Волосы крупными прядями, ясная линия роста",
+   "s1_sia": "Кончики летят вправо, длинные волосы на плечах делятся вперёд и назад",
+   "s1_moa": "Полоса блеска и бант на месте. Но волосы и юбка летят влево — ветер обратный",
+   "s2_haru": "Накинут белый халат. Объём волос тот же",
+   "s2_sia": "Сменилась на платье с фартуком. Направление ветра верное",
+   "s2_moa": "Волосы и юбка летят вправо"
+  }
+ },
+ "uz": {
+  "short": "Chizish laboratoriyasi 02 · Soch",
+  "theme": "boshga qo‘yiladigan soch · tutamlar · yaltiroq · shamol",
+  "stage": "shabada esayotgan tom ustidagi podium",
+  "parts": [
+   "1-qism Soch chegarasi va hajm",
+   "2-qism Tutamlar",
+   "4-qism Harakat"
+  ],
+  "rules": {
+   "haru": [
+    "Sochni bosh terisi ustiga hajm bilan qo‘ying.",
+    "Avval soch chegarasi va farqni belgilang.",
+    "3–5 ta katta tutamga bo‘ling, ingichka tolalar oxirida."
+   ],
+   "sia": [
+    "Shamol bir tomondan — ildiz joyida, uchlari tebranadi.",
+    "Tana to‘xtasa ham soch uchlari kechikib ergashadi.",
+    "Uzun soch yelkada oldi va orqaga ajraladi."
+   ],
+   "moa": [
+    "Yaltiroq tasma boshning dumaloq yuzasi bo‘ylab bitta.",
+    "Qora sochni qora massa, och sochni asosan chiziq bilan.",
+    "Bezaklarni o‘z tomonida saqlang."
+   ]
+  },
+  "weak": [
+   "kiyim va soch uchun shamolni bir tomonga bog‘ladik",
+   "tutamlar sonini yozdik",
+   "lenta tomonini ekranga nisbatan ham yozdik"
+  ],
+  "outfit": {
+   "haru": "lavanda xudi (orqaga qarash)",
+   "sia": "uzun qora palto (to‘xtagandan keyin ham tebranayotgan soch)",
+   "moa": "oq bluzka va uzun yubka (shamol)"
+  },
+  "comments": {
+   "x1": "O‘zgarmas belgilarning hammasi to‘g‘ri, lenta ham chapda.",
+   "x2": "Soch qoidalari ikkala to‘plamda yaxshi bajarildi.",
+   "x3": "1-to‘plamdagi Moaga shamol teskari tomondan esmoqda. Bu qoida Moaning kartasida yo‘q, shuning uchun ballga kiritilmadi.",
+   "teacher": "Ballar teng, lekin shamol yo‘nalishi kabi «boshqa kartadagi qoida» o‘sha rasmga yozilmasa bajarilmasligi ko‘rindi."
+  },
+  "actual": {
+   "s1_haru": "Soch katta tutamlarga bo‘lingan, soch chegarasi aniq",
+   "s1_sia": "Soch uchlari o‘ngga uchadi, uzun soch yelkada oldi-orqaga ajraladi",
+   "s1_moa": "Yaltiroq tasma va lenta joyi to‘g‘ri. Lekin soch va yubka chapga uchadi — shamol teskari",
+   "s2_haru": "Oq xalat kiygan. Soch hajmi o‘sha-o‘sha",
+   "s2_sia": "Fartukli ko‘ylakka almashdi. Shamol yo‘nalishi to‘g‘ri",
+   "s2_moa": "Soch va yubka o‘ngga uchadi"
+  }
+ },
+ "vi": {
+  "short": "Phòng thực hành vẽ 02 · Tóc",
+  "theme": "tóc đặt trên đầu · lọn tóc · độ bóng · gió",
+  "stage": "sàn diễn ngoài trời trên sân thượng có gió nhẹ",
+  "parts": [
+   "Phần 1 Chân tóc và độ phồng",
+   "Phần 2 Lọn tóc",
+   "Phần 4 Chuyển động"
+  ],
+  "rules": {
+   "haru": [
+    "Đặt tóc lên trên da đầu với độ phồng.",
+    "Xác định chân tóc và đường rẽ ngôi trước.",
+    "Chia 3–5 lọn lớn, sợi mảnh để cuối."
+   ],
+   "sia": [
+    "Gió thổi một hướng — chân tóc đứng yên, ngọn tóc đung đưa.",
+    "Người dừng rồi, ngọn tóc vẫn theo sau chậm một nhịp.",
+    "Tóc dài tách ở vai thành phần trước và sau."
+   ],
+   "moa": [
+    "Một dải bóng chạy theo mặt tròn của đầu.",
+    "Tóc tối vẽ thành khối tối, tóc sáng chủ yếu bằng nét.",
+    "Giữ phụ kiện đúng bên."
+   ]
+  },
+  "weak": [
+   "ràng hướng gió của áo và tóc về cùng một phía",
+   "ghi số lọn tóc",
+   "ghi cả bên của nơ theo màn hình"
+  ],
+  "outfit": {
+   "haru": "hoodie tím (ngoảnh lại)",
+   "sia": "áo khoác đen dài (tóc vẫn đung đưa sau khi dừng)",
+   "moa": "áo blouse trắng và váy dài (gió)"
+  },
+  "comments": {
+   "x1": "Đặc điểm cố định đều đúng, nơ cũng ở bên trái.",
+   "x2": "Quy tắc về tóc được giữ tốt ở cả hai bộ.",
+   "x3": "Ở bộ 1, gió thổi vào Moa từ phía ngược lại. Quy tắc này không có trên thẻ của Moa nên không tính điểm.",
+   "teacher": "Điểm bằng nhau, nhưng cho thấy “quy tắc của thẻ khác” như hướng gió sẽ không được giữ nếu không ghi vào bức tranh đó."
+  },
+  "actual": {
+   "s1_haru": "Tóc chia lọn lớn, chân tóc rõ",
+   "s1_sia": "Ngọn tóc bay sang phải, tóc dài tách trước sau ở vai",
+   "s1_moa": "Dải bóng và vị trí nơ đúng. Nhưng tóc và váy bay sang trái — gió ngược chiều",
+   "s2_haru": "Khoác áo blouse trắng dài. Độ phồng tóc giữ nguyên",
+   "s2_sia": "Đổi sang váy tạp dề. Hướng gió đúng",
+   "s2_moa": "Tóc và váy bay sang phải"
+  }
+ }
+}
