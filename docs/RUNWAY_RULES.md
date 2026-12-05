@@ -1,4 +1,4 @@
-# 런웨이 — AI에게 건네는 드로잉 규칙 v1.0
+# 런웨이 — AI에게 건네는 드로잉 규칙 v1.1
 
 > 그리기 연구실 02 · 머리카락 편 · 1관 마지막 장. 페이지: https://adminmrobo.github.io/drawing_lab_02/runway.html
 
@@ -27,7 +27,7 @@
    1세트: `3-5 big bundles first, strands last.`  
    2세트: `Divide the hair into 3-5 large bundles first, then add a few fine strands only at the edges.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.
@@ -61,7 +61,7 @@ Not resembling any real person or famous character; no text, numbers or logos in
    1세트: `Long hair splits at the shoulders.`  
    2세트: `Her long black hair splits at the shoulders: some bundles fall in front, the rest falls behind, never one flat sheet.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.
@@ -95,7 +95,7 @@ Not resembling any real person or famous character; no text, numbers or logos in
    1세트: `Keep accessories on the correct side.`  
    2세트: `Moa's white ribbon stays over her LEFT ear (viewer's right); headband on top.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.

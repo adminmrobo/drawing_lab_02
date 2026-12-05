@@ -1,6 +1,6 @@
 {
  "title": "런웨이 — AI에게 건네는 드로잉 규칙 · 그리기 연구실 02 · 머리카락 편",
- "version": "1.0",
+ "version": "1.1",
  "source": "https://adminmrobo.github.io/drawing_lab_02/runway.html",
  "baseline": [
   {
@@ -45,7 +45,7 @@
      "en_reinforced": "Divide the hair into 3-5 large bundles first, then add a few fine strands only at the edges."
     }
    ],
-   "final": "s2 (후보)",
+   "final": "s2",
    "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (an outdoor rooftop runway with a gentle breeze), soft daylight, a few audience silhouettes far in the background. Framing: full body, hair clearly visible.\nCharacter: Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes.\nOutfit: lavender hoodie and denim skirt below the knee.\nPose: walking, turning her head toward the camera.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. Hair sits on top of the skull with clear volume above the scalp; the head shape under the hair stays round.\n2. Set the hairline and the parting first; bangs grow from the hairline, not from the forehead.\n3. Divide the hair into 3-5 large bundles first, then add a few fine strands only at the edges.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
   },
   "sia": {
@@ -72,7 +72,7 @@
      "en_reinforced": "Her long black hair splits at the shoulders: some bundles fall in front, the rest falls behind, never one flat sheet."
     }
    ],
-   "final": "s2 (후보)",
+   "final": "s2",
    "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (an outdoor rooftop runway with a gentle breeze), soft daylight, a few audience silhouettes far in the background. Framing: full body, hair clearly visible.\nCharacter: Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings.\nOutfit: long black coat over a gray dress.\nPose: stopping suddenly at the end of the runway, long hair still swinging forward.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. Wind from the left only: hair roots stay on the scalp, tips fly to the right; coat hem and hair move the same way.\n2. She has just stopped: the body is still, but the hair tips are still swinging forward past the shoulders.\n3. Her long black hair splits at the shoulders: some bundles fall in front, the rest falls behind, never one flat sheet.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
   },
   "moa": {
@@ -99,10 +99,69 @@
      "en_reinforced": "Moa's white ribbon stays over her LEFT ear (viewer's right); headband on top."
     }
    ],
-   "final": "s2 (후보)",
+   "final": "s2",
    "final_prompt": "Illustration, vertical 2:3.\nAnime style illustration, clean line art, soft cel shading, bright colors.\nScene: a bright white fashion runway inside a research lab (an outdoor rooftop runway with a gentle breeze), soft daylight, a few audience silhouettes far in the background. Framing: full body, hair clearly visible.\nCharacter: Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer's right), amber eyes.\nOutfit: white blouse and long sage skirt.\nPose: walking against a wind from the left.\nPRIORITY DRAWING RULES — follow each one exactly:\n1. One shine band that curves around the round shape of the head, broken by the bundles, at the same height on both sides.\n2. Dark hair is painted as a dark mass with a highlight band; light hair is drawn mostly with lines and soft shading.\n3. Moa's white ribbon stays over her LEFT ear (viewer's right); headband on top.\nBefore finishing, check rules 1-3 one by one, then check the character's fixed features listed above.\nAll characters are adult women in their twenties, adult proportions of about 7 heads tall.\nNo nudity, no underwear, no see-through clothing, no emphasis on specific body parts.\nNo school uniforms or school clothing; skirts at knee length or longer.\nNot resembling any real person or famous character; no text, numbers or logos in the image."
   }
  },
- "judging": {},
+ "judging": {
+  "s1": {
+   "haru": {
+    "rules": [
+     "o",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   },
+   "sia": {
+    "rules": [
+     "o",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   },
+   "moa": {
+    "rules": [
+     "o",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   }
+  },
+  "s2": {
+   "haru": {
+    "rules": [
+     "o",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   },
+   "sia": {
+    "rules": [
+     "o",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   },
+   "moa": {
+    "rules": [
+     "o",
+     "o",
+     "o"
+    ],
+    "fixed": "o",
+    "base": "o"
+   }
+  }
+ },
  "note": "규칙 속 숫자는 예시값입니다."
 }
