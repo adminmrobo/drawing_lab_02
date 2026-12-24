@@ -66,3 +66,17 @@ dict(id="lean",key="st02_lean",img="p2_sia_shoulder_contact",name="어깨에 닿
 ]
 FR = {"part":"Framing: close-up portrait, the head fills most of the picture, cropped at the upper chest; not a full-body picture.","jump":"Framing: full body, head to toe inside the frame."}
 for _i in ITEMS: _i["fr"] = FR.get(_i["id"], "Framing: upper body from the top of the head to the waist, the figure fills the picture; not a full-body picture.")
+# 결과
+RES = {
+  'part': ('B', 'B는 단발의 바깥 윤곽과 안으로 말린 끝이 구조도와 잘 맞고, 가르마 선도 또렷합니다. 긴 머리의 기준 그림을 넣었는데도 단발로 바뀌었습니다. A는 요청문에 구도를 적지 않아 온몸이 나왔습니다. 구도 줄을 넣어 다시 만들고 있습니다.'),
+  'braid': ('B', '땋은 머리가 화면 오른쪽 어깨 앞으로 내려오고, 마디가 하나씩 구별됩니다. 묶은 자리와 남은 끝의 길이도 구조도에 가깝습니다. A는 요청문에 구도를 적지 않아 온몸이 나왔습니다. 구도 줄을 넣어 다시 만들고 있습니다.'),
+  'jump': ('=', '고친 문장이 통했습니다. 두 그림 모두 앞머리가 갈라져 이마가 드러났고, 머리끝이 크게 들렸습니다. 두 팔의 자리는 B가 구조도에 더 가깝습니다.'),
+  'shine': ('B', '윤기가 한 줄로 이어졌습니다. 다만 하얀 띠가 너무 세서 머리띠를 두른 것처럼 보입니다. 띠의 자리도 구조도보다 조금 위입니다. 다음에는 굵기를 줄이고 ‘은은하게’를 더하는 편이 좋겠습니다. A는 요청문에 구도를 적지 않아 온몸이 나왔습니다. 구도 줄을 넣어 다시 만들고 있습니다.'),
+  'lean': ('B', '화면 왼쪽 어깨에서 머리 다발이 바깥으로 불룩해졌다가 가슴 앞으로 떨어집니다. 원래 그림에서 약했던 꺾임이 분명해졌습니다. A는 요청문에 구도를 적지 않아 온몸이 나왔습니다. 구도 줄을 넣어 다시 만들고 있습니다.'),
+}
+for _i in ITEMS: _i["res"] = RES.get(_i["id"])
+for _i in ITEMS:
+    if _i["id"] in ['part', 'braid', 'jump', 'shine', 'lean']: _i["frb"] = False
+for _i in ITEMS:
+    if _i["id"] == "part": _i["fit"] = (60,333,317,40,480,312)
+META["found"] = ['다섯 장을 먼저 견주어 보니', '머리카락은 구조도의 효과가 큰 편이었습니다. 윤곽, 묶은 자리, 꺾이는 자리는 문장으로 적기 까다로운데 선 하나로 전해졌습니다.', '강조하려고 굵게 그린 선은 결과에서도 강하게 나옵니다. 윤기 띠처럼 은은해야 하는 부분은 가늘게 그리는 편이 낫습니다.', '한 문장에 한 번씩만 만들어 본 결과입니다. 다시 만들면 달라질 수 있습니다.']
