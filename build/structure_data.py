@@ -64,3 +64,5 @@ dict(id="lean",key="st02_lean",img="p2_sia_shoulder_contact",name="어깨에 닿
  fix=("다발이 어깨에 얹힌 느낌이 약하고 거의 곧게 흘러내립니다.","The lock clearly bulges and bends where it touches the shoulder, with a small shadow under it."),
  to="하루로 옮기기",who=HARU+HD,ref="haru_anime_base.png",why="굵은 자주색 선이 있는 자리에서 머리카락이 꺾이는지 봅니다."),
 ]
+FR = {"part":"Framing: close-up portrait, the head fills most of the picture, cropped at the upper chest; not a full-body picture.","jump":"Framing: full body, head to toe inside the frame."}
+for _i in ITEMS: _i["fr"] = FR.get(_i["id"], "Framing: upper body from the top of the head to the waist, the figure fills the picture; not a full-body picture.")
