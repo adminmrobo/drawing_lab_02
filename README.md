@@ -69,6 +69,8 @@
 ## 원리와 출처
 1~4부의 원리는 スタジオ・ハードデラックス 『デジタルツールで描く！感情があふれ出るキャラの表情の描き方』(マイナビ, 2015) 4장 특별편 「髪の描き方」 p.135~158을 참고했습니다. 수식·기법 출처(ITU-R BT.601, Marschner 외 2003, Kajiya·Kay 1989, Jakobsen 2001, RePaint 2022, 잠재 확산 모델 2022)는 각 페이지 바닥글에 있습니다.
 
+- 인형으로 직접 돌려 보기: 1·2·3·4부 끝에 그 부의 자세나 표정을 한 일곱 인형을 두고 [캐릭터 엔진](https://adminmrobo.github.io/drawing_lab_engine_part01/)의 같은 장면으로 연결합니다(한국어판). 자료 `build/dolls.json`, 그림 `assets/dolls/`, 넣는 코드 `build/add_dolls.py`
+
 ## 빌드와 점검
 ```
 python3 build/build.py           # 페이지 + panels.js

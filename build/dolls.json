@@ -1,0 +1,222 @@
+{
+ "01_hair_frame.html": {
+  "see": "옆에서 본 구조 보기입니다. 머리카락과 얼굴이 다른 색으로 나뉘어, 머리카락의 두께가 드러납니다.",
+  "try": "보기를 옷으로 바꾸고 옆 회전을 움직여, 머리카락의 두께를 여러 방향에서 보세요.",
+  "d": [
+   {
+    "n": "하루",
+    "f": "01_hair_frame_haru.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJoYXJ1Iiwic2MiOm51bGwsImxuIjowLCJmIjp7fSwidG9wIjoidGVlIiwiYm90Ijoic2hvcnRzIiwib3V0ZXIiOiIiLCJzY2FyZiI6ZmFsc2UsInNob2VzIjoiZm9vdCIsImZpdCI6MCwibGVuIjowLCJjb2wiOnsidG9wIjoiI2M4YzZkNCIsImJvdCI6IiM2MDYxNmEiLCJvdXRlciI6IiNmN2Y4ZmIiLCJzY2FyZiI6IiMzYTNiNDYiLCJzaG9lcyI6IiNiOWEzZGMiLCJ0aWUiOiIjOGQyYjNiIn0sImhhaXIiOiJoYWlyTCIsImJhbmQiOnRydWUsInJpYmJvbiI6dHJ1ZSwidGllIjp0cnVlLCJkcm9wIjp0cnVlLCJhcHJvbiI6dHJ1ZSwicGVuY2lsIjp0cnVlLCJib3ciOnRydWUsImJlcmV0Ijp0cnVlLCJnbGFzcyI6dHJ1ZSwicG9zZSI6InN0YW5kIiwiY2FtIjp7InlhdyI6OTAsInBpdGNoIjowLCJkaXN0IjoxLjIsInJvbGwiOjAsInNob3QiOiJmYWNlIn0sIm1vZGUiOjEsIm9uZSI6dHJ1ZSwiY21wIjoic29sbyIsInRhYiI6InBvc2UiLCJtdiI6LTEsImV4IjpudWxsLCJwdyI6MTAwLCJvd24iOmZhbHNlfQ",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "모아",
+    "f": "01_hair_frame_moa.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJtb2EiLCJzYyI6bnVsbCwibG4iOjAsImYiOnt9LCJ0b3AiOiJtYWlkIiwiYm90Ijoic2hvcnRzIiwib3V0ZXIiOiJjYXJkaWdhbiIsInNjYXJmIjpmYWxzZSwic2hvZXMiOiJsb2FmZXJzIiwiZml0IjowLCJsZW4iOjAsImNvbCI6eyJ0b3AiOiIjZmJmYWY4IiwiYm90IjoiIzhmOGE5YyIsIm91dGVyIjoiI2NmOWQ2MiIsInNjYXJmIjoiIzNhM2I0NiIsInNob2VzIjoiIzZkM2YyYyIsInRpZSI6IiM4ZDJiM2IifSwiaGFpciI6ImhhaXJMIiwiYmFuZCI6dHJ1ZSwicmliYm9uIjp0cnVlLCJ0aWUiOnRydWUsImRyb3AiOnRydWUsImFwcm9uIjp0cnVlLCJwZW5jaWwiOnRydWUsImJvdyI6dHJ1ZSwiYmVyZXQiOnRydWUsImdsYXNzIjp0cnVlLCJwb3NlIjoic3RhbmQiLCJjYW0iOnsieWF3Ijo5MCwicGl0Y2giOjAsImRpc3QiOjEuMiwicm9sbCI6MCwic2hvdCI6ImZhY2UifSwibW9kZSI6MSwib25lIjp0cnVlLCJjbXAiOiJzb2xvIiwidGFiIjoicG9zZSIsIm12IjotMSwiZXgiOm51bGwsInB3IjoxMDAsIm93biI6ZmFsc2V9",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "시아",
+    "f": "01_hair_frame_sia.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJzaWEiLCJzYyI6bnVsbCwibG4iOjAsImYiOnt9LCJ0b3AiOiJtYWlkYiIsImJvdCI6InNob3J0cyIsIm91dGVyIjoiIiwic2NhcmYiOmZhbHNlLCJzaG9lcyI6ImxvYWZlcnMiLCJmaXQiOjAsImxlbiI6MCwiY29sIjp7InRvcCI6IiMzNDMxM2IiLCJib3QiOiIjOGY4YTljIiwib3V0ZXIiOiIjZjdmOGZiIiwic2NhcmYiOiIjM2EzYjQ2Iiwic2hvZXMiOiIjMmMyYTMzIiwidGllIjoiIzg1ODI4ZSJ9LCJoYWlyIjoiaGFpckwiLCJiYW5kIjp0cnVlLCJyaWJib24iOnRydWUsInRpZSI6dHJ1ZSwiZHJvcCI6dHJ1ZSwiYXByb24iOnRydWUsInBlbmNpbCI6dHJ1ZSwiYm93Ijp0cnVlLCJiZXJldCI6dHJ1ZSwiZ2xhc3MiOnRydWUsInBvc2UiOiJzdGFuZCIsImNhbSI6eyJ5YXciOjkwLCJwaXRjaCI6MCwiZGlzdCI6MS4yLCJyb2xsIjowLCJzaG90IjoiZmFjZSJ9LCJtb2RlIjoxLCJvbmUiOnRydWUsImNtcCI6InNvbG8iLCJ0YWIiOiJwb3NlIiwibXYiOi0xLCJleCI6bnVsbCwicHciOjEwMCwib3duIjpmYWxzZX0",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "작화선생",
+    "f": "01_hair_frame_teacher.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJ0ZWFjaGVyIiwic2MiOm51bGwsImxuIjowLCJmIjp7fSwidG9wIjoic2hpcnQiLCJib3QiOiJzbGFja3MiLCJvdXRlciI6IiIsInNjYXJmIjpmYWxzZSwic2hvZXMiOiJsb2FmZXJzIiwiZml0IjowLCJsZW4iOjAsImNvbCI6eyJ0b3AiOiIjOTc5MDhmIiwiYm90IjoiIzMzMzQzZiIsIm91dGVyIjoiI2Y3ZjhmYiIsInNjYXJmIjoiIzNhM2I0NiIsInNob2VzIjoiIzJjMmEzMyIsInRpZSI6IiM4ZDJiM2IifSwiaGFpciI6ImhhaXJMIiwiYmFuZCI6dHJ1ZSwicmliYm9uIjp0cnVlLCJ0aWUiOnRydWUsImRyb3AiOnRydWUsImFwcm9uIjp0cnVlLCJwZW5jaWwiOnRydWUsImJvdyI6dHJ1ZSwiYmVyZXQiOnRydWUsImdsYXNzIjp0cnVlLCJwb3NlIjoic3RhbmQiLCJjYW0iOnsieWF3Ijo5MCwicGl0Y2giOjAsImRpc3QiOjEuMiwicm9sbCI6MCwic2hvdCI6ImZhY2UifSwibW9kZSI6MSwib25lIjp0cnVlLCJjbXAiOiJzb2xvIiwidGFiIjoicG9zZSIsIm12IjotMSwiZXgiOm51bGwsInB3IjoxMDAsIm93biI6ZmFsc2V9",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "X1",
+    "f": "01_hair_frame_x1.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJ4MSIsInNjIjpudWxsLCJsbiI6MCwiZiI6e30sInRvcCI6InN1aXQiLCJib3QiOiJzaG9ydHMiLCJvdXRlciI6IiIsInNjYXJmIjpmYWxzZSwic2hvZXMiOiJmb290IiwiZml0IjowLCJsZW4iOjAsImNvbCI6eyJ0b3AiOiIjMzgzYjYwIiwiYm90IjoiIzNjM2Y1MiIsIm91dGVyIjoiI2Y3ZjhmYiIsInNjYXJmIjoiIzNhM2I0NiIsInNob2VzIjoiI2U5ZTllZiIsInRpZSI6IiM4ZDJiM2IifSwiaGFpciI6ImhhaXJMIiwiYmFuZCI6dHJ1ZSwicmliYm9uIjp0cnVlLCJ0aWUiOnRydWUsImRyb3AiOnRydWUsImFwcm9uIjp0cnVlLCJwZW5jaWwiOnRydWUsImJvdyI6dHJ1ZSwiYmVyZXQiOnRydWUsImdsYXNzIjp0cnVlLCJwb3NlIjoic3RhbmQiLCJjYW0iOnsieWF3Ijo5MCwicGl0Y2giOjAsImRpc3QiOjEuMiwicm9sbCI6MCwic2hvdCI6ImZhY2UifSwibW9kZSI6MSwib25lIjp0cnVlLCJjbXAiOiJzb2xvIiwidGFiIjoicG9zZSIsIm12IjotMSwiZXgiOm51bGwsInB3IjoxMDAsIm93biI6ZmFsc2V9",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "X2",
+    "f": "01_hair_frame_x2.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJ4MiIsInNjIjpudWxsLCJsbiI6MCwiZiI6e30sInRvcCI6InN1aXQiLCJib3QiOiJzaG9ydHMiLCJvdXRlciI6IiIsInNjYXJmIjpmYWxzZSwic2hvZXMiOiJmb290IiwiZml0IjowLCJsZW4iOjAsImNvbCI6eyJ0b3AiOiIjMzgzYjYwIiwiYm90IjoiIzNjM2Y1MiIsIm91dGVyIjoiI2Y3ZjhmYiIsInNjYXJmIjoiIzNhM2I0NiIsInNob2VzIjoiI2U5ZTllZiIsInRpZSI6IiM4ZDJiM2IifSwiaGFpciI6ImhhaXJMIiwiYmFuZCI6dHJ1ZSwicmliYm9uIjp0cnVlLCJ0aWUiOnRydWUsImRyb3AiOnRydWUsImFwcm9uIjp0cnVlLCJwZW5jaWwiOnRydWUsImJvdyI6dHJ1ZSwiYmVyZXQiOnRydWUsImdsYXNzIjp0cnVlLCJwb3NlIjoic3RhbmQiLCJjYW0iOnsieWF3Ijo5MCwicGl0Y2giOjAsImRpc3QiOjEuMiwicm9sbCI6MCwic2hvdCI6ImZhY2UifSwibW9kZSI6MSwib25lIjp0cnVlLCJjbXAiOiJzb2xvIiwidGFiIjoicG9zZSIsIm12IjotMSwiZXgiOm51bGwsInB3IjoxMDAsIm93biI6ZmFsc2V9",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "X3",
+    "f": "01_hair_frame_x3.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJ4MyIsInNjIjpudWxsLCJsbiI6MCwiZiI6e30sInRvcCI6InN1aXQiLCJib3QiOiJzaG9ydHMiLCJvdXRlciI6IiIsInNjYXJmIjpmYWxzZSwic2hvZXMiOiJmb290IiwiZml0IjowLCJsZW4iOjAsImNvbCI6eyJ0b3AiOiIjMzgzYjYwIiwiYm90IjoiIzNjM2Y1MiIsIm91dGVyIjoiI2Y3ZjhmYiIsInNjYXJmIjoiIzNhM2I0NiIsInNob2VzIjoiI2U5ZTllZiIsInRpZSI6IiM4ZDJiM2IifSwiaGFpciI6ImhhaXJMIiwiYmFuZCI6dHJ1ZSwicmliYm9uIjp0cnVlLCJ0aWUiOnRydWUsImRyb3AiOnRydWUsImFwcm9uIjp0cnVlLCJwZW5jaWwiOnRydWUsImJvdyI6dHJ1ZSwiYmVyZXQiOnRydWUsImdsYXNzIjp0cnVlLCJwb3NlIjoic3RhbmQiLCJjYW0iOnsieWF3Ijo5MCwicGl0Y2giOjAsImRpc3QiOjEuMiwicm9sbCI6MCwic2hvdCI6ImZhY2UifSwibW9kZSI6MSwib25lIjp0cnVlLCJjbXAiOiJzb2xvIiwidGFiIjoicG9zZSIsIm12IjotMSwiZXgiOm51bGwsInB3IjoxMDAsIm93biI6ZmFsc2V9",
+    "w": 270,
+    "h": 270
+   }
+  ]
+ },
+ "02_hair_bundles.html": {
+  "see": "뒤에서 본 머리입니다. 머리카락이 다발로 나뉘어 흘러내립니다.",
+  "try": "하루를 열고 옷 조작판에서 묶은 머리로 바꾸어, 다발이 묶은 점으로 모이는 것을 보세요.",
+  "d": [
+   {
+    "n": "하루",
+    "f": "02_hair_bundles_haru.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJoYXJ1Iiwic2MiOm51bGwsImxuIjowLCJmIjp7fSwidG9wIjoidGVlIiwiYm90Ijoic2hvcnRzIiwib3V0ZXIiOiIiLCJzY2FyZiI6ZmFsc2UsInNob2VzIjoiZm9vdCIsImZpdCI6MCwibGVuIjowLCJjb2wiOnsidG9wIjoiI2M4YzZkNCIsImJvdCI6IiM2MDYxNmEiLCJvdXRlciI6IiNmN2Y4ZmIiLCJzY2FyZiI6IiMzYTNiNDYiLCJzaG9lcyI6IiNiOWEzZGMiLCJ0aWUiOiIjOGQyYjNiIn0sImhhaXIiOiJoYWlyTCIsImJhbmQiOnRydWUsInJpYmJvbiI6dHJ1ZSwidGllIjp0cnVlLCJkcm9wIjp0cnVlLCJhcHJvbiI6dHJ1ZSwicGVuY2lsIjp0cnVlLCJib3ciOnRydWUsImJlcmV0Ijp0cnVlLCJnbGFzcyI6dHJ1ZSwicG9zZSI6InN0YW5kIiwiY2FtIjp7InlhdyI6MTU1LCJwaXRjaCI6MCwiZGlzdCI6Miwicm9sbCI6MCwic2hvdCI6IndhaXN0In0sIm1vZGUiOjAsIm9uZSI6dHJ1ZSwiY21wIjoic29sbyIsInRhYiI6InBvc2UiLCJtdiI6LTEsImV4IjpudWxsLCJwdyI6MTAwLCJvd24iOmZhbHNlfQ",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "모아",
+    "f": "02_hair_bundles_moa.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJtb2EiLCJzYyI6bnVsbCwibG4iOjAsImYiOnt9LCJ0b3AiOiJtYWlkIiwiYm90Ijoic2hvcnRzIiwib3V0ZXIiOiJjYXJkaWdhbiIsInNjYXJmIjpmYWxzZSwic2hvZXMiOiJsb2FmZXJzIiwiZml0IjowLCJsZW4iOjAsImNvbCI6eyJ0b3AiOiIjZmJmYWY4IiwiYm90IjoiIzhmOGE5YyIsIm91dGVyIjoiI2NmOWQ2MiIsInNjYXJmIjoiIzNhM2I0NiIsInNob2VzIjoiIzZkM2YyYyIsInRpZSI6IiM4ZDJiM2IifSwiaGFpciI6ImhhaXJMIiwiYmFuZCI6dHJ1ZSwicmliYm9uIjp0cnVlLCJ0aWUiOnRydWUsImRyb3AiOnRydWUsImFwcm9uIjp0cnVlLCJwZW5jaWwiOnRydWUsImJvdyI6dHJ1ZSwiYmVyZXQiOnRydWUsImdsYXNzIjp0cnVlLCJwb3NlIjoic3RhbmQiLCJjYW0iOnsieWF3IjoxNTUsInBpdGNoIjowLCJkaXN0IjoyLCJyb2xsIjowLCJzaG90Ijoid2Fpc3QifSwibW9kZSI6MCwib25lIjp0cnVlLCJjbXAiOiJzb2xvIiwidGFiIjoicG9zZSIsIm12IjotMSwiZXgiOm51bGwsInB3IjoxMDAsIm93biI6ZmFsc2V9",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "시아",
+    "f": "02_hair_bundles_sia.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJzaWEiLCJzYyI6bnVsbCwibG4iOjAsImYiOnt9LCJ0b3AiOiJtYWlkYiIsImJvdCI6InNob3J0cyIsIm91dGVyIjoiIiwic2NhcmYiOmZhbHNlLCJzaG9lcyI6ImxvYWZlcnMiLCJmaXQiOjAsImxlbiI6MCwiY29sIjp7InRvcCI6IiMzNDMxM2IiLCJib3QiOiIjOGY4YTljIiwib3V0ZXIiOiIjZjdmOGZiIiwic2NhcmYiOiIjM2EzYjQ2Iiwic2hvZXMiOiIjMmMyYTMzIiwidGllIjoiIzg1ODI4ZSJ9LCJoYWlyIjoiaGFpckwiLCJiYW5kIjp0cnVlLCJyaWJib24iOnRydWUsInRpZSI6dHJ1ZSwiZHJvcCI6dHJ1ZSwiYXByb24iOnRydWUsInBlbmNpbCI6dHJ1ZSwiYm93Ijp0cnVlLCJiZXJldCI6dHJ1ZSwiZ2xhc3MiOnRydWUsInBvc2UiOiJzdGFuZCIsImNhbSI6eyJ5YXciOjE1NSwicGl0Y2giOjAsImRpc3QiOjIsInJvbGwiOjAsInNob3QiOiJ3YWlzdCJ9LCJtb2RlIjowLCJvbmUiOnRydWUsImNtcCI6InNvbG8iLCJ0YWIiOiJwb3NlIiwibXYiOi0xLCJleCI6bnVsbCwicHciOjEwMCwib3duIjpmYWxzZX0",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "작화선생",
+    "f": "02_hair_bundles_teacher.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJ0ZWFjaGVyIiwic2MiOm51bGwsImxuIjowLCJmIjp7fSwidG9wIjoic2hpcnQiLCJib3QiOiJzbGFja3MiLCJvdXRlciI6IiIsInNjYXJmIjpmYWxzZSwic2hvZXMiOiJsb2FmZXJzIiwiZml0IjowLCJsZW4iOjAsImNvbCI6eyJ0b3AiOiIjOTc5MDhmIiwiYm90IjoiIzMzMzQzZiIsIm91dGVyIjoiI2Y3ZjhmYiIsInNjYXJmIjoiIzNhM2I0NiIsInNob2VzIjoiIzJjMmEzMyIsInRpZSI6IiM4ZDJiM2IifSwiaGFpciI6ImhhaXJMIiwiYmFuZCI6dHJ1ZSwicmliYm9uIjp0cnVlLCJ0aWUiOnRydWUsImRyb3AiOnRydWUsImFwcm9uIjp0cnVlLCJwZW5jaWwiOnRydWUsImJvdyI6dHJ1ZSwiYmVyZXQiOnRydWUsImdsYXNzIjp0cnVlLCJwb3NlIjoic3RhbmQiLCJjYW0iOnsieWF3IjoxNTUsInBpdGNoIjowLCJkaXN0IjoyLCJyb2xsIjowLCJzaG90Ijoid2Fpc3QifSwibW9kZSI6MCwib25lIjp0cnVlLCJjbXAiOiJzb2xvIiwidGFiIjoicG9zZSIsIm12IjotMSwiZXgiOm51bGwsInB3IjoxMDAsIm93biI6ZmFsc2V9",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "X1",
+    "f": "02_hair_bundles_x1.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJ4MSIsInNjIjpudWxsLCJsbiI6MCwiZiI6e30sInRvcCI6InN1aXQiLCJib3QiOiJzaG9ydHMiLCJvdXRlciI6IiIsInNjYXJmIjpmYWxzZSwic2hvZXMiOiJmb290IiwiZml0IjowLCJsZW4iOjAsImNvbCI6eyJ0b3AiOiIjMzgzYjYwIiwiYm90IjoiIzNjM2Y1MiIsIm91dGVyIjoiI2Y3ZjhmYiIsInNjYXJmIjoiIzNhM2I0NiIsInNob2VzIjoiI2U5ZTllZiIsInRpZSI6IiM4ZDJiM2IifSwiaGFpciI6ImhhaXJMIiwiYmFuZCI6dHJ1ZSwicmliYm9uIjp0cnVlLCJ0aWUiOnRydWUsImRyb3AiOnRydWUsImFwcm9uIjp0cnVlLCJwZW5jaWwiOnRydWUsImJvdyI6dHJ1ZSwiYmVyZXQiOnRydWUsImdsYXNzIjp0cnVlLCJwb3NlIjoic3RhbmQiLCJjYW0iOnsieWF3IjoxNTUsInBpdGNoIjowLCJkaXN0IjoyLCJyb2xsIjowLCJzaG90Ijoid2Fpc3QifSwibW9kZSI6MCwib25lIjp0cnVlLCJjbXAiOiJzb2xvIiwidGFiIjoicG9zZSIsIm12IjotMSwiZXgiOm51bGwsInB3IjoxMDAsIm93biI6ZmFsc2V9",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "X2",
+    "f": "02_hair_bundles_x2.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJ4MiIsInNjIjpudWxsLCJsbiI6MCwiZiI6e30sInRvcCI6InN1aXQiLCJib3QiOiJzaG9ydHMiLCJvdXRlciI6IiIsInNjYXJmIjpmYWxzZSwic2hvZXMiOiJmb290IiwiZml0IjowLCJsZW4iOjAsImNvbCI6eyJ0b3AiOiIjMzgzYjYwIiwiYm90IjoiIzNjM2Y1MiIsIm91dGVyIjoiI2Y3ZjhmYiIsInNjYXJmIjoiIzNhM2I0NiIsInNob2VzIjoiI2U5ZTllZiIsInRpZSI6IiM4ZDJiM2IifSwiaGFpciI6ImhhaXJMIiwiYmFuZCI6dHJ1ZSwicmliYm9uIjp0cnVlLCJ0aWUiOnRydWUsImRyb3AiOnRydWUsImFwcm9uIjp0cnVlLCJwZW5jaWwiOnRydWUsImJvdyI6dHJ1ZSwiYmVyZXQiOnRydWUsImdsYXNzIjp0cnVlLCJwb3NlIjoic3RhbmQiLCJjYW0iOnsieWF3IjoxNTUsInBpdGNoIjowLCJkaXN0IjoyLCJyb2xsIjowLCJzaG90Ijoid2Fpc3QifSwibW9kZSI6MCwib25lIjp0cnVlLCJjbXAiOiJzb2xvIiwidGFiIjoicG9zZSIsIm12IjotMSwiZXgiOm51bGwsInB3IjoxMDAsIm93biI6ZmFsc2V9",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "X3",
+    "f": "02_hair_bundles_x3.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJ4MyIsInNjIjpudWxsLCJsbiI6MCwiZiI6e30sInRvcCI6InN1aXQiLCJib3QiOiJzaG9ydHMiLCJvdXRlciI6IiIsInNjYXJmIjpmYWxzZSwic2hvZXMiOiJmb290IiwiZml0IjowLCJsZW4iOjAsImNvbCI6eyJ0b3AiOiIjMzgzYjYwIiwiYm90IjoiIzNjM2Y1MiIsIm91dGVyIjoiI2Y3ZjhmYiIsInNjYXJmIjoiIzNhM2I0NiIsInNob2VzIjoiI2U5ZTllZiIsInRpZSI6IiM4ZDJiM2IifSwiaGFpciI6ImhhaXJMIiwiYmFuZCI6dHJ1ZSwicmliYm9uIjp0cnVlLCJ0aWUiOnRydWUsImRyb3AiOnRydWUsImFwcm9uIjp0cnVlLCJwZW5jaWwiOnRydWUsImJvdyI6dHJ1ZSwiYmVyZXQiOnRydWUsImdsYXNzIjp0cnVlLCJwb3NlIjoic3RhbmQiLCJjYW0iOnsieWF3IjoxNTUsInBpdGNoIjowLCJkaXN0IjoyLCJyb2xsIjowLCJzaG90Ijoid2Fpc3QifSwibW9kZSI6MCwib25lIjp0cnVlLCJjbXAiOiJzb2xvIiwidGFiIjoicG9zZSIsIm12IjotMSwiZXgiOm51bGwsInB3IjoxMDAsIm93biI6ZmFsc2V9",
+    "w": 270,
+    "h": 270
+   }
+  ]
+ },
+ "03_hair_color.html": {
+  "see": "조금 위에서 본 머리입니다. 밝은 윤기가 머리 흐름을 가로질러 띠처럼 놓였습니다.",
+  "try": "옆 회전을 움직이며 윤기 띠가 어디까지 이어지는지 보세요.",
+  "d": [
+   {
+    "n": "하루",
+    "f": "03_hair_color_haru.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJoYXJ1Iiwic2MiOm51bGwsImxuIjowLCJmIjp7fSwidG9wIjoidGVlIiwiYm90Ijoic2hvcnRzIiwib3V0ZXIiOiIiLCJzY2FyZiI6ZmFsc2UsInNob2VzIjoiZm9vdCIsImZpdCI6MCwibGVuIjowLCJjb2wiOnsidG9wIjoiI2M4YzZkNCIsImJvdCI6IiM2MDYxNmEiLCJvdXRlciI6IiNmN2Y4ZmIiLCJzY2FyZiI6IiMzYTNiNDYiLCJzaG9lcyI6IiNiOWEzZGMiLCJ0aWUiOiIjOGQyYjNiIn0sImhhaXIiOiJoYWlyTCIsImJhbmQiOnRydWUsInJpYmJvbiI6dHJ1ZSwidGllIjp0cnVlLCJkcm9wIjp0cnVlLCJhcHJvbiI6dHJ1ZSwicGVuY2lsIjp0cnVlLCJib3ciOnRydWUsImJlcmV0Ijp0cnVlLCJnbGFzcyI6dHJ1ZSwicG9zZSI6InN0YW5kIiwiY2FtIjp7InlhdyI6MjAsInBpdGNoIjoyMCwiZGlzdCI6MS4yLCJyb2xsIjowLCJzaG90IjoiZmFjZSJ9LCJtb2RlIjowLCJvbmUiOnRydWUsImNtcCI6InNvbG8iLCJ0YWIiOiJwb3NlIiwibXYiOi0xLCJleCI6bnVsbCwicHciOjEwMCwib3duIjpmYWxzZX0",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "모아",
+    "f": "03_hair_color_moa.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJtb2EiLCJzYyI6bnVsbCwibG4iOjAsImYiOnt9LCJ0b3AiOiJtYWlkIiwiYm90Ijoic2hvcnRzIiwib3V0ZXIiOiJjYXJkaWdhbiIsInNjYXJmIjpmYWxzZSwic2hvZXMiOiJsb2FmZXJzIiwiZml0IjowLCJsZW4iOjAsImNvbCI6eyJ0b3AiOiIjZmJmYWY4IiwiYm90IjoiIzhmOGE5YyIsIm91dGVyIjoiI2NmOWQ2MiIsInNjYXJmIjoiIzNhM2I0NiIsInNob2VzIjoiIzZkM2YyYyIsInRpZSI6IiM4ZDJiM2IifSwiaGFpciI6ImhhaXJMIiwiYmFuZCI6dHJ1ZSwicmliYm9uIjp0cnVlLCJ0aWUiOnRydWUsImRyb3AiOnRydWUsImFwcm9uIjp0cnVlLCJwZW5jaWwiOnRydWUsImJvdyI6dHJ1ZSwiYmVyZXQiOnRydWUsImdsYXNzIjp0cnVlLCJwb3NlIjoic3RhbmQiLCJjYW0iOnsieWF3IjoyMCwicGl0Y2giOjIwLCJkaXN0IjoxLjIsInJvbGwiOjAsInNob3QiOiJmYWNlIn0sIm1vZGUiOjAsIm9uZSI6dHJ1ZSwiY21wIjoic29sbyIsInRhYiI6InBvc2UiLCJtdiI6LTEsImV4IjpudWxsLCJwdyI6MTAwLCJvd24iOmZhbHNlfQ",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "시아",
+    "f": "03_hair_color_sia.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJzaWEiLCJzYyI6bnVsbCwibG4iOjAsImYiOnt9LCJ0b3AiOiJtYWlkYiIsImJvdCI6InNob3J0cyIsIm91dGVyIjoiIiwic2NhcmYiOmZhbHNlLCJzaG9lcyI6ImxvYWZlcnMiLCJmaXQiOjAsImxlbiI6MCwiY29sIjp7InRvcCI6IiMzNDMxM2IiLCJib3QiOiIjOGY4YTljIiwib3V0ZXIiOiIjZjdmOGZiIiwic2NhcmYiOiIjM2EzYjQ2Iiwic2hvZXMiOiIjMmMyYTMzIiwidGllIjoiIzg1ODI4ZSJ9LCJoYWlyIjoiaGFpckwiLCJiYW5kIjp0cnVlLCJyaWJib24iOnRydWUsInRpZSI6dHJ1ZSwiZHJvcCI6dHJ1ZSwiYXByb24iOnRydWUsInBlbmNpbCI6dHJ1ZSwiYm93Ijp0cnVlLCJiZXJldCI6dHJ1ZSwiZ2xhc3MiOnRydWUsInBvc2UiOiJzdGFuZCIsImNhbSI6eyJ5YXciOjIwLCJwaXRjaCI6MjAsImRpc3QiOjEuMiwicm9sbCI6MCwic2hvdCI6ImZhY2UifSwibW9kZSI6MCwib25lIjp0cnVlLCJjbXAiOiJzb2xvIiwidGFiIjoicG9zZSIsIm12IjotMSwiZXgiOm51bGwsInB3IjoxMDAsIm93biI6ZmFsc2V9",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "작화선생",
+    "f": "03_hair_color_teacher.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJ0ZWFjaGVyIiwic2MiOm51bGwsImxuIjowLCJmIjp7fSwidG9wIjoic2hpcnQiLCJib3QiOiJzbGFja3MiLCJvdXRlciI6IiIsInNjYXJmIjpmYWxzZSwic2hvZXMiOiJsb2FmZXJzIiwiZml0IjowLCJsZW4iOjAsImNvbCI6eyJ0b3AiOiIjOTc5MDhmIiwiYm90IjoiIzMzMzQzZiIsIm91dGVyIjoiI2Y3ZjhmYiIsInNjYXJmIjoiIzNhM2I0NiIsInNob2VzIjoiIzJjMmEzMyIsInRpZSI6IiM4ZDJiM2IifSwiaGFpciI6ImhhaXJMIiwiYmFuZCI6dHJ1ZSwicmliYm9uIjp0cnVlLCJ0aWUiOnRydWUsImRyb3AiOnRydWUsImFwcm9uIjp0cnVlLCJwZW5jaWwiOnRydWUsImJvdyI6dHJ1ZSwiYmVyZXQiOnRydWUsImdsYXNzIjp0cnVlLCJwb3NlIjoic3RhbmQiLCJjYW0iOnsieWF3IjoyMCwicGl0Y2giOjIwLCJkaXN0IjoxLjIsInJvbGwiOjAsInNob3QiOiJmYWNlIn0sIm1vZGUiOjAsIm9uZSI6dHJ1ZSwiY21wIjoic29sbyIsInRhYiI6InBvc2UiLCJtdiI6LTEsImV4IjpudWxsLCJwdyI6MTAwLCJvd24iOmZhbHNlfQ",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "X1",
+    "f": "03_hair_color_x1.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJ4MSIsInNjIjpudWxsLCJsbiI6MCwiZiI6e30sInRvcCI6InN1aXQiLCJib3QiOiJzaG9ydHMiLCJvdXRlciI6IiIsInNjYXJmIjpmYWxzZSwic2hvZXMiOiJmb290IiwiZml0IjowLCJsZW4iOjAsImNvbCI6eyJ0b3AiOiIjMzgzYjYwIiwiYm90IjoiIzNjM2Y1MiIsIm91dGVyIjoiI2Y3ZjhmYiIsInNjYXJmIjoiIzNhM2I0NiIsInNob2VzIjoiI2U5ZTllZiIsInRpZSI6IiM4ZDJiM2IifSwiaGFpciI6ImhhaXJMIiwiYmFuZCI6dHJ1ZSwicmliYm9uIjp0cnVlLCJ0aWUiOnRydWUsImRyb3AiOnRydWUsImFwcm9uIjp0cnVlLCJwZW5jaWwiOnRydWUsImJvdyI6dHJ1ZSwiYmVyZXQiOnRydWUsImdsYXNzIjp0cnVlLCJwb3NlIjoic3RhbmQiLCJjYW0iOnsieWF3IjoyMCwicGl0Y2giOjIwLCJkaXN0IjoxLjIsInJvbGwiOjAsInNob3QiOiJmYWNlIn0sIm1vZGUiOjAsIm9uZSI6dHJ1ZSwiY21wIjoic29sbyIsInRhYiI6InBvc2UiLCJtdiI6LTEsImV4IjpudWxsLCJwdyI6MTAwLCJvd24iOmZhbHNlfQ",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "X2",
+    "f": "03_hair_color_x2.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJ4MiIsInNjIjpudWxsLCJsbiI6MCwiZiI6e30sInRvcCI6InN1aXQiLCJib3QiOiJzaG9ydHMiLCJvdXRlciI6IiIsInNjYXJmIjpmYWxzZSwic2hvZXMiOiJmb290IiwiZml0IjowLCJsZW4iOjAsImNvbCI6eyJ0b3AiOiIjMzgzYjYwIiwiYm90IjoiIzNjM2Y1MiIsIm91dGVyIjoiI2Y3ZjhmYiIsInNjYXJmIjoiIzNhM2I0NiIsInNob2VzIjoiI2U5ZTllZiIsInRpZSI6IiM4ZDJiM2IifSwiaGFpciI6ImhhaXJMIiwiYmFuZCI6dHJ1ZSwicmliYm9uIjp0cnVlLCJ0aWUiOnRydWUsImRyb3AiOnRydWUsImFwcm9uIjp0cnVlLCJwZW5jaWwiOnRydWUsImJvdyI6dHJ1ZSwiYmVyZXQiOnRydWUsImdsYXNzIjp0cnVlLCJwb3NlIjoic3RhbmQiLCJjYW0iOnsieWF3IjoyMCwicGl0Y2giOjIwLCJkaXN0IjoxLjIsInJvbGwiOjAsInNob3QiOiJmYWNlIn0sIm1vZGUiOjAsIm9uZSI6dHJ1ZSwiY21wIjoic29sbyIsInRhYiI6InBvc2UiLCJtdiI6LTEsImV4IjpudWxsLCJwdyI6MTAwLCJvd24iOmZhbHNlfQ",
+    "w": 270,
+    "h": 270
+   },
+   {
+    "n": "X3",
+    "f": "03_hair_color_x3.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJ4MyIsInNjIjpudWxsLCJsbiI6MCwiZiI6e30sInRvcCI6InN1aXQiLCJib3QiOiJzaG9ydHMiLCJvdXRlciI6IiIsInNjYXJmIjpmYWxzZSwic2hvZXMiOiJmb290IiwiZml0IjowLCJsZW4iOjAsImNvbCI6eyJ0b3AiOiIjMzgzYjYwIiwiYm90IjoiIzNjM2Y1MiIsIm91dGVyIjoiI2Y3ZjhmYiIsInNjYXJmIjoiIzNhM2I0NiIsInNob2VzIjoiI2U5ZTllZiIsInRpZSI6IiM4ZDJiM2IifSwiaGFpciI6ImhhaXJMIiwiYmFuZCI6dHJ1ZSwicmliYm9uIjp0cnVlLCJ0aWUiOnRydWUsImRyb3AiOnRydWUsImFwcm9uIjp0cnVlLCJwZW5jaWwiOnRydWUsImJvdyI6dHJ1ZSwiYmVyZXQiOnRydWUsImdsYXNzIjp0cnVlLCJwb3NlIjoic3RhbmQiLCJjYW0iOnsieWF3IjoyMCwicGl0Y2giOjIwLCJkaXN0IjoxLjIsInJvbGwiOjAsInNob3QiOiJmYWNlIn0sIm1vZGUiOjAsIm9uZSI6dHJ1ZSwiY21wIjoic29sbyIsInRhYiI6InBvc2UiLCJtdiI6LTEsImV4IjpudWxsLCJwdyI6MTAwLCJvd24iOmZhbHNlfQ",
+    "w": 270,
+    "h": 270
+   }
+  ]
+ },
+ "04_hair_motion.html": {
+  "see": "앞으로 뛰어나가는 몸입니다. 긴 머리의 끝이 몸보다 뒤에 남습니다.",
+  "try": "동작에서 걷기를 재생해, 천천히 움직일 때의 머리와 견주어 보세요.",
+  "d": [
+   {
+    "n": "하루",
+    "f": "04_hair_motion_haru.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJoYXJ1Iiwic2MiOm51bGwsImxuIjowLCJmIjp7ImJ0IjowLjcsImJoIjotMC4xLCJtbyI6MC43LCJtdyI6MS4wNSwibWMiOjAuMzV9LCJ0b3AiOiJzcG9ydCIsImJvdCI6ImpvZ2dlciIsIm91dGVyIjoiIiwic2NhcmYiOmZhbHNlLCJzaG9lcyI6InNuZWFrZXIiLCJmaXQiOjAsImxlbiI6MCwiY29sIjp7InRvcCI6IiM4ZjhhOWMiLCJib3QiOiIjOGY4YTljIiwib3V0ZXIiOiIjZjdmOGZiIiwic2NhcmYiOiIjM2EzYjQ2Iiwic2hvZXMiOiIjZTllOWVmIiwidGllIjoiIzhkMmIzYiJ9LCJoYWlyIjoiaGFpckwiLCJiYW5kIjp0cnVlLCJyaWJib24iOnRydWUsInRpZSI6dHJ1ZSwiZHJvcCI6dHJ1ZSwiYXByb24iOnRydWUsInBlbmNpbCI6dHJ1ZSwiYm93Ijp0cnVlLCJiZXJldCI6dHJ1ZSwiZ2xhc3MiOnRydWUsInBvc2UiOiJkYXNoIiwiY2FtIjp7InlhdyI6MzAsInBpdGNoIjowLCJkaXN0IjozLCJyb2xsIjowLCJzaG90IjoiZnVsbCJ9LCJtb2RlIjowLCJvbmUiOnRydWUsImNtcCI6InNvbG8iLCJ0YWIiOiJwb3NlIiwibXYiOi0xLCJleCI6bnVsbCwicHciOjEwMCwib3duIjpmYWxzZX0",
+    "w": 270,
+    "h": 360
+   },
+   {
+    "n": "모아",
+    "f": "04_hair_motion_moa.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJtb2EiLCJzYyI6bnVsbCwibG4iOjAsImYiOnsiYnQiOjAuNywiYmgiOi0wLjEsIm1vIjowLjcsIm13IjoxLjA1LCJtYyI6MC4zNX0sInRvcCI6InNwb3J0IiwiYm90Ijoiam9nZ2VyIiwib3V0ZXIiOiIiLCJzY2FyZiI6ZmFsc2UsInNob2VzIjoic25lYWtlciIsImZpdCI6MCwibGVuIjowLCJjb2wiOnsidG9wIjoiIzhiODg5MCIsImJvdCI6IiM5NzkzOWMiLCJvdXRlciI6IiNjZjlkNjIiLCJzY2FyZiI6IiMzYTNiNDYiLCJzaG9lcyI6IiNlOWU5ZWYiLCJ0aWUiOiIjOGQyYjNiIn0sImhhaXIiOiJoYWlyTCIsImJhbmQiOnRydWUsInJpYmJvbiI6dHJ1ZSwidGllIjp0cnVlLCJkcm9wIjp0cnVlLCJhcHJvbiI6dHJ1ZSwicGVuY2lsIjp0cnVlLCJib3ciOnRydWUsImJlcmV0Ijp0cnVlLCJnbGFzcyI6dHJ1ZSwicG9zZSI6ImRhc2giLCJjYW0iOnsieWF3IjozMCwicGl0Y2giOjAsImRpc3QiOjMsInJvbGwiOjAsInNob3QiOiJmdWxsIn0sIm1vZGUiOjAsIm9uZSI6dHJ1ZSwiY21wIjoic29sbyIsInRhYiI6InBvc2UiLCJtdiI6LTEsImV4IjpudWxsLCJwdyI6MTAwLCJvd24iOmZhbHNlfQ",
+    "w": 270,
+    "h": 360
+   },
+   {
+    "n": "시아",
+    "f": "04_hair_motion_sia.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJzaWEiLCJzYyI6bnVsbCwibG4iOjAsImYiOnsiYnQiOjAuNywiYmgiOi0wLjEsIm1vIjowLjcsIm13IjoxLjA1LCJtYyI6MC4zNX0sInRvcCI6InNwb3J0IiwiYm90Ijoiam9nZ2VyIiwib3V0ZXIiOiIiLCJzY2FyZiI6ZmFsc2UsInNob2VzIjoic25lYWtlciIsImZpdCI6MCwibGVuIjowLCJjb2wiOnsidG9wIjoiIzhiODg5MCIsImJvdCI6IiM5NzkzOWMiLCJvdXRlciI6IiNmN2Y4ZmIiLCJzY2FyZiI6IiMzYTNiNDYiLCJzaG9lcyI6IiNlOWU5ZWYiLCJ0aWUiOiIjODU4MjhlIn0sImhhaXIiOiJoYWlyTCIsImJhbmQiOnRydWUsInJpYmJvbiI6dHJ1ZSwidGllIjp0cnVlLCJkcm9wIjp0cnVlLCJhcHJvbiI6dHJ1ZSwicGVuY2lsIjp0cnVlLCJib3ciOnRydWUsImJlcmV0Ijp0cnVlLCJnbGFzcyI6dHJ1ZSwicG9zZSI6ImRhc2giLCJjYW0iOnsieWF3IjozMCwicGl0Y2giOjAsImRpc3QiOjMsInJvbGwiOjAsInNob3QiOiJmdWxsIn0sIm1vZGUiOjAsIm9uZSI6dHJ1ZSwiY21wIjoic29sbyIsInRhYiI6InBvc2UiLCJtdiI6LTEsImV4IjpudWxsLCJwdyI6MTAwLCJvd24iOmZhbHNlfQ",
+    "w": 270,
+    "h": 360
+   },
+   {
+    "n": "작화선생",
+    "f": "04_hair_motion_teacher.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJ0ZWFjaGVyIiwic2MiOm51bGwsImxuIjowLCJmIjp7ImJ0IjowLjcsImJoIjotMC4xLCJtbyI6MC43LCJtdyI6MS4wNSwibWMiOjAuMzV9LCJ0b3AiOiJzcG9ydCIsImJvdCI6ImpvZ2dlciIsIm91dGVyIjoiIiwic2NhcmYiOmZhbHNlLCJzaG9lcyI6InNuZWFrZXIiLCJmaXQiOjAsImxlbiI6MCwiY29sIjp7InRvcCI6IiM4Yjg4OTAiLCJib3QiOiIjOTc5MzljIiwib3V0ZXIiOiIjZjdmOGZiIiwic2NhcmYiOiIjM2EzYjQ2Iiwic2hvZXMiOiIjZTllOWVmIiwidGllIjoiIzhkMmIzYiJ9LCJoYWlyIjoiaGFpckwiLCJiYW5kIjp0cnVlLCJyaWJib24iOnRydWUsInRpZSI6dHJ1ZSwiZHJvcCI6dHJ1ZSwiYXByb24iOnRydWUsInBlbmNpbCI6dHJ1ZSwiYm93Ijp0cnVlLCJiZXJldCI6dHJ1ZSwiZ2xhc3MiOnRydWUsInBvc2UiOiJkYXNoIiwiY2FtIjp7InlhdyI6MzAsInBpdGNoIjowLCJkaXN0IjozLCJyb2xsIjowLCJzaG90IjoiZnVsbCJ9LCJtb2RlIjowLCJvbmUiOnRydWUsImNtcCI6InNvbG8iLCJ0YWIiOiJwb3NlIiwibXYiOi0xLCJleCI6bnVsbCwicHciOjEwMCwib3duIjpmYWxzZX0",
+    "w": 270,
+    "h": 360
+   },
+   {
+    "n": "X1",
+    "f": "04_hair_motion_x1.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJ4MSIsInNjIjpudWxsLCJsbiI6MCwiZiI6eyJidCI6MC43LCJiaCI6LTAuMSwibW8iOjAuNywibXciOjEuMDUsIm1jIjowLjM1fSwidG9wIjoic3VpdCIsImJvdCI6InNob3J0cyIsIm91dGVyIjoiIiwic2NhcmYiOmZhbHNlLCJzaG9lcyI6ImZvb3QiLCJmaXQiOjAsImxlbiI6MCwiY29sIjp7InRvcCI6IiMzODNiNjAiLCJib3QiOiIjM2MzZjUyIiwib3V0ZXIiOiIjZjdmOGZiIiwic2NhcmYiOiIjM2EzYjQ2Iiwic2hvZXMiOiIjZTllOWVmIiwidGllIjoiIzhkMmIzYiJ9LCJoYWlyIjoiaGFpckwiLCJiYW5kIjp0cnVlLCJyaWJib24iOnRydWUsInRpZSI6dHJ1ZSwiZHJvcCI6dHJ1ZSwiYXByb24iOnRydWUsInBlbmNpbCI6dHJ1ZSwiYm93Ijp0cnVlLCJiZXJldCI6dHJ1ZSwiZ2xhc3MiOnRydWUsInBvc2UiOiJkYXNoIiwiY2FtIjp7InlhdyI6MzAsInBpdGNoIjowLCJkaXN0IjozLCJyb2xsIjowLCJzaG90IjoiZnVsbCJ9LCJtb2RlIjowLCJvbmUiOnRydWUsImNtcCI6InNvbG8iLCJ0YWIiOiJwb3NlIiwibXYiOi0xLCJleCI6bnVsbCwicHciOjEwMCwib3duIjpmYWxzZX0",
+    "w": 270,
+    "h": 360
+   },
+   {
+    "n": "X2",
+    "f": "04_hair_motion_x2.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJ4MiIsInNjIjpudWxsLCJsbiI6MCwiZiI6eyJidCI6MC43LCJiaCI6LTAuMSwibW8iOjAuNywibXciOjEuMDUsIm1jIjowLjM1fSwidG9wIjoic3VpdCIsImJvdCI6InNob3J0cyIsIm91dGVyIjoiIiwic2NhcmYiOmZhbHNlLCJzaG9lcyI6ImZvb3QiLCJmaXQiOjAsImxlbiI6MCwiY29sIjp7InRvcCI6IiMzODNiNjAiLCJib3QiOiIjM2MzZjUyIiwib3V0ZXIiOiIjZjdmOGZiIiwic2NhcmYiOiIjM2EzYjQ2Iiwic2hvZXMiOiIjZTllOWVmIiwidGllIjoiIzhkMmIzYiJ9LCJoYWlyIjoiaGFpckwiLCJiYW5kIjp0cnVlLCJyaWJib24iOnRydWUsInRpZSI6dHJ1ZSwiZHJvcCI6dHJ1ZSwiYXByb24iOnRydWUsInBlbmNpbCI6dHJ1ZSwiYm93Ijp0cnVlLCJiZXJldCI6dHJ1ZSwiZ2xhc3MiOnRydWUsInBvc2UiOiJkYXNoIiwiY2FtIjp7InlhdyI6MzAsInBpdGNoIjowLCJkaXN0IjozLCJyb2xsIjowLCJzaG90IjoiZnVsbCJ9LCJtb2RlIjowLCJvbmUiOnRydWUsImNtcCI6InNvbG8iLCJ0YWIiOiJwb3NlIiwibXYiOi0xLCJleCI6bnVsbCwicHciOjEwMCwib3duIjpmYWxzZX0",
+    "w": 270,
+    "h": 360
+   },
+   {
+    "n": "X3",
+    "f": "04_hair_motion_x3.webp",
+    "u": "https://adminmrobo.github.io/drawing_lab_engine_part01/#s=eyJ3aG8iOiJ4MyIsInNjIjpudWxsLCJsbiI6MCwiZiI6eyJidCI6MC43LCJiaCI6LTAuMSwibW8iOjAuNywibXciOjEuMDUsIm1jIjowLjM1fSwidG9wIjoic3VpdCIsImJvdCI6InNob3J0cyIsIm91dGVyIjoiIiwic2NhcmYiOmZhbHNlLCJzaG9lcyI6ImZvb3QiLCJmaXQiOjAsImxlbiI6MCwiY29sIjp7InRvcCI6IiMzODNiNjAiLCJib3QiOiIjM2MzZjUyIiwib3V0ZXIiOiIjZjdmOGZiIiwic2NhcmYiOiIjM2EzYjQ2Iiwic2hvZXMiOiIjZTllOWVmIiwidGllIjoiIzhkMmIzYiJ9LCJoYWlyIjoiaGFpckwiLCJiYW5kIjp0cnVlLCJyaWJib24iOnRydWUsInRpZSI6dHJ1ZSwiZHJvcCI6dHJ1ZSwiYXByb24iOnRydWUsInBlbmNpbCI6dHJ1ZSwiYm93Ijp0cnVlLCJiZXJldCI6dHJ1ZSwiZ2xhc3MiOnRydWUsInBvc2UiOiJkYXNoIiwiY2FtIjp7InlhdyI6MzAsInBpdGNoIjowLCJkaXN0IjozLCJyb2xsIjowLCJzaG90IjoiZnVsbCJ9LCJtb2RlIjowLCJvbmUiOnRydWUsImNtcCI6InNvbG8iLCJ0YWIiOiJwb3NlIiwibXYiOi0xLCJleCI6bnVsbCwicHciOjEwMCwib3duIjpmYWxzZX0",
+    "w": 270,
+    "h": 360
+   }
+  ]
+ }
+}
