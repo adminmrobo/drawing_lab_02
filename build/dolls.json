@@ -52,7 +52,33 @@
     "w": 270,
     "h": 270
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "Structure view from the side. Hair and face have different colors, so the thickness of the hair shows.",
+    "Switch the view to \"Clothes\" and move \"Side turn\" to see the hair's thickness from several directions."
+   ],
+   "zh": [
+    "侧面的结构图。头发和脸颜色不同，能看出头发的厚度。",
+    "切换到“服装”视图并移动“水平旋转”，从多个方向看头发的厚度。"
+   ],
+   "ja": [
+    "横から見た構造表示です。髪と顔が別の色に分かれ、髪の厚みが分かります。",
+    "表示を「服」に変えて「横回転」を動かし、髪の厚みをいろいろな方向から見てください。"
+   ],
+   "uz": [
+    "Yondan tuzilish koʻrinishi. Soch va yuz turli rangda, shuning uchun sochning qalinligi bilinadi.",
+    "Koʻrinishni «Kiyim»ga oʻtkazib, «Yonga aylanish»ni suring va soch qalinligini turli tomondan koʻring."
+   ],
+   "ru": [
+    "Вид строения сбоку. Волосы и лицо разного цвета, поэтому видна толщина волос.",
+    "Включите вид «Одежда» и двигайте «Поворот вбок», чтобы увидеть толщину волос с разных сторон."
+   ],
+   "vi": [
+    "Chế độ cấu trúc nhìn từ bên. Tóc và mặt khác màu nên thấy được độ dày của tóc.",
+    "Chuyển sang chế độ \"Trang phục\" và kéo \"Xoay ngang\" để xem độ dày của tóc từ nhiều hướng."
+   ]
+  }
  },
  "02_hair_bundles.html": {
   "see": "뒤에서 본 머리입니다. 머리카락이 다발로 나뉘어 흘러내립니다.",
@@ -107,7 +133,33 @@
     "w": 270,
     "h": 270
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "Hair seen from behind. It falls in separate strands.",
+    "Open Haru and choose \"Tied hair\" in the Clothes panel. The strands gather at the tied point."
+   ],
+   "zh": [
+    "从背后看的头发，分成一束束垂下。",
+    "打开 Haru，在服装面板选择“束发”，看发束如何汇集到扎起的点。"
+   ],
+   "ja": [
+    "後ろから見た髪です。髪が束に分かれて流れ落ちます。",
+    "ハルを開き、服の操作パネルで「結んだ髪」に変えて、束が結び目に集まるのを見てください。"
+   ],
+   "uz": [
+    "Orqadan soch. U tutamlarga boʻlinib tushadi.",
+    "Haruni ochib, kiyim panelida «Bogʻlangan soch»ni tanlang. Tutamlar bogʻlangan nuqtaga yigʻiladi."
+   ],
+   "ru": [
+    "Волосы сзади. Они спадают отдельными прядями.",
+    "Откройте Хару и выберите «Собранные волосы» на панели одежды. Пряди сходятся в месте завязки."
+   ],
+   "vi": [
+    "Tóc nhìn từ phía sau, rủ xuống thành từng lọn.",
+    "Mở Haru và chọn \"Tóc buộc\" trong bảng trang phục, xem các lọn tóc tụ về điểm buộc."
+   ]
+  }
  },
  "03_hair_color.html": {
   "see": "조금 위에서 본 머리입니다. 밝은 윤기가 머리 흐름을 가로질러 띠처럼 놓였습니다.",
@@ -162,7 +214,33 @@
     "w": 270,
     "h": 270
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "Hair seen from slightly above. The bright shine lies like a band across the flow of the hair.",
+    "Move \"Side turn\" and see how far the band of shine continues."
+   ],
+   "zh": [
+    "从稍高处看的头发。明亮的光泽像一条带子横过发流。",
+    "移动“水平旋转”，看看光泽带延伸到哪里。"
+   ],
+   "ja": [
+    "少し上から見た髪です。明るいつやが髪の流れを横切り、帯のように入っています。",
+    "「横回転」を動かし、つやの帯がどこまで続くか見てください。"
+   ],
+   "uz": [
+    "Biroz tepadan koʻrilgan soch. Yorqin yaltirash soch oqimini kesib oʻtgan tasmadek yotadi.",
+    "«Yonga aylanish»ni surib, yaltiroq tasma qayergacha davom etishini koʻring."
+   ],
+   "ru": [
+    "Волосы чуть сверху. Светлый блик лежит полосой поперёк направления волос.",
+    "Двигайте «Поворот вбок» и посмотрите, докуда тянется блик."
+   ],
+   "vi": [
+    "Tóc nhìn hơi từ trên. Vệt bóng sáng nằm như một dải băng cắt ngang dòng tóc.",
+    "Kéo \"Xoay ngang\" và xem dải bóng kéo dài đến đâu."
+   ]
+  }
  },
  "04_hair_motion.html": {
   "see": "앞으로 뛰어나가는 몸입니다. 긴 머리의 끝이 몸보다 뒤에 남습니다.",
@@ -217,6 +295,32 @@
     "w": 270,
     "h": 360
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "A body dashing forward. The ends of the long hair stay behind the body.",
+    "Play the \"Walking\" motion and compare the hair when moving slowly."
+   ],
+   "zh": [
+    "向前冲的身体。长发的末端落在身体后面。",
+    "播放“行走”动作，与缓慢移动时的头发比较。"
+   ],
+   "ja": [
+    "前へ飛び出す体です。長い髪の先が体より後ろに残ります。",
+    "動きで「歩く」を再生し、ゆっくり動くときの髪と比べてください。"
+   ],
+   "uz": [
+    "Oldinga otilgan tana. Uzun sochning uchlari tanadan orqada qoladi.",
+    "«Yurish» harakatini ijro etib, sekin harakatdagi soch bilan solishtiring."
+   ],
+   "ru": [
+    "Тело в рывке вперёд. Концы длинных волос остаются позади.",
+    "Запустите движение «Ходьба» и сравните волосы при медленном шаге."
+   ],
+   "vi": [
+    "Cơ thể lao về trước. Đuôi tóc dài còn ở phía sau thân.",
+    "Phát chuyển động \"Đi bộ\" và so với tóc khi di chuyển chậm."
+   ]
+  }
  }
 }
