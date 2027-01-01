@@ -240,12 +240,12 @@ P.p1_length=function(h){var ln=rngIn(h,'len'),end='out',W=560,H=400;seg(h,'butto
     headS(s,{cx:cx,cy:cy,r:r,who:'haru',col:HC.bob,len:L,end:end==='hide'?'flat':end,bang:end==='hide'?10:4,vol:10,locks:6,inner:0});
     [['耳朵',cy+r*0.2],['后颈',cy+r*0.85],['肩膀',cy+r*1.5]].forEach(function(m){el('line',{x1:60,y1:m[1],x2:400,y2:m[1],stroke:C.blue,'stroke-width':1,'stroke-dasharray':'4 4'},s);ktxt(s,56,m[1]+4,m[0],{size:12,fill:C.blue,anchor:'end'});});
     var nm=lenName(L);ktxt(s,420,60,nm,{size:16,fill:C.ink,weight:700});ktxt(s,420,88,'印象：'+IMP[end],{size:14,fill:C.teal,weight:700});
-    out(h).innerHTML='长度 '+L+' → <b>'+nm+'</b>'+(L<=2?'（耳朵可见，位于后颈上方）':L<=5?'（覆盖耳朵，但未触及肩膀之前）':'（肩膀以下）')+' · 末端: '+{out:'向外弹起',in:'向内卷',flat:'齐切',hide:'遮住一只眼睛'}[end]+' → 印象 <b>'+IMP[end]+'</b>(예시 판정).';}
+    out(h).innerHTML='长度 '+L+' → <b>'+nm+'</b>'+(L<=2?'（耳朵可见，位于后颈上方）':L<=5?'（覆盖耳朵，但未触及肩膀之前）':'（肩膀以下）')+' · 末端: '+{out:'向外弹起',in:'向内卷',flat:'齐切',hide:'遮住一只眼睛'}[end]+' → 印象 <b>'+IMP[end]+'</b>（示例判定）。';}
   onIn(ln,draw);draw();};
 
 P.p1_order=function(h){var W=520,H=360,done=[],warn='';var NAMES=['中线·发际线','刘海','侧发','后脑发','整理·碎发'];
   ctl(h).querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.s;if(k==='r'){done=[];warn='';draw();return;}k=+k;if(done.indexOf(k)>=0)return;
-    warn=k!==done.length?'顺序错了。现在是 <b>'+NAMES[done.length]+'</b> 차례입니다. '+(k===3?'如果先画后发，就不知道刘海会遮住多少脸，之后还得返工修改。':k===4?'如果先加碎发，整体的流动感就会消失。':'先从靠近脸部的部分开始整理。'):'';if(!warn)done.push(k);draw();});});
+    warn=k!==done.length?'顺序错了。现在是 <b>'+NAMES[done.length]+'</b> 轮到了。 '+(k===3?'如果先画后发，就不知道刘海会遮住多少脸，之后还得返工修改。':k===4?'如果先加碎发，整体的流动感就会消失。':'先从靠近脸部的部分开始整理。'):'';if(!warn)done.push(k);draw();});});
   function draw(){var s=svgOf(h,W,H),cx=260,cy=170,r=80,last=done[done.length-1];el('rect',{x:0,y:0,width:W,height:H,fill:'#fbfcfd'},s);
     function c(k){return k===last?C.orange:INK;}var col=HC.bob;
     if(done.indexOf(3)>=0)el('path',{d:'M'+P2(cx-r*1.1,cy)+' A'+(r*1.1)+','+(r*1.15)+' 0 0 1 '+P2(cx+r*1.1,cy)+' L'+P2(cx+r*1.05,cy+r*0.95)+' L'+P2(cx-r*1.05,cy+r*0.95)+'Z',fill:col,stroke:c(3),'stroke-width':2.4},s);
@@ -256,7 +256,7 @@ P.p1_order=function(h){var W=520,H=360,done=[],warn='';var NAMES=['中线·发�
     if(done.indexOf(1)>=0)el('path',{d:'M'+P2(cx-r*0.95,cy-r*0.1)+' Q'+P2(cx-r,cy-r*1.15)+' '+P2(cx,cy-r*1.15)+' Q'+P2(cx+r,cy-r*1.15)+' '+P2(cx+r*0.95,cy-r*0.1)+' L'+P2(cx+r*0.6,cy-r*0.2)+' L'+P2(cx+r*0.35,cy-r*0.05)+' L'+P2(cx+r*0.1,cy-r*0.22)+' L'+P2(cx-r*0.15,cy-r*0.04)+' L'+P2(cx-r*0.4,cy-r*0.2)+' L'+P2(cx-r*0.65,cy-r*0.06)+'Z',fill:col,stroke:c(1),'stroke-width':2.2},s);
     if(done.indexOf(4)>=0){[[cx-r*0.3,cy-r*1.15,cx-r*0.45,cy-r*1.35],[cx+r*0.2,cy-r*1.15,cx+r*0.3,cy-r*1.38],[cx+r*1.05,cy+r*0.4,cx+r*1.25,cy+r*0.35]].forEach(function(q){el('path',{d:'M'+P2(q[0],q[1])+' Q'+P2((q[0]+q[2])/2+6,(q[1]+q[3])/2)+' '+P2(q[2],q[3]),fill:'none',stroke:C.orange,'stroke-width':1.6},s);});}
     NAMES.forEach(function(n,i){var on=done.indexOf(i)>=0;el('rect',{x:16,y:20+i*30,width:130,height:24,rx:6,fill:on?'#ecf7ef':'#f2f4f7',stroke:on?C.green:'#d5dbe2'},s);ktxt(s,24,37+i*30,(i+1)+' '+n,{size:12,fill:on?C.green:C.muted});});
-    out(h).innerHTML=warn||(done.length===5?'五个步骤已完成 — 从靠近脸部的开始，由大到小逐层叠加。':done.length?'<b>'+NAMES[done[done.length-1]]+'</b>까지 완료. 다음은 '+NAMES[done.length]+'.':'① 请先从中线和额头线开始按压。');}
+    out(h).innerHTML=warn||(done.length===5?'五个步骤已完成 — 从靠近脸部的开始，由大到小逐层叠加。':done.length?'<b>'+NAMES[done[done.length-1]]+'</b>已完成。下一个是 '+NAMES[done.length]+'.':'① 请先从中线和额头线开始按压。');}
   draw();};
 
 /* ===================== 2부 ===================== */
@@ -287,7 +287,7 @@ P.p2_tie=function(h){var c=ctl(h),ht=rngIn(h,'h'),chk=c.querySelector('input[typ
     if(chk.checked){for(var i=0;i<6;i++){var x=180+i*24;el('path',{d:'M'+P2(x,100)+' L'+P2(x+2,170),fill:'none',stroke:C.red,'stroke-width':1.6},s);}}
     var imp=v>=7?'轻快':v>=4?'普通':'沉稳成熟';ktxt(s,420,60,'扎束高度 '+v,{fill:C.ink,weight:700});ktxt(s,420,84,'印象：'+imp,{fill:C.teal,weight:700});
     out(h).innerHTML=chk.checked?'<b style="color:'+C.red+'">忽略流向</b> — 上方发束与束点无关地向下垂落，看起来像尾巴是后来粘上去的（第6部分 f4）。':
-      ({pony:'马尾',twin:'双侧扎束',half:'半扎发'}[tie])+' · 额线的8束发丝全部汇聚到束点，束点高度 '+v+' → <b>'+imp+'</b>(예시 판정).'+(tie==='twin'?' 两侧束发因发型名称可能显得年轻，因此AI文本中需写明高度和长度（第6部分）。':'');}
+      ({pony:'马尾',twin:'双侧扎束',half:'半扎发'}[tie])+' · 额线的8束发丝全部汇聚到束点，束点高度 '+v+' → <b>'+imp+'</b>（示例判定）。'+(tie==='twin'?' 两侧束发因发型名称可能显得年轻，因此AI文本中需写明高度和长度（第6部分）。':'');}
   onIn(ht,draw);chk.addEventListener('change',draw);draw();};
 
 function curlLen(r,p,n){return n*Math.sqrt(Math.pow(2*Math.PI*r,2)+p*p);}
@@ -298,7 +298,7 @@ P.p2_curl=function(h){var R=rngIn(h,'r'),Pp=rngIn(h,'p'),Nn=rngIn(h,'n'),m='curl
         if(cmd==='F'){front+=(front&&prevF?' L':' M')+P2(x,y);}else{back+=(back&&!prevF?' L':' M')+P2(x,y);}var prevF=cmd==='F';}
       el('path',{d:back,fill:'none',stroke:'#c9b07a','stroke-width':7,'stroke-linecap':'round',opacity:0.6},s);el('path',{d:front,fill:'none',stroke:HC.blonde,'stroke-width':11,'stroke-linecap':'round'},s);el('path',{d:front,fill:'none',stroke:INK,'stroke-width':1.2},s);
       var Lh=curlLen(r,p,n),dr=n*p;ktxt(s,330,60,'头发长度 '+f2(Lh,1)+'cm',{fill:C.ink,weight:700,size:14});ktxt(s,330,86,'下垂高度 '+f2(dr,1)+'cm',{fill:C.teal,weight:700,size:14});ktxt(s,330,112,'看起来变短的倍数 '+f2(Lh/dr,1)+'倍',{fill:C.orange,weight:700,size:14});
-      out(h).innerHTML='一圈 = √((2 × π × '+r+')² + '+p+'²) ≈ '+f2(Lh/n,2)+'cm, × '+n+'圈数 = <b>'+f2(Lh,1)+'cm</b>。垂下的高度为 '+n+' × '+p+' = '+f2(dr,1)+'cm → 약 '+f2(Lh/dr,1)+'看起来变短了。前面的沟槽深一些，向后转的沟槽浅一些。';}
+      out(h).innerHTML='一圈 = √((2 × π × '+r+')² + '+p+'²) ≈ '+f2(Lh/n,2)+'cm, × '+n+'圈数 = <b>'+f2(Lh,1)+'cm</b>。垂下的高度为 '+n+' × '+p+' = '+f2(dr,1)+'cm → 约 '+f2(Lh/dr,1)+'看起来变短了。前面的沟槽深一些，向后转的沟槽浅一些。';}
     else{var sz=26;for(var j=0;j<n+3;j++){var w=sz*(1-j*0.06),y=y0+j*w*1.1;['#8a5a3c','#a06c48'].forEach(function(cc,q){var dx=(j%2?1:-1)*w*0.25*(q?-1:1);el('path',{d:'M'+P2(cx+dx,y)+' Q'+P2(cx+dx+w*0.9,y+w*0.55)+' '+P2(cx+dx,y+w*1.15)+' Q'+P2(cx+dx-w*0.9,y+w*0.55)+' '+P2(cx+dx,y)+'Z',fill:cc,stroke:INK,'stroke-width':1.6},s);});}
       out(h).innerHTML='麻花辫 — 柔和的菱形 '+(n+3)+'个重叠连接。越往下逐渐变小，末端就会变细，并在结内加入逐级收紧的流线。';}}
   [R,Pp,Nn].forEach(function(i){onIn(i,draw);});draw();};
@@ -334,7 +334,7 @@ P.p3_light=function(h){var c=ctl(h),q=rngIn(h,'q'),d=rngIn(h,'d'),chk=c.querySel
     if(hl)el('path',{d:'M'+P2(cx-r*0.7,cy-r*0.4)+' Q'+P2(cx,cy-r*0.72)+' '+P2(cx+r*0.7,cy-r*0.4),fill:'none',stroke:INK,'stroke-width':3},s);
     var look=Q>4?'看起来像灰发':'看起来像白发',age=D===0?'看起来年纪较大':D<=30?'尚有生气的白发':D<=40?'花白的头发':'看起来像灰发';
     ktxt(s,380,60,look,{fill:Q>4?C.red:C.green,weight:700});ktxt(s,380,86,age,{fill:C.teal,weight:700,size:13});if(hl)ktxt(s,380,112,'发际线 → 看起来较沉重',{fill:C.red,size:13});
-    out(h).innerHTML='线条·色调的量 '+Q+' → <b>'+look+'</b>(예시 판정: 4를 넘으면 회색). 짙은 머리 '+D+'% → '+age+'.'+(hl?' 已画出额线，发际与额头之间形成边界。浅色发只描绘流向。':'');}
+    out(h).innerHTML='线条·色调的量 '+Q+' → <b>'+look+'</b>（示例判定：超过4则为灰色）。深色头发 '+D+'% → '+age+'.'+(hl?' 已画出额线，发际与额头之间形成边界。浅色发只描绘流向。':'');}
   [q,d].forEach(function(i){onIn(i,draw);});chk.addEventListener('change',draw);draw();};
 
 P.p3_black=function(h){var w=rngIn(h,'w'),wv=rngIn(h,'wave'),W=540,H=360;
@@ -455,7 +455,7 @@ P.p5_vfx=function(h){var g=rngIn(h,'g'),f=rngIn(h,'f'),cl=rngIn(h,'c'),ku=rngIn(
       var thin=Math.min(10,Math.round(F/200));for(var q=0;q<thin;q++){var pp=curve((rr()-0.5)*26,rr()*6);ctx.strokeStyle='rgba(170,125,85,.55)';ctx.lineWidth=1;ctx.beginPath();pp.forEach(function(p_,k){if(k)ctx.lineTo(p_[0],p_[1]);else ctx.moveTo(p_[0],p_[1]);});ctx.stroke();}
       var gp=curve(0,0);ctx.strokeStyle='#6b4430';ctx.lineWidth=3.2;ctx.beginPath();gp.forEach(function(p_,k){if(k)ctx.lineTo(p_[0],p_[1]);else ctx.moveTo(p_[0],p_[1]);});ctx.stroke();}
     var tot=G*F;ctx.fillStyle=C.ink;ctx.font='700 14px '+KFONT;ctx.fillText('绘制的发束 '+tot.toLocaleString('ko-KR'),20,330);ctx.fillText('计算量 '+f2(G/200,2)+'倍',300,330);
-    out(h).innerHTML='发丝数量 = '+G+' × '+F+' = <b>'+tot.toLocaleString('ko-KR')+'</b> · 계산량은 가이드 수에 비례해 기준(200)의 '+f2(G/200,2)+'倍 · 块 '+cl.value+(Cl<0.2?' — 均匀铺开，看起来像一团棉絮':Cl>0.6?' — 发束轮廓清晰':'')+' · 卷曲 '+ku.value+'.';}
+    out(h).innerHTML='发丝数量 = '+G+' × '+F+' = <b>'+tot.toLocaleString('ko-KR')+'</b> · 计算量与引导线数量成正比，为基准（200）的 '+f2(G/200,2)+'倍 · 块 '+cl.value+(Cl<0.2?' — 均匀铺开，看起来像一团棉絮':Cl>0.6?' — 发束轮廓清晰':'')+' · 卷曲 '+ku.value+'.';}
   [g,f,cl,ku].forEach(function(i){onIn(i,draw);});draw();};
 
 var STYLEL={pixel:[4,0,'像素画'],anime:[12,1,'动漫风'],semireal:[30,1,'半丝'],photo:[60,2,'写实风']};
@@ -465,7 +465,7 @@ P.p5_style=function(h){var st='anime',W=540,H=330;seg(h,'button[data-s]',functio
     if(st==='pixel')s.setAttribute('shape-rendering','crispEdges');if(st==='photo'){for(var i=0;i<14;i++){el('path',{d:'M'+P2(140+i*9,70)+' q '+(i%2?6:-6)+',-14 '+(i%2?2:-3)+',-22',fill:'none',stroke:'#c9a96c','stroke-width':0.8},s);}}
     el('line',{x1:110,y1:o.top+(130+66*0.2-o.top)*0.45,x2:290,y2:o.top+(130+66*0.2-o.top)*0.45,stroke:C.orange,'stroke-width':1,'stroke-dasharray':'4 4'},s);ktxt(s,20,o.top+(130+66*0.2-o.top)*0.45-6,'光泽带高度（保持不变）',{size:12,fill:C.orange});
     ktxt(s,400,60,S[2],{fill:C.ink,weight:700,size:15});ktxt(s,400,86,'束 '+S[0]+'个',{size:13});ktxt(s,400,108,'束内线条 '+S[1]+'个',{size:13});
-    out(h).innerHTML=S[2]+' — 发束 <b>'+S[0]+'个</b>，发束中的线 '+S[1]+'个'+(st==='photo'?' + 散落的细毛':'')+'. 윤기 띠 높이와 머리 흐름은 네 화풍 모두 같습니다(예시 구간: 픽셀 3~5, 애니 8~15, 반실사 20~40).';}
+    out(h).innerHTML=S[2]+' — 发束 <b>'+S[0]+'个</b>，发束中的线 '+S[1]+'个'+(st==='photo'?' + 散落的细毛':'')+'。光泽带高度与发流在四种画风中相同（示例区间：像素 3~5，动画 8~15，半写实 20~40）。';}
   draw();};
 
 /* ===================== 6부 ===================== */
@@ -473,9 +473,9 @@ var CHECK=['① 骨架(额头线·分缝·体积)','② 发束·走向(接触处
 var FAILAT=[0,0,1,1,2,3,3,4];var FAILWHY=['发缝从发际线前端开始，将额头分开。','体积为0，假发紧贴头皮。','没有分束，一根根画出来，变成了一团铁丝。','束没有汇聚到扎束点。','光泽以与发流平行的线条呈现。','风向有两种——只有前额的发丝朝相反方向。','头发湿了，但发束、蓬松度和重量却没有变化。','遮挡区域覆盖了脸部，且没有固定部件。'];
 P.p6_check=function(h){var c=ctl(h),sel=c.querySelector('select');h.innerHTML='';var list=document.createElement('div');list.style.cssText='display:flex;flex-direction:column;gap:6px';h.appendChild(list);var done=0;
   function build(){list.innerHTML='';done=0;CHECK.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='btn';b.style.textAlign='left';b.textContent=t;b.addEventListener('click',function(){press(i,b);});list.appendChild(b);});out(h).innerHTML='请<b>从上到下</b>逐项核对检查表。';}
-  function press(i,b){var f=+sel.value,at=FAILAT[f];if(i!==done){out(h).innerHTML='按顺序来！先 <b>'+CHECK[done]+'</b>을 보세요. 큰 원리에서 작은 표현 순서입니다.';return;}
+  function press(i,b){var f=+sel.value,at=FAILAT[f];if(done>=99)return;if(i!==done){out(h).innerHTML='按顺序来！先 <b>'+CHECK[done]+'</b>。顺序是从大原理到小表现。';return;}
     if(i<at){b.style.borderColor=C.green;b.style.background='#ecf7ef';b.textContent=CHECK[i]+' — 通过';done++;out(h).innerHTML=CHECK[i]+' 通过。进入下一项。';}
-    else{b.style.borderColor=C.red;b.style.background='#fdeceb';b.textContent=CHECK[i]+' — 卡在这里';done=99;out(h).innerHTML='<b>'+CHECK[i]+'</b>에서 처음 걸렸습니다: '+FAILWHY[f]+' 下方失败卡片 f'+(f+1)+'请查看需要修正的部分。';}}
+    else{b.style.borderColor=C.red;b.style.background='#fdeceb';b.textContent=CHECK[i]+' — 卡在这里';done=99;out(h).innerHTML='<b>'+CHECK[i]+'</b>处首次卡住： '+FAILWHY[f]+' 下方失败卡片 f'+(f+1)+'请查看需要修正的部分。';}}
   sel.addEventListener('change',build);build();};
 function board(el_,items){el_.innerHTML=items.map(function(it){return '<div class="'+(it[2]?'good':'bad')+'"><span>'+it[0]+'</span><b>'+it[1]+'</b></div>';}).join('');}
 function say(el_,lines){el_.innerHTML=lines.map(function(l){return '<div class="line"><img src="../assets/chars/'+l[0]+'_'+l[1]+'.webp" alt="" width="48" height="48"><div class="bub"><b>'+l[2]+'</b>'+l[3]+'</div></div>';}).join('');}
@@ -505,7 +505,7 @@ function salon(){var S=document.getElementById('salon');if(!S)return;var q=funct
     var s2=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'印象评分条'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s2);
     Object.keys(ORDN).forEach(function(k,i){var on=im.indexOf(k)>=0;el('rect',{x:90,y:14+i*36,width:on?240:30,height:24,rx:5,fill:on?(k===o.order?C.teal:'#9fd8cf'):'#e3e8ee'},s2);ktxt(s2,84,31+i*36,ORDN[k],{size:12.5,anchor:'end',fill:C.ink});});
     var M=[o.order==='lively'&&hit&&ok,o.order==='mystic'&&hit&&ok,o.order==='neat'&&hit&&o.part>=2&&o.vol>=1];if(st.touched)missions(S.querySelector('.missions'),M,true);
-    say(S.querySelector('.talk'),[['doctor','e10','博士','指令为 \\\''+ORDN[o.order]+'\'. '+(hit?'符合指令所描述的样子。':'看起来仍与指令不符。')],['haru','e10','助手',lenName(o.len)+', 끝 '+{out:'外侧',in:'内侧',flat:'齐切'}[o.end]+', 앞머리 '+o.bang+(o.bang>=9?'（遮住一只眼睛）':'')+', 부피 '+o.vol+'cm。轮廓宽度 16 + 2 × '+o.vol+' = '+f2(16+2*o.vol,1)+'cm.'],
+    say(S.querySelector('.talk'),[['doctor','e10','博士','指令为 \\\''+ORDN[o.order]+'\'. '+(hit?'符合指令所描述的样子。':'看起来仍与指令不符。')],['haru','e10','助手',lenName(o.len)+'，末端 '+{out:'外侧',in:'内侧',flat:'齐切'}[o.end]+'，刘海 '+o.bang+(o.bang>=9?'（遮住一只眼睛）':'')+'，体积 '+o.vol+'cm。轮廓宽度 16 + 2 × '+o.vol+' = '+f2(16+2*o.vol,1)+'cm.'],
       ['fruitfly','e09','果蝇','判定规则（示例）：\\\''+ORDN[o.order]+'\' = '+RULE[o.order]+'。戴正的假发 = 发缝后方 0cm 以上 + 体积 1cm 以上。'],['x2','e09','评审团 X2',o.part<0?'发缝在发际线前面。额头看起来被分开了。':o.vol<1?'体积还不到1厘米，像头盔一样。':'发际线和蓬松度都已正确覆盖。'],['jupanbot','e16','算盘机器人',hit?'客人笑了！':'如果换成大一号的假发会怎样……原来不是这样！']]);});}
 function windT(){var S=document.getElementById('wind');if(!S)return;var q=function(n){return S.querySelector('[name='+n+']');};var W=360,H=320;
   wire(S,function(st){var w=+q('wind').value,L=+q('len').value,sf=+q('stiff').value,wet=q('wet').checked;
@@ -517,14 +517,14 @@ function windT(){var S=document.getElementById('wind');if(!S)return;var q=functi
     var s2=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'末端移动条'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s2);
     [['末端移动',clamp(dx,0,50)/50,C.teal],['风力',clamp(w*w,0,25)/25,C.blue],['延迟帧数',clamp(lag,0,10)/10,C.orange]].forEach(function(b,i){el('rect',{x:90,y:30+i*50,width:240*b[1],height:26,rx:5,fill:b[2]},s2);ktxt(s2,84,48+i*50,b[0],{size:12.5,anchor:'end',fill:C.ink});});
     var M=[w>=3&&dx>=25&&!wet,w>=3&&sf>=7&&dx<12&&!wet,wet&&w>=2&&dx<10];if(st.touched)missions(S.querySelector('.missions'),M,true);
-    say(S.querySelector('.talk'),[['doctor','e10','博士','风 '+w+', 힘은 풍속² = '+f2(w*w,2)+'. '+(wet?'淋湿后会变重，发束结成一团，飘动感会减弱。':'末端移动幅度最大。')],['fruitfly','e09','果蝇','计算值（示例）：侧向力 = 0.12 × 风速²'+(wet?' × 0.6（发束聚拢承受的宽度）':'')+' = '+f2(windForce(w,wet),3)+', 무게 '+(wet?'1.3':'1')+', 뻣뻣함 '+sf+' → 将发丝的12个节段计算600次，在静止姿态下测量末端位移。'],['haru','e10','助手',L+'cm 가발 끝이 '+f2(dx,1)+'cm 날려요. 고개를 돌리면 '+L+' ÷ 150 × 24 ≈ '+f2(lag,0)+'张 稍后跟上。'],
+    say(S.querySelector('.talk'),[['doctor','e10','博士','风 '+w+'，力 = 风速² '+f2(w*w,2)+'. '+(wet?'淋湿后会变重，发束结成一团，飘动感会减弱。':'末端移动幅度最大。')],['fruitfly','e09','果蝇','计算值（示例）：侧向力 = 0.12 × 风速²'+(wet?' × 0.6（发束聚拢承受的宽度）':'')+' = '+f2(windForce(w,wet),3)+'，重量 '+(wet?'1.3':'1')+'，硬挺度 '+sf+' → 将发丝的12个节段计算600次，在静止姿态下测量末端位移。'],['haru','e10','助手',L+'cm 假发末端 '+f2(dx,1)+'cm 飘起。转头时 '+L+' ÷ 150 × 24 ≈ '+f2(lag,0)+'张 稍后跟上。'],
       ['x3','e24','评审团 X3',dx>=25?'我的兜帽水滴都飘得比这个更远！':dx<5?'几乎没有晃动。风再大一点？':'轻轻摇曳。'],['jupanbot','e16','算盘机器人',sf>=7?'僵硬挺直，像木板一样撑着！':'我学过不能整个倾斜！']]);});}
 function workshop(){var S=document.getElementById('workshop');if(!S)return;var touched=false;var get=hairForm(S.querySelector('.ow'),function(){touched=true;upd();});var job=S.querySelector('[name=job]');job.addEventListener('change',function(){touched=true;upd();});
   function upd(){var o=get();var r=hairPrompt(o);S.querySelector('.g1 pre').textContent=r.text;var jobOk={swap:o.keep&&!!o.len,wind:o.move==='wind'&&!!o.lock,manga:!!o.color&&!!o.shine}[job.value];
     board(S.querySelector('.board'),[['检查表',r.score+' / 8',r.score===8],['符合请求情境',jobOk?'正确':'不足',jobOk],['固定（脸部）',o.keep?'有':'无',o.keep],['年龄标注',o.neg?'成人明示':'无',o.neg]]);
     var s=el('svg',{viewBox:'0 0 360 270',role:'img','aria-label':'检查表进度条'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s);HP.forEach(function(p,i){var ok=!!o[p[0]];el('rect',{x:110,y:10+i*31,width:ok?220:40,height:20,rx:4,fill:ok?C.teal:'#e3e8ee'},s);ktxt(s,104,25+i*31,p[1],{size:11.5,anchor:'end',fill:C.ink});});
     var M=[r.score===8,job.value==='wind'&&o.move==='wind'&&!!o.lock,o.color==='black'&&(o.shine==='band'||o.shine==='manga')&&/band/.test(r.text)];if(touched)missions(S.querySelector('.missions'),M,true);
-    say(S.querySelector('.talk'),[['doctor','e10','博士','请求情境：'+job.options[job.selectedIndex].text+'. '+(jobOk?'包含了所需的部件。':'缺少了这一情境必需的部件。')],['haru','e10','助手','检查表 '+r.score+' / 8'+(r.miss.length?', 빠진 것: '+r.miss.join(', '):'!')],['fruitfly','e09','果蝇',o.keep?'有了固定部件，只有假发会改变，脸部保持不变。':'如果没有固定部件，更换假发时脸部也可能随之改变（第6部分 f8）。'],['jupanbot','e16','算盘机器人',r.score===8?'八块拼图完成！这次我赢了！':'还剩拼图！我会一块一块填满！']]);}
+    say(S.querySelector('.talk'),[['doctor','e10','博士','请求情境：'+job.options[job.selectedIndex].text+'. '+(jobOk?'包含了所需的部件。':'缺少了这一情境必需的部件。')],['haru','e10','助手','检查表 '+r.score+' / 8'+(r.miss.length?'，缺少: '+r.miss.join(', '):'!')],['fruitfly','e09','果蝇',o.keep?'有了固定部件，只有假发会改变，脸部保持不变。':'如果没有固定部件，更换假发时脸部也可能随之改变（第6部分 f8）。'],['jupanbot','e16','算盘机器人',r.score===8?'八块拼图完成！这次我赢了！':'还剩拼图！我会一块一块填满！']]);}
   var cp=S.querySelector('.copy');if(cp)cp.addEventListener('click',function(){var t=S.querySelector('.g1 pre').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){cp.textContent='已复制';},function(){cp.textContent='请手动选择并复制';});});upd();}
 var DESK_CA=['发缝位置(发际线)','没有体积','无束（一根一根）','忽略扎束点','光泽方向','风向两种','湿发重量','遮挡区域过大'];
 var DESK_SYM=['分界线穿过刘海，一直延伸到额头上方','假发紧贴头骨形状，像游泳帽一样','头发由数百根细线覆盖，像一团灰色铁丝','虽是马尾，但头顶的头发却像披散的直发一样向下流淌','白色光泽沿发丝方向画成竖线','后发向右飘，刘海向左飘','场景是浑身湿透，但头发却蓬松干爽','只换了假发，眼睛颜色和脸型却都变了'];
@@ -544,12 +544,12 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='已复制';},function(){b.textContent='请手动选择并复制';});else b.textContent='请手动选择并复制';});
 /* ===================== 퀴즈·지식 색인·꾸러미 ===================== */
 function quiz(q){var ans=+q.getAttribute('data-ans');var fb=q.querySelector('.fb');var OK=q.querySelector('.qok'),NO=q.querySelector('.qno');q.querySelectorAll('.opts button').forEach(function(b,i){b.addEventListener('click',function(){q.querySelectorAll('.opts button').forEach(function(x){x.classList.remove('ok','no');});b.classList.add(i===ans?'ok':'no');fb.innerHTML=i===ans?'⭕ '+OK.innerHTML:'❌ '+NO.innerHTML;});});}
-function kg(){var raw=document.getElementById('kg-raw');var mount=document.getElementById('kg-mount');if(!raw||!mount)return;var K=JSON.parse(raw.textContent);
+function kg(){var raw=document.getElementById('kg-raw');var mount=document.getElementById('kg-mount');if(!raw||!mount)return;var K=JSON.parse(raw.textContent);var LG=(document.documentElement.lang||'ko').slice(0,2);function tx(o){o=o||{};return o[LG]||o.en||o.ko||'';}
   mount.innerHTML='<input class="kg-search" type="search"><div class="kg-list"></div>';var list=mount.querySelector('.kg-list'),inp=mount.querySelector('input');inp.placeholder='寻找概念（例如：阴影、皱纹、强度）';inp.setAttribute('aria-label','知识索引搜索');
   var TY={Concept:'概念',Method:'方法',Analogy:'比喻',Application:'用途',OpenQuestion:'开放式问题'};var pre=document.body.getAttribute('data-root')||'';
-  function render(){var qv=inp.value.trim().toLowerCase();list.innerHTML=K.nodes.filter(function(n){return !qv||(n.label.ko+' '+n.label.en+' '+((n.definition||{}).ko||'')).toLowerCase().indexOf(qv)>=0;}).map(function(n){
-    var nb=K.edges.filter(function(e){return e.s===n.id||e.o===n.id;}).map(function(e){var o=e.s===n.id?e.o:e.s;var m=K.nodes.filter(function(x){return x.id===o;})[0];return m?m.label.ko:'';}).filter(Boolean);
-    return '<div class="kg-item"><span class="t">'+(TY[n.type]||n.type)+'</span><b>'+n.label.ko+'</b><span class="muted">'+n.label.en+'</span><div>'+((n.definition||{}).ko||'')+'</div>'+(nb.length?'<div class="muted" style="font-size:12.5px">이웃: '+nb.join(', ')+'</div>':'')+'<a href="'+pre+n.page+n.anchor+'">前往查看说明 →</a></div>';}).join('');}
+  function render(){var qv=inp.value.trim().toLowerCase();list.innerHTML=K.nodes.filter(function(n){return !qv||(n.label.ko+' '+n.label.en+' '+tx(n.label)+' '+tx(n.definition||{ko:''})).toLowerCase().indexOf(qv)>=0;}).map(function(n){
+    var nb=K.edges.filter(function(e){return e.s===n.id||e.o===n.id;}).map(function(e){var o=e.s===n.id?e.o:e.s;var m=K.nodes.filter(function(x){return x.id===o;})[0];return m?tx(m.label):'';}).filter(Boolean);
+    return '<div class="kg-item"><span class="t">'+(TY[n.type]||n.type)+'</span><b>'+tx(n.label)+'</b><span class="muted">'+(tx(n.label)===n.label.en?'':n.label.en)+'</span><div>'+tx(n.definition||{ko:''})+'</div>'+(nb.length?'<div class="muted" style="font-size:12.5px">相邻: '+nb.join(', ')+'</div>':'')+'<a href="'+pre+n.page+n.anchor+'">前往查看说明 →</a></div>';}).join('');}
   inp.addEventListener('input',render);render();var ex=document.getElementById('export-mount');if(!ex)return;
   ex.innerHTML='<div class="exp-btns"><button class="btn" data-x="json">kg.json</button><button class="btn" data-x="ld">JSON-LD</button><button class="btn" data-x="ttl">Turtle (Protégé)</button><button class="btn" data-x="csv">CSV (Neo4j·Gephi)</button><button class="btn" data-x="bib">BibTeX</button><button class="btn" data-x="ris">RIS</button></div>';
   function dl(name,text,type){var b=new Blob([text],{type:type||'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
@@ -566,4 +566,35 @@ function boot(){document.querySelectorAll('[data-panel]').forEach(function(h){va
   document.querySelectorAll('.quiz').forEach(quiz);kg();practice();
   var pr=document.getElementById('prog');if(pr)window.addEventListener('scroll',function(){var d=document.documentElement;pr.style.width=(100*d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight))+'%';},{passive:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+/* ---------- 외국어판: 그림 안 글자가 상자·옆 글자·그림 밖으로 넘치면 글자 크기만 줄인다 ---------- */
+(function(){
+  var T=0;
+  function bb(e){try{return e.getBBox();}catch(x){return null;}}
+  function shrink(t,k){var b=+t.dataset.fs0||parseFloat(getComputedStyle(t).fontSize)||12;t.dataset.fs0=b;var c=parseFloat(t.style.fontSize)||b;t.style.fontSize=Math.max(b*0.55,c*k).toFixed(2)+'px';}
+  function one(svg){
+    var vb=svg.viewBox&&svg.viewBox.baseVal;if(!vb||!vb.width||!svg.getClientRects().length)return;
+    var ts=[].slice.call(svg.querySelectorAll('text')).filter(function(t){return !t.closest('[transform],defs')&&t.textContent.trim().length>1;});if(!ts.length)return;
+    var rs=[].slice.call(svg.querySelectorAll('rect')).filter(function(r){return !r.closest('[transform],defs');}).map(bb).filter(function(r){return r&&r.width>24&&r.height>12&&r.height<90&&r.width<vb.width*0.8;});
+    ts.forEach(function(t){t.style.fontSize='';
+      var b=bb(t);if(!b||!b.width)return;
+      var L=vb.x+2,R=vb.x+vb.width-2,an=getComputedStyle(t).textAnchor,x=an==='middle'?b.x+b.width/2:an==='end'?b.x+b.width:b.x;
+      var room=an==='middle'?2*Math.min(x-L,R-x):an==='end'?x-L:R-x;if(room>20&&b.width>room)shrink(t,room/b.width);
+      b=bb(t);var cy=b.y+b.height/2;
+      rs.forEach(function(r){if(cy<r.y||cy>r.y+r.height||x<r.x-1||x>r.x+r.width+1)return;if(an!=='middle'&&b.width>r.width*2.2)return;
+        var w=an==='middle'?2*Math.min(x-r.x,r.x+r.width-x)-4:an==='end'?x-r.x-3:r.x+r.width-x-3;
+        if(w>r.width*0.5&&b.width>w){shrink(t,w/b.width);b=bb(t);}});
+    });
+    for(var n=0;n<3;n++){var B=ts.map(bb),hit=false;
+      for(var i=0;i<ts.length;i++)for(var j=i+1;j<ts.length;j++){var p=B[i],q=B[j];if(!p||!q)continue;
+        var oy=Math.min(p.y+p.height,q.y+q.height)-Math.max(p.y,q.y),ox=Math.min(p.x+p.width,q.x+q.width)-Math.max(p.x,q.x);
+        if(oy>Math.min(p.height,q.height)*0.5&&ox>-4&&ox<Math.min(p.width,q.width)*0.9){var k=Math.max(0.7,1-(ox+6)/(p.width+q.width));shrink(ts[i],k);shrink(ts[j],k);B[i]=bb(ts[i]);B[j]=bb(ts[j]);hit=true;}}
+      if(!hit)break;}
+  }
+  function run(){T=0;document.querySelectorAll('svg[viewBox]').forEach(function(s){if(s.querySelector('text'))one(s);});}
+  function ask(){if(!T)T=requestAnimationFrame(run);}
+  ['input','change','click'].forEach(function(e){document.addEventListener(e,ask);});
+  window.addEventListener('load',function(){ask();setTimeout(ask,400);});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ask);
+  if('IntersectionObserver' in window)document.addEventListener('DOMContentLoaded',function(){var o=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;}))ask();});document.querySelectorAll('.panel,.scene').forEach(function(p){o.observe(p);});});
 })();

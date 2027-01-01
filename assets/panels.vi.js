@@ -219,7 +219,7 @@ P.p1_part=function(h){var ps=rngIn(h,'ps'),hl=rngIn(h,'hl'),side='c',W=560,H=330
     // 앞에서 본 머리
     headS(s,{cx:410,cy:160,r:72,who:'haru',col:HC.bob,len:3,end:'in',bang:4,hl:l,part:p,side:side,vol:10,locks:6,inner:0});
     ktxt(s,410,24,'Tóc giả ngang vai nhìn từ phía trước',{anchor:'middle',fill:C.ink,weight:700});
-    var bad=p<0;out(h).innerHTML='Điểm bắt đầu rẽ ngôi: đường trán '+(p<0?'Trước <b style="color:'+C.red+'">'+num(-p,0)+'cm</b> — trở thành đường chia trán (6부 f1).':'Sau <b>'+p+'cm</b> — '+(p===0?'Ngay phía trên đường chân tóc nên hơi lộ ra.':'Ẩn giữa các lọn tóc mái.'))+
+    var bad=p<0;out(h).innerHTML='Điểm bắt đầu rẽ ngôi: đường trán '+(p<0?'Trước <b style="color:'+C.red+'">'+num(-p,0)+'cm</b> — thành đường cắt ngang trán (Phần 6 f1).':'Sau <b>'+p+'cm</b> — '+(p===0?'Ngay phía trên đường chân tóc nên hơi lộ ra.':'Ẩn giữa các lọn tóc mái.'))+
       ' · Chiều cao đường trán '+l+(l>=7?' — Trán rộng nên trông chín chắn hơn.':l<=3?' — Trán hẹp nên khuôn mặt trông nhỏ hơn.':' — Ở mức trung bình.');}
   [ps,hl].forEach(function(i){onIn(i,draw);});draw();};
 
@@ -465,7 +465,7 @@ P.p5_style=function(h){var st='anime',W=540,H=330;seg(h,'button[data-s]',functio
     if(st==='pixel')s.setAttribute('shape-rendering','crispEdges');if(st==='photo'){for(var i=0;i<14;i++){el('path',{d:'M'+P2(140+i*9,70)+' q '+(i%2?6:-6)+',-14 '+(i%2?2:-3)+',-22',fill:'none',stroke:'#c9a96c','stroke-width':0.8},s);}}
     el('line',{x1:110,y1:o.top+(130+66*0.2-o.top)*0.45,x2:290,y2:o.top+(130+66*0.2-o.top)*0.45,stroke:C.orange,'stroke-width':1,'stroke-dasharray':'4 4'},s);ktxt(s,20,o.top+(130+66*0.2-o.top)*0.45-6,'Chiều cao dải bóng (giữ nguyên)',{size:12,fill:C.orange});
     ktxt(s,400,60,S[2],{fill:C.ink,weight:700,size:15});ktxt(s,400,86,'Bó '+S[0]+'cái',{size:13});ktxt(s,400,108,'Đường trong bó '+S[1]+'cái',{size:13});
-    out(h).innerHTML=S[2]+' — bó <b>'+S[0]+' cái</b>, đường nằm trong bó '+S[1]+'cái'+(st==='photo'?' + 흩어진 가는 털':'')+'. Chiều cao dải bóng và dòng chảy của tóc giống nhau ở cả bốn phong cách (khoảng ví dụ: pixel 3~5, anime 8~15, bán tả thực 20~40).';}
+    out(h).innerHTML=S[2]+' — bó <b>'+S[0]+' cái</b>, đường nằm trong bó '+S[1]+'cái'+(st==='photo'?' + tóc tơ lòa xòa':'')+'. Chiều cao dải bóng và dòng chảy của tóc giống nhau ở cả bốn phong cách (khoảng ví dụ: pixel 3~5, anime 8~15, bán tả thực 20~40).';}
   draw();};
 
 /* ===================== 6부 ===================== */
@@ -473,7 +473,7 @@ var CHECK=['① Khung xương (đường trán · đường rẽ ngôi · độ 
 var FAILAT=[0,0,1,1,2,3,3,4];var FAILWHY=['Ngôi rẽ bắt đầu ở phía trước đường trán và chia đôi trán.','Thể tích bằng 0 nên tóc giả dính sát da đầu.','Vẽ từng sợi riêng lẻ mà không có bó nên đã thành một cụm như búi dây thép.','Các bó không tụ về điểm buộc.','Đã thêm ánh bóng thành các sọc song song với dòng chảy của tóc.','Gió có hai hướng — chỉ phần mái trước là ngược chiều.','Đã ướt nhưng các lọn, độ phồng và trọng lượng vẫn giữ nguyên.','Vùng che phủ đã phủ lên cả khuôn mặt và không có mảnh cố định nào.'];
 P.p6_check=function(h){var c=ctl(h),sel=c.querySelector('select');h.innerHTML='';var list=document.createElement('div');list.style.cssText='display:flex;flex-direction:column;gap:6px';h.appendChild(list);var done=0;
   function build(){list.innerHTML='';done=0;CHECK.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='btn';b.style.textAlign='left';b.textContent=t;b.addEventListener('click',function(){press(i,b);});list.appendChild(b);});out(h).innerHTML='Hãy nhấn bảng kiểm tra <b>từ trên xuống</b>.';}
-  function press(i,b){var f=+sel.value,at=FAILAT[f];if(i!==done){out(h).innerHTML='Làm theo thứ tự! Trước tiên <b>'+CHECK[done]+'</b> hãy xem. Đây là thứ tự đi từ nguyên lý lớn đến biểu đạt nhỏ.';return;}
+  function press(i,b){var f=+sel.value,at=FAILAT[f];if(done>=99)return;if(i!==done){out(h).innerHTML='Làm theo thứ tự! Trước tiên <b>'+CHECK[done]+'</b> hãy xem. Đây là thứ tự đi từ nguyên lý lớn đến biểu đạt nhỏ.';return;}
     if(i<at){b.style.borderColor=C.green;b.style.background='#ecf7ef';b.textContent=CHECK[i]+' — Đạt';done++;out(h).innerHTML=CHECK[i]+' Đạt. Chuyển sang mục tiếp theo.';}
     else{b.style.borderColor=C.red;b.style.background='#fdeceb';b.textContent=CHECK[i]+' — Bị mắc kẹt tại đây';done=99;out(h).innerHTML='<b>'+CHECK[i]+'</b> là chỗ bị vướng đầu tiên: '+FAILWHY[f]+' Thẻ thất bại bên dưới f'+(f+1)+'hãy xem mảnh ghép cần sửa.';}}
   sel.addEventListener('change',build);build();};
@@ -544,12 +544,12 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Đã sao chép';},function(){b.textContent='Hãy tự chọn và sao chép';});else b.textContent='Hãy tự chọn và sao chép';});
 /* ===================== 퀴즈·지식 색인·꾸러미 ===================== */
 function quiz(q){var ans=+q.getAttribute('data-ans');var fb=q.querySelector('.fb');var OK=q.querySelector('.qok'),NO=q.querySelector('.qno');q.querySelectorAll('.opts button').forEach(function(b,i){b.addEventListener('click',function(){q.querySelectorAll('.opts button').forEach(function(x){x.classList.remove('ok','no');});b.classList.add(i===ans?'ok':'no');fb.innerHTML=i===ans?'⭕ '+OK.innerHTML:'❌ '+NO.innerHTML;});});}
-function kg(){var raw=document.getElementById('kg-raw');var mount=document.getElementById('kg-mount');if(!raw||!mount)return;var K=JSON.parse(raw.textContent);
+function kg(){var raw=document.getElementById('kg-raw');var mount=document.getElementById('kg-mount');if(!raw||!mount)return;var K=JSON.parse(raw.textContent);var LG=(document.documentElement.lang||'ko').slice(0,2);function tx(o){o=o||{};return o[LG]||o.en||o.ko||'';}
   mount.innerHTML='<input class="kg-search" type="search"><div class="kg-list"></div>';var list=mount.querySelector('.kg-list'),inp=mount.querySelector('input');inp.placeholder='Tìm khái niệm (ví dụ: bóng đổ, nếp nhăn, cường độ)';inp.setAttribute('aria-label','Tìm kiếm chỉ mục kiến thức');
   var TY={Concept:'Khái niệm',Method:'Cách làm',Analogy:'Ví dụ',Application:'Công dụng',OpenQuestion:'Câu hỏi mở'};var pre=document.body.getAttribute('data-root')||'';
-  function render(){var qv=inp.value.trim().toLowerCase();list.innerHTML=K.nodes.filter(function(n){return !qv||(n.label.ko+' '+n.label.en+' '+((n.definition||{}).ko||'')).toLowerCase().indexOf(qv)>=0;}).map(function(n){
-    var nb=K.edges.filter(function(e){return e.s===n.id||e.o===n.id;}).map(function(e){var o=e.s===n.id?e.o:e.s;var m=K.nodes.filter(function(x){return x.id===o;})[0];return m?m.label.ko:'';}).filter(Boolean);
-    return '<div class="kg-item"><span class="t">'+(TY[n.type]||n.type)+'</span><b>'+n.label.ko+'</b><span class="muted">'+n.label.en+'</span><div>'+((n.definition||{}).ko||'')+'</div>'+(nb.length?'<div class="muted" style="font-size:12.5px">Láng giềng: '+nb.join(', ')+'</div>':'')+'<a href="'+pre+n.page+n.anchor+'">Xem giải thích →</a></div>';}).join('');}
+  function render(){var qv=inp.value.trim().toLowerCase();list.innerHTML=K.nodes.filter(function(n){return !qv||(n.label.ko+' '+n.label.en+' '+tx(n.label)+' '+tx(n.definition||{ko:''})).toLowerCase().indexOf(qv)>=0;}).map(function(n){
+    var nb=K.edges.filter(function(e){return e.s===n.id||e.o===n.id;}).map(function(e){var o=e.s===n.id?e.o:e.s;var m=K.nodes.filter(function(x){return x.id===o;})[0];return m?tx(m.label):'';}).filter(Boolean);
+    return '<div class="kg-item"><span class="t">'+(TY[n.type]||n.type)+'</span><b>'+tx(n.label)+'</b><span class="muted">'+(tx(n.label)===n.label.en?'':n.label.en)+'</span><div>'+tx(n.definition||{ko:''})+'</div>'+(nb.length?'<div class="muted" style="font-size:12.5px">Láng giềng: '+nb.join(', ')+'</div>':'')+'<a href="'+pre+n.page+n.anchor+'">Xem giải thích →</a></div>';}).join('');}
   inp.addEventListener('input',render);render();var ex=document.getElementById('export-mount');if(!ex)return;
   ex.innerHTML='<div class="exp-btns"><button class="btn" data-x="json">kg.json</button><button class="btn" data-x="ld">JSON-LD</button><button class="btn" data-x="ttl">Turtle (Protégé)</button><button class="btn" data-x="csv">CSV (Neo4j·Gephi)</button><button class="btn" data-x="bib">BibTeX</button><button class="btn" data-x="ris">RIS</button></div>';
   function dl(name,text,type){var b=new Blob([text],{type:type||'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
@@ -566,4 +566,35 @@ function boot(){document.querySelectorAll('[data-panel]').forEach(function(h){va
   document.querySelectorAll('.quiz').forEach(quiz);kg();practice();
   var pr=document.getElementById('prog');if(pr)window.addEventListener('scroll',function(){var d=document.documentElement;pr.style.width=(100*d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight))+'%';},{passive:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+/* ---------- 외국어판: 그림 안 글자가 상자·옆 글자·그림 밖으로 넘치면 글자 크기만 줄인다 ---------- */
+(function(){
+  var T=0;
+  function bb(e){try{return e.getBBox();}catch(x){return null;}}
+  function shrink(t,k){var b=+t.dataset.fs0||parseFloat(getComputedStyle(t).fontSize)||12;t.dataset.fs0=b;var c=parseFloat(t.style.fontSize)||b;t.style.fontSize=Math.max(b*0.55,c*k).toFixed(2)+'px';}
+  function one(svg){
+    var vb=svg.viewBox&&svg.viewBox.baseVal;if(!vb||!vb.width||!svg.getClientRects().length)return;
+    var ts=[].slice.call(svg.querySelectorAll('text')).filter(function(t){return !t.closest('[transform],defs')&&t.textContent.trim().length>1;});if(!ts.length)return;
+    var rs=[].slice.call(svg.querySelectorAll('rect')).filter(function(r){return !r.closest('[transform],defs');}).map(bb).filter(function(r){return r&&r.width>24&&r.height>12&&r.height<90&&r.width<vb.width*0.8;});
+    ts.forEach(function(t){t.style.fontSize='';
+      var b=bb(t);if(!b||!b.width)return;
+      var L=vb.x+2,R=vb.x+vb.width-2,an=getComputedStyle(t).textAnchor,x=an==='middle'?b.x+b.width/2:an==='end'?b.x+b.width:b.x;
+      var room=an==='middle'?2*Math.min(x-L,R-x):an==='end'?x-L:R-x;if(room>20&&b.width>room)shrink(t,room/b.width);
+      b=bb(t);var cy=b.y+b.height/2;
+      rs.forEach(function(r){if(cy<r.y||cy>r.y+r.height||x<r.x-1||x>r.x+r.width+1)return;if(an!=='middle'&&b.width>r.width*2.2)return;
+        var w=an==='middle'?2*Math.min(x-r.x,r.x+r.width-x)-4:an==='end'?x-r.x-3:r.x+r.width-x-3;
+        if(w>r.width*0.5&&b.width>w){shrink(t,w/b.width);b=bb(t);}});
+    });
+    for(var n=0;n<3;n++){var B=ts.map(bb),hit=false;
+      for(var i=0;i<ts.length;i++)for(var j=i+1;j<ts.length;j++){var p=B[i],q=B[j];if(!p||!q)continue;
+        var oy=Math.min(p.y+p.height,q.y+q.height)-Math.max(p.y,q.y),ox=Math.min(p.x+p.width,q.x+q.width)-Math.max(p.x,q.x);
+        if(oy>Math.min(p.height,q.height)*0.5&&ox>-4&&ox<Math.min(p.width,q.width)*0.9){var k=Math.max(0.7,1-(ox+6)/(p.width+q.width));shrink(ts[i],k);shrink(ts[j],k);B[i]=bb(ts[i]);B[j]=bb(ts[j]);hit=true;}}
+      if(!hit)break;}
+  }
+  function run(){T=0;document.querySelectorAll('svg[viewBox]').forEach(function(s){if(s.querySelector('text'))one(s);});}
+  function ask(){if(!T)T=requestAnimationFrame(run);}
+  ['input','change','click'].forEach(function(e){document.addEventListener(e,ask);});
+  window.addEventListener('load',function(){ask();setTimeout(ask,400);});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ask);
+  if('IntersectionObserver' in window)document.addEventListener('DOMContentLoaded',function(){var o=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;}))ask();});document.querySelectorAll('.panel,.scene').forEach(function(p){o.observe(p);});});
 })();

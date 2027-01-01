@@ -269,7 +269,7 @@ var CHECK=['① 뼈대(이마 선·가르마·부피)','② 다발·흐름(닿�
 var FAILAT=[0,0,1,1,2,3,3,4];var FAILWHY=['가르마가 이마 선 앞에서 시작해 이마를 가릅니다.','부피가 0이라 가발이 두피에 붙었습니다.','다발 없이 한 올씩 그려 철사 뭉치가 되었습니다.','다발이 묶은 점으로 모이지 않았습니다.','윤기를 흐름과 나란한 줄로 넣었습니다.','바람 방향이 둘입니다 — 앞머리만 반대입니다.','젖었는데 다발·부피·무게가 그대로입니다.','가림 영역이 얼굴까지 덮고 고정 조각이 없었습니다.'];
 P.p6_check=function(h){var c=ctl(h),sel=c.querySelector('select');h.innerHTML='';var list=document.createElement('div');list.style.cssText='display:flex;flex-direction:column;gap:6px';h.appendChild(list);var done=0;
   function build(){list.innerHTML='';done=0;CHECK.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='btn';b.style.textAlign='left';b.textContent=t;b.addEventListener('click',function(){press(i,b);});list.appendChild(b);});out(h).innerHTML='점검표를 <b>위에서부터</b> 눌러 보세요.';}
-  function press(i,b){var f=+sel.value,at=FAILAT[f];if(i!==done){out(h).innerHTML='순서대로! 먼저 <b>'+CHECK[done]+'</b>을 보세요. 큰 원리에서 작은 표현 순서입니다.';return;}
+  function press(i,b){var f=+sel.value,at=FAILAT[f];if(done>=99)return;if(i!==done){out(h).innerHTML='순서대로! 먼저 <b>'+CHECK[done]+'</b>을 보세요. 큰 원리에서 작은 표현 순서입니다.';return;}
     if(i<at){b.style.borderColor=C.green;b.style.background='#ecf7ef';b.textContent=CHECK[i]+' — 통과';done++;out(h).innerHTML=CHECK[i]+' 통과. 다음 항목으로.';}
     else{b.style.borderColor=C.red;b.style.background='#fdeceb';b.textContent=CHECK[i]+' — 여기서 걸림';done=99;out(h).innerHTML='<b>'+CHECK[i]+'</b>에서 처음 걸렸습니다: '+FAILWHY[f]+' 아래 실패 카드 f'+(f+1)+'에서 고치는 조각을 보세요.';}}
   sel.addEventListener('change',build);build();};

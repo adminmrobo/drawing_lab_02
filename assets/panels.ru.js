@@ -138,7 +138,7 @@ function arrowS(s,x1,y1,x2,y2,col,w){col=col||C.purple;var a=Math.atan2(y2-y1,x2
 function P2(x,y){return x.toFixed(1)+','+y.toFixed(1);}
 /* 길이 0~10 → 머리 아래 끝 y (머리 가운데 cy, 반지름 r 기준). 0~2 짧음(귀 위~목덜미), 3~5 중간(턱~어깨), 6~10 긴 머리 */
 function lenY(cy,r,len){return cy+r*(0.15+len*0.32);}
-function lenName(len){return len<=2?'Короткие волосы':len<=5?'Волосы средней длины':'Long hair';}
+function lenName(len){return len<=2?'Короткие волосы':len<=5?'Волосы средней длины':'Длинные волосы';}
 /* o: cx,cy,r, who, col(머리색), vol(px), len(0~10), end(out|in|flat), bang(0~10), hl(이마 선 0~10), part(가르마 시작 cm), side(c|l), tie(none|pony|half|twin), tieH(0~10),
       wave(0~10), locks(다발 수), inner(다발 속 선), shine(0~1 위치, null 없음), skull(점선 원형), noFace, body(어깨), hideLines, ink */
 function headS(s,o){var cx=o.cx,cy=o.cy,r=o.r,v=o.vol==null?r*0.15:o.vol,col=o.col||HC.lbrown,ink=o.ink||INK,g=el('g',{},s);
@@ -214,38 +214,38 @@ P.p1_part=function(h){var ps=rngIn(h,'ps'),hl=rngIn(h,'hl'),side='c',W=560,H=330
     var hd='';for(var a=200;a>=70+l*3;a-=4){var A=rad(a);hd+=(hd?' L':'M')+P2(cx+Math.cos(A)*r*1.08,cy-Math.sin(A)*r*1.08);}el('path',{d:hd,fill:'none',stroke:HC.bob,'stroke-width':14,'stroke-linecap':'round',opacity:0.85},s);
     el('circle',{cx:hx,cy:hy,r:6,fill:C.blue},s);ktxt(s,hx+12,hy+14,'Линия лба',{size:12,fill:C.blue});
     var aP=aH+rad(p*6),px=cx+Math.cos(aP)*r*1.04,py=cy-Math.sin(aP)*r*1.04;el('circle',{cx:px,cy:py,r:7,fill:p<0?C.red:C.orange,stroke:'#fff','stroke-width':2},s);
-    ktxt(s,px+(p<0?10:-10),py-12,'Parting start',{size:12,fill:p<0?C.red:C.orange,anchor:p<0?'start':'end'});
+    ktxt(s,px+(p<0?10:-10),py-12,'Начало пробора',{size:12,fill:p<0?C.red:C.orange,anchor:p<0?'start':'end'});
     el('circle',{cx:cx+r*0.55,cy:cy+r*0.05,r:4,fill:INK},s);
     // 앞에서 본 머리
     headS(s,{cx:410,cy:160,r:72,who:'haru',col:HC.bob,len:3,end:'in',bang:4,hl:l,part:p,side:side,vol:10,locks:6,inner:0});
     ktxt(s,410,24,'Парик-каре, вид спереди',{anchor:'middle',fill:C.ink,weight:700});
-    var bad=p<0;out(h).innerHTML='Parting start point: hairline '+(p<0?'Спереди <b style="color:'+C.red+'">'+num(-p,0)+'cm</b> — becomes the line dividing the forehead (Part 6 f1).':'Back <b>'+p+'cm</b> — '+(p===0?'Прямо над линией лба, поэтому немного открыто.':'Прячется между прядями чёлки.'))+
-      ' · hairline height '+l+(l>=7?' — the wide forehead looks mature.':l<=3?' — the narrow forehead makes the face look small.':' — it\'s average.');}
+    var bad=p<0;out(h).innerHTML='Начало пробора: линия лба '+(p<0?'Спереди <b style="color:'+C.red+'">'+num(-p,0)+'cm</b> — получается линия, рассекающая лоб (часть 6, f1).':'дальше на <b>'+p+'cm</b> — '+(p===0?'Прямо над линией лба, поэтому немного открыто.':'Прячется между прядями чёлки.'))+
+      ' · высота линии лба '+l+(l>=7?' — лоб широкий, вид взрослее.':l<=3?' — лоб узкий, лицо кажется меньше.':' — обычно.');}
   [ps,hl].forEach(function(i){onIn(i,draw);});draw();};
 
 P.p1_volume=function(h){var t=rngIn(h,'t'),kind='straight',W=560,H=330;seg(h,'button[data-kind]',function(b){kind=b.dataset.kind;draw();});
   function draw(){var s=svgOf(h,W,H),v=+t.value,sc=72*1.84/16;el('rect',{x:0,y:0,width:W,height:H,fill:'#fbfcfd'},s);
     var wave={straight:0,wave:5,curly:9}[kind];headS(s,{cx:200,cy:150,r:72,who:'haru',col:HC.bob,len:3,end:'in',bang:4,vol:v*sc,skull:true,wave:wave,locks:6,inner:1});
-    var wd=16+2*v,pct=(wd-16)/16*100,bx=360;ktxt(s,bx,40,'Silhouette width',{fill:C.ink,weight:700});
-    el('rect',{x:bx,y:56,width:16*8,height:18,rx:4,fill:'#dfe4ea'},s);ktxt(s,bx+16*8+6,70,'Head 16 cm',{size:12});
+    var wd=16+2*v,pct=(wd-16)/16*100,bx=360;ktxt(s,bx,40,'Ширина силуэта',{fill:C.ink,weight:700});
+    el('rect',{x:bx,y:56,width:16*8,height:18,rx:4,fill:'#dfe4ea'},s);ktxt(s,bx+16*8+6,70,'Голова 16 см',{size:12});
     el('rect',{x:bx,y:86,width:wd*8,height:18,rx:4,fill:C.teal},s);ktxt(s,bx,124,f2(wd,1)+'cm (+'+f2(pct,1)+'%)',{size:13,fill:C.ink,weight:700});
-    var lab=v===0?'Прилегают к коже головы, как шлем':v<1?'Тонко — голова кажется маленькой':v<=2?'Average straight hair':'Пышные — волнистые или кудрявые';ktxt(s,bx,150,lab,{size:13,fill:v===0?C.red:C.green});
+    var lab=v===0?'Прилегают к коже головы, как шлем':v<1?'Тонко — голова кажется маленькой':v<=2?'Обычные прямые':'Пышные — волнистые или кудрявые';ktxt(s,bx,150,lab,{size:13,fill:v===0?C.red:C.green});
     ktxt(s,bx,190,'Пунктир = круг головы',{size:12,fill:C.blue});
-    out(h).innerHTML='Ширина силуэта = 16 + 2 × '+f2(v,1)+' = <b>'+f2(wd,1)+'cm</b>, than the head\'s circle '+f2(pct,1)+'% larger — '+lab+(kind!=='straight'&&v<2?'. Waves and curls need a larger thickness to look natural.':'.');}
+    out(h).innerHTML='Ширина силуэта = 16 + 2 × '+f2(v,1)+' = <b>'+f2(wd,1)+'см</b>, относительно формы головы на '+f2(pct,1)+'% больше — '+lab+(kind!=='straight'&&v<2?'. Волнистым и кудрявым нужна большая толщина, чтобы выглядеть естественно.':'.');}
   onIn(t,draw);draw();};
 
-var IMP={out:'Оживлённость',in:'Soft and calm',flat:'Neat',hide:'Mysterious and cool'};
+var IMP={out:'Оживлённость',in:'мягко и спокойно',flat:'опрятно',hide:'таинственно и холодно'};
 P.p1_length=function(h){var ln=rngIn(h,'len'),end='out',W=560,H=400;seg(h,'button[data-end]',function(b){end=b.dataset.end;draw();});
   function draw(){var s=svgOf(h,W,H),L=+ln.value,cy=120,r=62,cx=230;el('rect',{x:0,y:0,width:W,height:H,fill:'#fbfcfd'},s);
     headS(s,{cx:cx,cy:cy,r:r,who:'haru',col:HC.bob,len:L,end:end==='hide'?'flat':end,bang:end==='hide'?10:4,vol:10,locks:6,inner:0});
-    [['Ears',cy+r*0.2],['Nape',cy+r*0.85],['Плечи',cy+r*1.5]].forEach(function(m){el('line',{x1:60,y1:m[1],x2:400,y2:m[1],stroke:C.blue,'stroke-width':1,'stroke-dasharray':'4 4'},s);ktxt(s,56,m[1]+4,m[0],{size:12,fill:C.blue,anchor:'end'});});
+    [['Уши',cy+r*0.2],['Затылок',cy+r*0.85],['Плечи',cy+r*1.5]].forEach(function(m){el('line',{x1:60,y1:m[1],x2:400,y2:m[1],stroke:C.blue,'stroke-width':1,'stroke-dasharray':'4 4'},s);ktxt(s,56,m[1]+4,m[0],{size:12,fill:C.blue,anchor:'end'});});
     var nm=lenName(L);ktxt(s,420,60,nm,{size:16,fill:C.ink,weight:700});ktxt(s,420,88,'Впечатление: '+IMP[end],{size:14,fill:C.teal,weight:700});
-    out(h).innerHTML='Length '+L+' → <b>'+nm+'</b>'+(L<=2?'(ears visible, above the nape)':L<=5?'(covering the ears, before touching the shoulders)':'(below the shoulders)')+' · ends: '+{out:'Bounces outward',in:'Загнутые внутрь',flat:'Прямые',hide:'Закрывает один глаз'}[end]+' → impression <b>'+IMP[end]+'</b> (example verdict).';}
+    out(h).innerHTML='Длина '+L+' → <b>'+nm+'</b>'+(L<=2?'(уши видны, выше основания шеи)':L<=5?'(закрывает уши, не касаясь плеч)':'(ниже плеч)')+' · концы: '+{out:'наружу',in:'Загнутые внутрь',flat:'Прямые',hide:'Закрывает один глаз'}[end]+' → образ <b>'+IMP[end]+'</b> (пример оценки).';}
   onIn(ln,draw);draw();};
 
-P.p1_order=function(h){var W=520,H=360,done=[],warn='';var NAMES=['Center line · hairline','Чёлка','Боковые пряди','Back hair','Укладка и выбившиеся пряди'];
+P.p1_order=function(h){var W=520,H=360,done=[],warn='';var NAMES=['Средняя линия и линия лба','Чёлка','Боковые пряди','Задние пряди','Укладка и выбившиеся пряди'];
   ctl(h).querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.s;if(k==='r'){done=[];warn='';draw();return;}k=+k;if(done.indexOf(k)>=0)return;
-    warn=k!==done.length?'The order is off. Right now <b>'+NAMES[done.length]+'</b> turn. '+(k===3?'If you draw the back hair first, you won\'t know how much the bangs will cover the face and will have to redo it.':k===4?'Если начать с мелких прядей, пропадёт общая линия.':'Сначала определяем то, что ближе к лицу.'):'';if(!warn)done.push(k);draw();});});
+    warn=k!==done.length?'Порядок нарушен. Сейчас нужно <b>'+NAMES[done.length]+'</b> — следующий на очереди. '+(k===3?'Если сначала рисовать задние пряди, неясно, сколько лица закроет чёлка, и придётся переделывать.':k===4?'Если начать с мелких прядей, пропадёт общая линия.':'Сначала определяем то, что ближе к лицу.'):'';if(!warn)done.push(k);draw();});});
   function draw(){var s=svgOf(h,W,H),cx=260,cy=170,r=80,last=done[done.length-1];el('rect',{x:0,y:0,width:W,height:H,fill:'#fbfcfd'},s);
     function c(k){return k===last?C.orange:INK;}var col=HC.bob;
     if(done.indexOf(3)>=0)el('path',{d:'M'+P2(cx-r*1.1,cy)+' A'+(r*1.1)+','+(r*1.15)+' 0 0 1 '+P2(cx+r*1.1,cy)+' L'+P2(cx+r*1.05,cy+r*0.95)+' L'+P2(cx-r*1.05,cy+r*0.95)+'Z',fill:col,stroke:c(3),'stroke-width':2.4},s);
@@ -256,16 +256,16 @@ P.p1_order=function(h){var W=520,H=360,done=[],warn='';var NAMES=['Center line �
     if(done.indexOf(1)>=0)el('path',{d:'M'+P2(cx-r*0.95,cy-r*0.1)+' Q'+P2(cx-r,cy-r*1.15)+' '+P2(cx,cy-r*1.15)+' Q'+P2(cx+r,cy-r*1.15)+' '+P2(cx+r*0.95,cy-r*0.1)+' L'+P2(cx+r*0.6,cy-r*0.2)+' L'+P2(cx+r*0.35,cy-r*0.05)+' L'+P2(cx+r*0.1,cy-r*0.22)+' L'+P2(cx-r*0.15,cy-r*0.04)+' L'+P2(cx-r*0.4,cy-r*0.2)+' L'+P2(cx-r*0.65,cy-r*0.06)+'Z',fill:col,stroke:c(1),'stroke-width':2.2},s);
     if(done.indexOf(4)>=0){[[cx-r*0.3,cy-r*1.15,cx-r*0.45,cy-r*1.35],[cx+r*0.2,cy-r*1.15,cx+r*0.3,cy-r*1.38],[cx+r*1.05,cy+r*0.4,cx+r*1.25,cy+r*0.35]].forEach(function(q){el('path',{d:'M'+P2(q[0],q[1])+' Q'+P2((q[0]+q[2])/2+6,(q[1]+q[3])/2)+' '+P2(q[2],q[3]),fill:'none',stroke:C.orange,'stroke-width':1.6},s);});}
     NAMES.forEach(function(n,i){var on=done.indexOf(i)>=0;el('rect',{x:16,y:20+i*30,width:130,height:24,rx:6,fill:on?'#ecf7ef':'#f2f4f7',stroke:on?C.green:'#d5dbe2'},s);ktxt(s,24,37+i*30,(i+1)+' '+n,{size:12,fill:on?C.green:C.muted});});
-    out(h).innerHTML=warn||(done.length===5?'Five steps complete — built from what\'s closest to the face, from large to small.':done.length?'<b>'+NAMES[done[done.length-1]]+'</b> complete. Next is '+NAMES[done.length]+'.':'① Try pressing the center line and hairline first.');}
+    out(h).innerHTML=warn||(done.length===5?'Все пять шагов пройдены: от ближайшего к лицу, от крупного к мелкому.':done.length?'<b>'+NAMES[done[done.length-1]]+'</b> — готово. Далее: '+NAMES[done.length]+'.':'Начните с ① средней линии и линии лба.');}
   draw();};
 
 /* ===================== 2부 ===================== */
 P.p2_bundle=function(h){var n=rngIn(h,'n'),k=rngIn(h,'k'),W=560,H=400;
   function draw(){var s=svgOf(h,W,H),N=+n.value,K=+k.value,tot=N*K;el('rect',{x:0,y:0,width:W,height:H,fill:'#fbfcfd'},s);
     headS(s,{cx:250,cy:110,r:62,who:'sia',col:'#2c2833',len:8,end:'flat',bang:5,vol:8,locks:N,inner:K,lineCol:'#9a94a8',lineCol2:'#6d6780',outfit:'#34363F'});
-    var lab=tot===0?'Mass only — smooth like plastic':tot<20?'Mass-focused':tot<=60?'Mass and fine detail together':tot<=100?'Немного много — выглядит тяжело':'Проволочный пучок (часть 6, f3)';
-    ktxt(s,250,392,'Bundles '+N+' × inner lines '+K+' = '+tot+'Полоса',{anchor:'middle',size:14,fill:C.ink,weight:700});
-    out(h).innerHTML='Number of drawn lines = '+N+' × '+K+' = <b>'+tot+'Полоса</b> → '+lab+'. Hair handled by one bundle ≈ 100,000 ÷ '+N+' ≈ '+Math.round(100000/N).toLocaleString('ko-KR')+'Нить (пример).';}
+    var lab=tot===0?'Только масса — гладко, как пластик':tot<20?'В основном масса':tot<=60?'Масса и детали вместе':tot<=100?'Немного много — выглядит тяжело':'Проволочный пучок (часть 6, f3)';
+    ktxt(s,250,392,'Прядей '+N+' × внутр. линий '+K+' = '+tot+'Полоса',{anchor:'middle',size:14,fill:C.ink,weight:700});
+    out(h).innerHTML='Число линий = '+N+' × '+K+' = <b>'+tot+'Полоса</b> → '+lab+'. Волос на одну прядь ≈ 100,000 ÷ '+N+' ≈ '+Math.round(100000/N).toLocaleString('ko-KR')+'Нить (пример).';}
   [n,k].forEach(function(i){onIn(i,draw);});draw();};
 
 P.p2_contact=function(h){var c=ctl(h),sh=rngIn(h,'sh'),fr=rngIn(h,'front'),chk=c.querySelector('input[type=checkbox]'),W=520,H=420;
@@ -278,16 +278,16 @@ P.p2_contact=function(h){var c=ctl(h),sh=rngIn(h,'sh'),fr=rngIn(h,'front'),chk=c
     if(!hide)strands.filter(function(st){return !st.front||a<0;}).forEach(function(st){el('path',{d:path(st).d,fill:'none',stroke:C.red,'stroke-width':1.6,'stroke-dasharray':'5 4'},s);});
     el('circle',{cx:hx,cy:hy,r:56,fill:SKIN,stroke:INK,'stroke-width':2},s);el('path',{d:'M'+P2(hx-58,hy+10)+' A58,60 0 0 1 '+P2(hx+58,hy+10)+' L'+P2(hx+52,hy+30)+' Q'+P2(hx,hy-30)+' '+P2(hx-52,hy+30)+'Z',fill:'#2c2833',stroke:INK,'stroke-width':2},s);
     var cnt=0;strands.filter(function(st){return st.front&&a>=0;}).forEach(function(st){var P_=path(st);el('path',{d:P_.d,fill:'none',stroke:'#2c2833','stroke-width':9,'stroke-linecap':'round'},s);el('path',{d:P_.d,fill:'none',stroke:'#6d6780','stroke-width':1.2},s);dot2(s,P_.c[0],P_.c[1],6);cnt++;});
-    out(h).innerHTML=(a<0?'Плечи отведены назад, поэтому даже пряди, перекинутые вперёд, не касаются их и падают прямо.':'Прядь, касающаяся плеча <b>'+cnt+'pcs</b> — bend at the contact point (orange dot) and flow along the shoulder surface.')+' bundles swept back '+(6-F)+'pieces are '+(hide?'Линия скрыта плечом.':'<b style="color:'+C.red+'">Lines show through above the shoulders and look floating</b> (try turning on hidden-line removal).');}
+    out(h).innerHTML=(a<0?'Плечи отведены назад, поэтому даже пряди, перекинутые вперёд, не касаются их и падают прямо.':'Прядь, касающаяся плеча <b>'+cnt+' шт.</b> — в точке касания (оранжевая) ломаются и текут по плечу.')+' Прядей, ушедших назад, '+(6-F)+' шт.: '+(hide?'Линия скрыта плечом.':'<b style="color:'+C.red+'">линии просвечивают над плечом и будто парят</b> (включите стирание скрытых линий).');}
   [sh,fr].forEach(function(i){onIn(i,draw);});chk.addEventListener('change',draw);draw();};
 
 P.p2_tie=function(h){var c=ctl(h),ht=rngIn(h,'h'),chk=c.querySelector('input[type=checkbox]'),tie='pony',W=520,H=380;seg(h,'button[data-tie]',function(b){tie=b.dataset.tie;draw();});
   function draw(){var s=svgOf(h,W,H),v=+ht.value;el('rect',{x:0,y:0,width:W,height:H,fill:'#fbfcfd'},s);
     headS(s,{cx:240,cy:160,r:72,who:'sia',col:HC.chestnut,len:tie==='half'?7:3,end:'flat',bang:4,vol:8,tie:tie,tieH:v,noConverge:chk.checked,hideLines:true,lineCol2:'#e0b48a',outfit:'#34363F'});
     if(chk.checked){for(var i=0;i<6;i++){var x=180+i*24;el('path',{d:'M'+P2(x,100)+' L'+P2(x+2,170),fill:'none',stroke:C.red,'stroke-width':1.6},s);}}
-    var imp=v>=7?'Lively':v>=4?'Average':'Спокойно и по-взрослому';ktxt(s,420,60,'Tie height '+v,{fill:C.ink,weight:700});ktxt(s,420,84,'Впечатление: '+imp,{fill:C.teal,weight:700});
-    out(h).innerHTML=chk.checked?'<b style="color:'+C.red+'">Ignores flow</b> — upper bundles drop downward regardless of the tie point, looking like a tail attached later (Part 6 f4).':
-      ({pony:'Хвост',twin:'Два хвоста',half:'Half-up'}[tie])+' · all 8 strands along the hairline converge at the tie point. Tie height '+v+' → <b>'+imp+'</b> (example verdict).'+(tie==='twin'?' Side ties may look young because of the hairstyle name, so the AI sentence states height and length (Part 6).':'');}
+    var imp=v>=7?'бодро':v>=4?'Обычная':'Спокойно и по-взрослому';ktxt(s,420,60,'Высота хвоста '+v,{fill:C.ink,weight:700});ktxt(s,420,84,'Впечатление: '+imp,{fill:C.teal,weight:700});
+    out(h).innerHTML=chk.checked?'<b style="color:'+C.red+'">поток нарушен</b> — верхние пряди падают вниз мимо точки сбора, и хвост будто приклеен позже (часть 6, f4).':
+      ({pony:'Хвост',twin:'Два хвоста',half:'Мальвинка'}[tie])+' · все 8 прядей у линии лба сходятся в точку сбора. Высота хвоста '+v+' → <b>'+imp+'</b> (пример оценки).'+(tie==='twin'?' Два хвоста из-за названия причёски могут молодить, поэтому в тексте для ИИ указывают высоту и длину (часть 6).':'');}
   onIn(ht,draw);chk.addEventListener('change',draw);draw();};
 
 function curlLen(r,p,n){return n*Math.sqrt(Math.pow(2*Math.PI*r,2)+p*p);}
@@ -297,10 +297,10 @@ P.p2_curl=function(h){var R=rngIn(h,'r'),Pp=rngIn(h,'p'),Nn=rngIn(h,'n'),m='curl
       var front='',back='';for(var i=0;i<=n*60;i++){var th=i/60*2*Math.PI,x=cx+Math.sin(th)*rr,y=y0+i/60*p*sc*0.9+Math.cos(th)*rr*0.18;var cmd=(Math.cos(th)>0?'F':'B');
         if(cmd==='F'){front+=(front&&prevF?' L':' M')+P2(x,y);}else{back+=(back&&!prevF?' L':' M')+P2(x,y);}var prevF=cmd==='F';}
       el('path',{d:back,fill:'none',stroke:'#c9b07a','stroke-width':7,'stroke-linecap':'round',opacity:0.6},s);el('path',{d:front,fill:'none',stroke:HC.blonde,'stroke-width':11,'stroke-linecap':'round'},s);el('path',{d:front,fill:'none',stroke:INK,'stroke-width':1.2},s);
-      var Lh=curlLen(r,p,n),dr=n*p;ktxt(s,330,60,'Hair length '+f2(Lh,1)+'cm',{fill:C.ink,weight:700,size:14});ktxt(s,330,86,'Drop height '+f2(dr,1)+'cm',{fill:C.teal,weight:700,size:14});ktxt(s,330,112,'Кратность, при которой кажется короче '+f2(Lh/dr,1)+'×',{fill:C.orange,weight:700,size:14});
-      out(h).innerHTML='Один оборот = √((2 × π × '+r+')² + '+p+'²) ≈ '+f2(Lh/n,2)+'cm, × '+n+'Turns = <b>'+f2(Lh,1)+'cm</b>. The drop height is '+n+' × '+p+' = '+f2(dr,1)+'cm → about '+f2(Lh/dr,1)+'looks ×-shorter. Front grooves darker, back-turning grooves lighter.';}
+      var Lh=curlLen(r,p,n),dr=n*p;ktxt(s,330,60,'Длина волос '+f2(Lh,1)+'cm',{fill:C.ink,weight:700,size:14});ktxt(s,330,86,'Высота спуска '+f2(dr,1)+'cm',{fill:C.teal,weight:700,size:14});ktxt(s,330,112,'Кратность, при которой кажется короче '+f2(Lh/dr,1)+'×',{fill:C.orange,weight:700,size:14});
+      out(h).innerHTML='Один оборот = √((2 × π × '+r+')² + '+p+'²) ≈ '+f2(Lh/n,2)+'cm, × '+n+' витков = <b>'+f2(Lh,1)+'см</b>. Высота спуска выглядит короче в '+n+' × '+p+' = '+f2(dr,1)+'cm → около '+f2(Lh/dr,1)+' раза. Передние бороздки — ярко, уходящие назад — бледно.';}
     else{var sz=26;for(var j=0;j<n+3;j++){var w=sz*(1-j*0.06),y=y0+j*w*1.1;['#8a5a3c','#a06c48'].forEach(function(cc,q){var dx=(j%2?1:-1)*w*0.25*(q?-1:1);el('path',{d:'M'+P2(cx+dx,y)+' Q'+P2(cx+dx+w*0.9,y+w*0.55)+' '+P2(cx+dx,y+w*1.15)+' Q'+P2(cx+dx-w*0.9,y+w*0.55)+' '+P2(cx+dx,y)+'Z',fill:cc,stroke:INK,'stroke-width':1.6},s);});}
-      out(h).innerHTML='Braid — soft diamond shapes '+(n+3)+'pieces overlapped. Making each lower piece slightly smaller tapers the ends, and flow lines tightening into the next knot are placed inside each knot.';}}
+      out(h).innerHTML='Коса — мягкие ромбы, '+(n+3)+' шт. внахлёст. Книзу чуть уменьшайте их, чтобы конец сужался, и добавляйте в узел линии, стягивающиеся к следующему.';}}
   [R,Pp,Nn].forEach(function(i){onIn(i,draw);});draw();};
 
 /* ===================== 3부 ===================== */
@@ -311,8 +311,8 @@ P.p3_gray=function(h){var c=ctl(h),R=rngIn(h,'r'),G=rngIn(h,'g'),Bb=rngIn(h,'b')
   function draw(){var s=svgOf(h,W,H),r=+R.value,g=+G.value,b=+Bb.value,L=luma(r,g,b),pct=L/255*100,gray=Math.round(L);var col=rgb([r,g,b]),gc=rgb([gray,gray,gray]);el('rect',{x:0,y:0,width:W,height:H,fill:'#fbfcfd'},s);
     headS(s,{cx:140,cy:120,r:60,who:'moa',col:col,len:5,end:'in',bang:4,vol:8,locks:6,inner:0,outfit:'#D4B48A'});headS(s,{cx:400,cy:120,r:60,who:'moa',col:gc,len:5,end:'in',bang:4,vol:8,locks:6,inner:0,outfit:'#c8c8c8',eyeCol:'#777'});
     ktxt(s,140,292,'Цветной',{anchor:'middle',fill:C.ink,weight:700});ktxt(s,400,292,'Чёрно-белое — яркость '+f2(pct,0)+'%',{anchor:'middle',fill:C.ink,weight:700});
-    var tone=pct<20?'Painted black (beta)':pct<45?'Тёмный тон':pct<65?'Средний тон':pct<80?'Светлый тон':'Без тона (только линии)';
-    out(h).innerHTML='Brightness = 0.299 × '+r+' + 0.587 × '+g+' + 0.114 × '+b+' ≈ <b>'+f2(L,1)+'</b> → '+f2(L,1)+' ÷ 255 ≈ <b>'+f2(pct,0)+'%</b> → in grayscale <b>'+tone+'</b>.';}
+    var tone=pct<20?'Сплошная чёрная заливка':pct<45?'Тёмный тон':pct<65?'Средний тон':pct<80?'Светлый тон':'Без тона (только линии)';
+    out(h).innerHTML='Яркость = 0.299 × '+r+' + 0.587 × '+g+' + 0.114 × '+b+' ≈ <b>'+f2(L,1)+'</b> → '+f2(L,1)+' ÷ 255 ≈ <b>'+f2(pct,0)+'%</b> → в ч/б это <b>'+tone+'</b>.';}
   [R,G,Bb].forEach(function(i){onIn(i,draw);});draw();};
 
 P.p3_shine=function(h){var l=rngIn(h,'l'),v=rngIn(h,'v'),dir='across',W=560,H=340;seg(h,'button[data-dir]',function(b){dir=b.dataset.dir;draw();});
@@ -322,8 +322,8 @@ P.p3_shine=function(h){var l=rngIn(h,'l'),v=rngIn(h,'v'),dir='across',W=560,H=34
     if(dir==='along'){for(var i=0;i<9;i++){var x=cx-r*0.8+i*r*0.2;el('line',{x1:x,y1:cy-r*0.95+Math.abs(i-4)*6,x2:x+2,y2:cy-r*0.45,stroke:'#fff','stroke-width':2.5,opacity:0.9},s);}}
     var ox=420,oy=150;el('circle',{cx:ox,cy:oy,r:50,fill:'none',stroke:'#d5dbe2'},s);
     function ray(deg,col,lab){var x=ox+Math.cos(rad(deg))*95,y=oy-Math.sin(rad(deg))*95;arrowS(s,x,y,ox+Math.cos(rad(deg))*52,oy-Math.sin(rad(deg))*52,col,2.4);ktxt(s,x,y-6,lab,{size:12,fill:col,anchor:'middle'});}
-    ray(180-L,C.orange,'Light '+L+'°');ray(V,C.blue,'Eyes '+V+'°');el('circle',{cx:ox+Math.cos(rad(a))*50,cy:oy-Math.sin(rad(a))*50,r:6,fill:'#fff',stroke:C.ink,'stroke-width':2},s);
-    out(h).innerHTML=dir==='across'?'Band height ≈ ('+L+' + '+V+') ÷ 2 = <b>'+f2(a,1)+'°</b> — the band wraps around the head and breaks slightly at each bundle.':'<b style="color:'+C.red+'">Lines parallel to the flow</b> — the round volume disappears and it looks like plastic stripes (Part 6 f5).';}
+    ray(180-L,C.orange,'Свет '+L+'°');ray(V,C.blue,'Глаза '+V+'°');el('circle',{cx:ox+Math.cos(rad(a))*50,cy:oy-Math.sin(rad(a))*50,r:6,fill:'#fff',stroke:C.ink,'stroke-width':2},s);
+    out(h).innerHTML=dir==='across'?'Высота полосы ≈ ('+L+' + '+V+') ÷ 2 = <b>'+f2(a,1)+'°</b> — полоса огибает голову и слегка рвётся на каждой пряди.':'<b style="color:'+C.red+'">полосы вдоль потока</b> — объём пропадает, выходит пластиковая полосатость (часть 6, f5).';}
   [l,v].forEach(function(i){onIn(i,draw);});draw();};
 
 P.p3_light=function(h){var c=ctl(h),q=rngIn(h,'q'),d=rngIn(h,'d'),chk=c.querySelector('input[type=checkbox]'),W=540,H=340;
@@ -332,9 +332,9 @@ P.p3_light=function(h){var c=ctl(h),q=rngIn(h,'q'),d=rngIn(h,'d'),chk=c.querySel
     headS(s,{cx:cx,cy:cy,r:r,who:'doctor',col:hairCol,len:2,end:'flat',bang:3,vol:10,locks:Math.max(2,Q),inner:Math.floor(Q/4),lineCol:'#8a8c92',outfit:'#fbfbfd'});
     var nd=Math.round(D/100*8);for(var i=0;i<nd;i++){var x=cx-r*0.7+i*r*0.2;el('path',{d:'M'+P2(x,cy-r*1.05)+' Q'+P2(x+8,cy-r*0.8)+' '+P2(x+4,cy-r*0.5),fill:'none',stroke:'#3a3d44','stroke-width':5,'stroke-linecap':'round'},s);}
     if(hl)el('path',{d:'M'+P2(cx-r*0.7,cy-r*0.4)+' Q'+P2(cx,cy-r*0.72)+' '+P2(cx+r*0.7,cy-r*0.4),fill:'none',stroke:INK,'stroke-width':3},s);
-    var look=Q>4?'Выглядит как седые волосы':'Выглядит как седина',age=D===0?'Looks older':D<=30?'Gray hair with some vigor':D<=40?'Полуседые волосы':'Выглядит как седые волосы';
+    var look=Q>4?'Выглядит как седые волосы':'Выглядит как седина',age=D===0?'Выглядит старше':D<=30?'Седина, полная энергии':D<=40?'Полуседые волосы':'Выглядит как седые волосы';
     ktxt(s,380,60,look,{fill:Q>4?C.red:C.green,weight:700});ktxt(s,380,86,age,{fill:C.teal,weight:700,size:13});if(hl)ktxt(s,380,112,'Линия лба → выглядит тяжело',{fill:C.red,size:13});
-    out(h).innerHTML='Amount of lines · tones '+Q+' → <b>'+look+'</b> (example verdict: gray if above 4). Dark hair '+D+'% → '+age+'.'+(hl?' Drawing the hairline created a boundary between hair and forehead. Light hair only draws flow.':'');}
+    out(h).innerHTML='Объём линий и тона '+Q+' → <b>'+look+'</b> (пример оценки: свыше 4 — серый). Тёмные волосы '+D+'% → '+age+'.'+(hl?' Линия лба прочерчена, и между волосами и лбом возникла граница. У светлых волос рисуют только поток.':'');}
   [q,d].forEach(function(i){onIn(i,draw);});chk.addEventListener('change',draw);draw();};
 
 P.p3_black=function(h){var w=rngIn(h,'w'),wv=rngIn(h,'wave'),W=540,H=360;
@@ -342,8 +342,8 @@ P.p3_black=function(h){var w=rngIn(h,'w'),wv=rngIn(h,'wave'),W=540,H=360;
     var cx=200,cy=130,r=70;headS(s,{cx:cx,cy:cy,r:r,who:'moa',col:'#141217',len:8,end:'in',bang:4,vol:10,wave:Wv,locks:0,hideLines:true,outfit:'#ffffff',ink:'#000'});
     var bands=1+Math.round(Wv/3),area=Wr/100,bw=Math.max(0,area*40/bands);
     for(var b=0;b<bands;b++){var yy=cy-r*0.75+b*(r*2.6/Math.max(1,bands));for(var i=0;i<6;i++){var x=cx-r*1.12+i*r*0.42;if(yy>cy-r*0.5&&i>0&&i<5)continue;if(bw>0)el('path',{d:'M'+P2(x,yy+Math.sin(i+b)*4)+' L'+P2(x+r*0.22,yy+Math.sin(i+b+1)*4),stroke:'#fff','stroke-width':bw,'stroke-linecap':'round'},s);}}
-    var imp=Wr===0?'Black mass — bundles disappear':Wr<10?'Спокойствие':Wr<=25?'Блестящие чёрные волосы':'Яркие и заметные чёрные волосы';ktxt(s,390,60,'Доля блеска '+Wr+'%',{fill:C.ink,weight:700});ktxt(s,390,86,imp,{fill:C.teal,weight:700,size:13});
-    out(h).innerHTML='Доля блеска = белая площадь ÷ площадь волос = <b>'+Wr+'%</b> → '+imp+'(example range: below 10% calm, 10–25% glossy, above 25% flashy). Wave '+Wv+'на '+bands+'делится на полосы.';}
+    var imp=Wr===0?'Чёрное пятно — пряди исчезли':Wr<10?'Спокойствие':Wr<=25?'Блестящие чёрные волосы':'Яркие и заметные чёрные волосы';ktxt(s,390,60,'Доля блеска '+Wr+'%',{fill:C.ink,weight:700});ktxt(s,390,86,imp,{fill:C.teal,weight:700,size:13});
+    out(h).innerHTML='Доля блеска = белая площадь ÷ площадь волос = <b>'+Wr+'%</b> → '+imp+'(примерные диапазоны: до 10% спокойно, 10–25% блеск, выше 25% пышно). Волна '+Wv+'на '+bands+'делится на полосы.';}
   [w,wv].forEach(function(i){onIn(i,draw);});draw();};
 
 /* ===================== 4부 ===================== */
@@ -355,12 +355,12 @@ P.p4_wind=function(h){var c=ctl(h),w=rngIn(h,'w'),st=rngIn(h,'st'),chk=c.querySe
     var bang=settle(new Strands(hairRoots(5,16,0.2),9,6),{g:1,wind:windForce(Wd)*(opp?-1:1),stiff:stiffOf(S_)},500);
     ctx.fillStyle='#fbfcfd';ctx.fillRect(0,0,W,H);back.draw(ctx,sc,ox,oy-20,'#c9a47a',7);back.draw(ctx,sc,ox,oy-20,'#8a6a4a',1.2);headCanvas(ctx,ox,oy+30,52,'#c9a47a');bang.draw(ctx,sc,ox,oy-12,opp?'#c0392b':'#b08a60',6);
     for(var i=0;i<Math.round(Wd*2);i++){ctx.strokeStyle='rgba(36,88,214,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(20,60+i*30);ctx.lineTo(70+Wd*8,60+i*30);ctx.stroke();}
-    var dx=back.tipDx();ctx.fillStyle=C.ink;ctx.font='700 14px '+KFONT;ctx.fillText('Wind force ∝ wind speed² = '+f2(Wd*Wd,2),330,40);ctx.fillText('Back hair end displacement '+f2(dx,1)+'cm',330,64);
-    out(h).innerHTML='Скорость ветра '+Wd+' → pushing force is <b>'+f2(Wd*Wd,2)+'×</b>. A 50 cm back hair end averages <b>'+f2(dx,1)+'cm</b> fly away (stiffness '+S_+').'+(opp?' <b style="color:'+C.red+'">Only the bangs opposite</b> — looks like two winds are blowing (Part 6 f6).':' the bangs go the same direction too.');}
+    var dx=back.tipDx();ctx.fillStyle=C.ink;ctx.font='700 14px '+KFONT;ctx.fillText('Сила ветра ∝ скорость² = '+f2(Wd*Wd,2),330,40);ctx.fillText('Смещение задних концов '+f2(dx,1)+'cm',330,64);
+    out(h).innerHTML='Скорость ветра '+Wd+' → сила больше, чем при скорости 1, в <b>'+f2(Wd*Wd,2)+' раз</b>. Концы задних прядей 50 см отлетают в среднем на <b>'+f2(dx,1)+'см</b> (жёсткость '+S_+').'+(opp?' <b style="color:'+C.red+'">чёлка в другую сторону</b> — будто дуют два ветра (часть 6, f6).':' Чёлка летит туда же.');}
   [w,st].forEach(function(i){onIn(i,draw);});chk.addEventListener('change',draw);draw();};
 
 P.p4_lag=function(h){var c=ctl(h),ln=rngIn(h,'len'),chk=c.querySelector('input[type=checkbox]'),btn=c.querySelector('button'),W=520,H=360;var cv=canvasOf(h,W,H),ctx=cv.getContext('2d'),raf=null;
-  function info(){var L=+ln.value,t=L/150,fr=t*24;out(h).innerHTML='Delay time = '+L+' ÷ 150 = <b>'+f2(t,2)+'с</b> → × 24 ≈ <b>'+f2(fr,0)+'</b> подхватывают позже (скорость передачи 150 см/с — пример).'+(chk.checked?' <b style="color:'+C.red+'">Moving together</b> — the hair moves as one mass, like a helmet.':'');}
+  function info(){var L=+ln.value,t=L/150,fr=t*24;out(h).innerHTML='Задержка = '+L+' ÷ 150 = <b>'+f2(t,2)+'с</b> → × 24 ≈ <b>'+f2(fr,0)+'</b> подхватывают позже (скорость передачи 150 см/с — пример).'+(chk.checked?' <b style="color:'+C.red+'">всё разом</b> — волосы движутся единым куском, как шлем.':'');}
   function run(){if(raf)cancelAnimationFrame(raf);var L=+ln.value,sc=Math.min(4,250/L),S=new Strands(hairRoots(5,14,0.3),L,12),fr=0,ghosts=[];settle(S,{g:1,wind:0,stiff:0.05},200);var base=S.s.map(function(q){return q.root.slice();});
     function frame(){var e=fr<30?0.5-0.5*Math.cos(Math.PI*fr/30):1,shift=e*40;S.s.forEach(function(q,i){q.root[0]=base[i][0]+shift;});
       if(chk.checked){S.s.forEach(function(q,i){q.p.forEach(function(pt,k){pt[0]=q.root[0]+q.dir*S.seg*0.3*k;pt[1]=q.root[1]+k*S.seg;q.o[k]=pt.slice();});});}else{for(var k=0;k<2;k++)S.step({g:1,wind:0,stiff:0.05,damp:0.96});}
@@ -372,7 +372,7 @@ P.p4_lag=function(h){var c=ctl(h),ln=rngIn(h,'len'),chk=c.querySelector('input[t
   ln.addEventListener('input',function(){info();});ln.addEventListener('change',run);btn.addEventListener('click',run);chk.addEventListener('change',run);run();};
 
 P.p4_wet=function(h){var m='dry',W=540,H=360;seg(h,'button[data-m]',function(b){m=b.dataset.m;draw();});
-  var INFO={dry:['Dry hair',7,1,1],hand:['Swept up by hand',7,1,1],wet:['Мокрые волосы',14,0.6,1.3],water:['Underwater',10,1.4,0.2]};
+  var INFO={dry:['Сухие волосы',7,1,1],hand:['Откинуты рукой',7,1,1],wet:['Мокрые волосы',14,0.6,1.3],water:['Под водой',10,1.4,0.2]};
   function draw(){var s=svgOf(h,W,H),I=INFO[m],cx=200,cy=150,r=70;el('rect',{x:0,y:0,width:W,height:H,fill:m==='water'?'#e8f3fb':'#fbfcfd'},s);
     if(m==='water'){for(var i=0;i<14;i++){var a=-Math.PI*0.95+i*Math.PI*1.9/13,L=r*1.1+(i%3)*12;var x1=cx+Math.cos(a)*r*0.8,y1=cy-r*0.2+Math.sin(a)*r*0.8,x2=cx+Math.cos(a)*(r+L),y2=cy-r*0.2+Math.sin(a)*(r+L);
         el('path',{d:'M'+P2(x1,y1)+' Q'+P2((x1+x2)/2+Math.sin(i)*14,(y1+y2)/2+Math.cos(i)*14)+' '+P2(x2,y2),fill:'none',stroke:'#6b4430','stroke-width':10,'stroke-linecap':'round'},s);}
@@ -381,9 +381,9 @@ P.p4_wet=function(h){var m='dry',W=540,H=360;seg(h,'button[data-m]',function(b){
       if(wet){for(var j=0;j<6;j++){el('path',{d:'M'+P2(cx-r*0.7+j*r*0.28,cy-r*0.2)+' l -3,16 l 6,0 z',fill:C.blue,opacity:0.7},s);}}
       if(m==='hand'){el('path',{d:'M'+P2(cx-r*0.9,cy-r*0.55)+' Q'+P2(cx,cy-r*0.95)+' '+P2(cx+r*0.6,cy-r*0.75)+' L'+P2(cx+r*0.7,cy-r*0.55)+' Q'+P2(cx,cy-r*0.72)+' '+P2(cx-r*0.85,cy-r*0.35)+'Z',fill:SKIN,stroke:INK,'stroke-width':2},s);
         for(var k=0;k<4;k++){var fx=cx-r*0.5+k*r*0.32;el('path',{d:'M'+P2(fx,cy-r*0.82)+' q 4,-22 -6,-34',fill:'none',stroke:'#6b4430','stroke-width':3,'stroke-linecap':'round'},s);}dot2(s,cx,cy-r*0.8,6);}}
-    ktxt(s,380,60,I[0],{fill:C.ink,weight:700,size:15});ktxt(s,380,88,'Bundle count '+I[1]+'pcs',{size:13});ktxt(s,380,110,'Volume ×'+I[2],{size:13});ktxt(s,380,132,'Weight ×'+I[3],{size:13});
-    out(h).innerHTML={dry:'Dry hair — 7 bundles, volume and weight are baseline values.',hand:'The hand\'s new <b>contact point</b> (orange dot). Hairs pushed by the hand stand up, and fine hairs poke out between the fingers.',
-      wet:'Мокрые волосы — пряди делятся на <b>в 2 раза</b> больше (14 шт.), объём <b>в 0,6 раза</b> меньше, вес <b>в 1,3 раза</b> больше, поэтому волосы провисают. Кончики заострены, и с них капает вода (пример).',water:'Underwater — weight nearly disappears (×0.2), so it doesn\'t sag and <b>spreads gently in all directions</b>. Drawing bubbles makes it instantly clear it\'s underwater.'}[m];}
+    ktxt(s,380,60,I[0],{fill:C.ink,weight:700,size:15});ktxt(s,380,88,'Прядей '+I[1]+'шт.',{size:13});ktxt(s,380,110,'Объём ×'+I[2],{size:13});ktxt(s,380,132,'Вес ×'+I[3],{size:13});
+    out(h).innerHTML={dry:'Сухие волосы — 7 прядей, объём и вес базовые.',hand:'Рука — новая <b>точка касания</b> (оранжевая). Сдвинутые волосы встают, а между пальцами выбиваются тонкие волоски.',
+      wet:'Мокрые волосы — пряди делятся на <b>в 2 раза</b> больше (14 шт.), объём <b>в 0,6 раза</b> меньше, вес <b>в 1,3 раза</b> больше, поэтому волосы провисают. Кончики заострены, и с них капает вода (пример).',water:'Под водой вес почти исчезает (×0.2): волосы не свисают, а мягко расходятся <b>во все стороны</b>. Пузырьки сразу покажут, что это вода.'}[m];}
   draw();};
 
 P.p4_emotion=function(h){var x=rngIn(h,'x'),e='joy',W=540,H=360;seg(h,'button[data-e]',function(b){e=b.dataset.e;draw();});
@@ -402,19 +402,19 @@ P.p4_emotion=function(h){var x=rngIn(h,'x'),e='joy',W=540,H=360;seg(h,'button[da
     headS(s,{cx:cx,cy:cy,r:r*0.95,who:'haru',col:'#b58a62',len:0,end:'flat',bang:3,vol:4,locks:0,hideLines:true,body:false});
     if(e==='sad')el('path',{d:'M'+P2(cx+4,cy-r*1.05)+' Q'+P2(cx+30,cy-r*1.05+10*X)+' '+P2(cx+18,cy-r*0.6+12*X),fill:'none',stroke:'#7a5a3a','stroke-width':3},s);
     if(e==='surprise')for(var k=0;k<5;k++){el('line',{x1:cx-40+k*20,y1:cy-r*1.15,x2:cx-48+k*24,y2:cy-r*1.15-18-X*14,stroke:'#7a5a3a','stroke-width':2},s);}
-    var nm={calm:'Обычно',joy:'Joy',anger:'Anger',surprise:'Surprise',sad:'Разочарование'}[e];ktxt(s,420,60,nm+' · exaggerated '+x.value,{fill:C.ink,weight:700});
-    out(h).innerHTML={calm:'Обычно — волосы падают под действием силы тяжести.',joy:'Joy — the whole mass puffs up lightly and round, with bouncy ends.',anger:'Anger — the hair lifts <b>from the bottom (nape) upward</b> and scatters widely.',surprise:'Surprise — fine strands bristle in all directions.',sad:'Разочарование — все кончики волос смотрят вниз, объём уменьшается, а одна прядь наверху безвольно обвисает.'}[e]+' exaggerated '+x.value+'(the more realistic the style, the smaller; Part 5 step 4).';}
+    var nm={calm:'Обычно',joy:'Joy',anger:'Гнев',surprise:'Удивление',sad:'Разочарование'}[e];ktxt(s,420,60,nm+' · утрировка '+x.value,{fill:C.ink,weight:700});
+    out(h).innerHTML={calm:'Обычно — волосы падают под действием силы тяжести.',joy:'Радость — всё округло и легко вздувается, концы пружинят.',anger:'Гнев — волосы поднимаются <b>снизу (от шеи) вверх</b> и сильно разлетаются.',surprise:'Удивление — тонкие волоски торчат во все стороны.',sad:'Разочарование — все кончики волос смотрят вниз, объём уменьшается, а одна прядь наверху безвольно обвисает.'}[e]+' Утрировка '+x.value+'(чем реалистичнее стиль, тем меньше; часть 5, шаг 4).';}
   onIn(x,draw);draw();};
 
 /* ===================== 5부 ===================== */
-var HP=[["len","① Length (reference point)",[["","— Choose —"],["chin","До подбородка, закрывает уши"],["shoulder","Длина до плеч"],["waist","Длина до талии"]]],
- ["bang","② Bangs",[["","— Choose —"],["straight","Straight bangs above the eyebrows"],["side","Чёлка, зачёсанная набок"],["eye","Длинная чёлка, закрывающая один глаз"]]],
- ["part","③ Parting · hairline",[["","— Choose —"],["center","Center parting (starting behind the hairline)"],["side","Боковой пробор (начинается за линией лба)"],["back","No parting, everything swept back"]]],
- ["vol","④ Volume · end direction",[["","— Choose —"],["out","Естественный объём, концы наружу"],["in","Естественный объём, концы внутрь"],["flat","Smooth, with straight ends"]]],
- ["lock","⑤ Bundles · grouping",[["","— Choose —"],["locks","Soft bundles + fine lines within bundles"],["pony","High ponytail (gathered at the tie point)"],["curl","Волосы, закрученные спиралью вокруг цилиндра"],["braid","Three-strand braid"]]],
- ["color","⑥ Color",[["","— Choose —"],["black","Чёрные волосы"],["blonde","Blonde"],["red","Red hair"],["silver","Серебристые волосы"],["white","Седые волосы"]]],
- ["shine","⑦ Gloss",[["","— Choose —"],["band","Блик, пересекающий направление волос"],["matte","Мягкие волосы с малым блеском"],["manga","Чёрно-белый манга-стиль: закрашено чёрным, белая полоса около 15%"]]],
- ["move","⑧ Motion",[["","— Choose —"],["still","Hangs down still"],["wind","Ветер слева, чёлка тоже вправо, концы подхватывают позже"],["wet","Мокрые волосы: разделяются на мелкие пряди и провисают"]]]];
+var HP=[["len","① Длина (опорная точка)",[["","— выбрать —"],["chin","До подбородка, закрывает уши"],["shoulder","Длина до плеч"],["waist","Длина до талии"]]],
+ ["bang","② Чёлка",[["","— выбрать —"],["straight","Прямая чёлка выше бровей"],["side","Чёлка, зачёсанная набок"],["eye","Длинная чёлка, закрывающая один глаз"]]],
+ ["part","③ Пробор и линия лба",[["","— выбрать —"],["center","Прямой пробор (начат за линией лба)"],["side","Боковой пробор (начинается за линией лба)"],["back","Всё зачёсано назад без пробора"]]],
+ ["vol","④ Объём и концы",[["","— выбрать —"],["out","Естественный объём, концы наружу"],["in","Естественный объём, концы внутрь"],["flat","Гладко, концы ровные"]]],
+ ["lock","⑤ Пряди и хвосты",[["","— выбрать —"],["locks","Мягкие пряди + тонкие линии внутри"],["pony","Высокий конский хвост (сходится в точку сбора)"],["curl","Волосы, закрученные спиралью вокруг цилиндра"],["braid","Коса из трёх прядей"]]],
+ ["color","⑥ Цвет",[["","— выбрать —"],["black","Чёрные волосы"],["blonde","Блонд"],["red","Рыжие волосы"],["silver","Серебристые волосы"],["white","Седые волосы"]]],
+ ["shine","⑦ Блеск",[["","— выбрать —"],["band","Блик, пересекающий направление волос"],["matte","Мягкие волосы с малым блеском"],["manga","Чёрно-белый манга-стиль: закрашено чёрным, белая полоса около 15%"]]],
+ ["move","⑧ Движение",[["","— выбрать —"],["still","Спокойно свисают"],["wind","Ветер слева, чёлка тоже вправо, концы подхватывают позже"],["wet","Мокрые волосы: разделяются на мелкие пряди и провисают"]]]];
 var HPEN={len:{chin:"chin-length hair that covers the ears",shoulder:"shoulder-length hair",waist:"waist-length hair"},
  bang:{straight:"straight bangs at eyebrow level",side:"side-swept bangs",eye:"long bangs hiding one eye"},
  part:{center:"a center parting that starts behind the hairline",side:"a side parting that starts behind the hairline",back:"all hair swept back with no parting"},
@@ -428,11 +428,11 @@ function hairPrompt(o){var parts=[],score=0,miss=[];HP.forEach(function(p){var k
   return {text:["Hair: "+(parts.length?parts.join(", "):"(empty)")+".",keep,neg].filter(Boolean).join("\n"),score:score,miss:miss};}
 function hairForm(host,onchange){var form=document.createElement('div');form.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 14px;width:100%';host.appendChild(form);
   HP.forEach(function(p){var l=document.createElement('label');l.innerHTML=p[1]+' <select name="'+p[0]+'">'+p[2].map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('')+'</select>';form.appendChild(l);});
-  [['keep','Fixed: face, eye color, and clothes stay the same'],['neg','Prohibited: adult 20s proportions, no text or logos']].forEach(function(q){var l=document.createElement('label');l.innerHTML='<input type="checkbox" name="'+q[0]+'"> '+q[1];form.appendChild(l);});
+  [['keep','Фиксировано: лицо, цвет глаз и одежда без изменений'],['neg','Запрет: пропорции взрослого 20+ лет, без букв и логотипов']].forEach(function(q){var l=document.createElement('label');l.innerHTML='<input type="checkbox" name="'+q[0]+'"> '+q[1];form.appendChild(l);});
   form.querySelectorAll('select,input').forEach(function(i){i.addEventListener('change',onchange);});
   return function(){var o={};HP.forEach(function(p){o[p[0]]=form.querySelector('[name='+p[0]+']').value;});o.keep=form.querySelector('[name=keep]').checked;o.neg=form.querySelector('[name=neg]').checked;return o;};}
-P.p5_hairprompt=function(h){h.innerHTML='';var get=hairForm(h,draw);var pb=document.createElement('div');pb.className='promptbox';pb.innerHTML='<b>Assembled hair sentence</b><pre aria-live="polite"></pre><button type="button" class="btn copy">Copy</button>';h.appendChild(pb);
-  function draw(){var o=get(),r=hairPrompt(o);pb.querySelector('pre').textContent=r.text;out(h).innerHTML='Чек-лист <b>'+r.score+' / 8</b>'+(r.miss.length?' — missing piece: '+r.miss.join(', '):' — eight pieces complete')+'. Fixed piece '+(o.keep?'Есть':'<b style="color:'+C.red+'">None</b> (face may change)')+' · forbidden piece '+(o.neg?'Есть':'Нет')+'.';}
+P.p5_hairprompt=function(h){h.innerHTML='';var get=hairForm(h,draw);var pb=document.createElement('div');pb.className='promptbox';pb.innerHTML='<b>Собранный текст о причёске</b><pre aria-live="polite"></pre><button type="button" class="btn copy">Копировать</button>';h.appendChild(pb);
+  function draw(){var o=get(),r=hairPrompt(o);pb.querySelector('pre').textContent=r.text;out(h).innerHTML='Чек-лист <b>'+r.score+' / 8</b>'+(r.miss.length?' — не хватает: '+r.miss.join(', '):' — все восемь фрагментов собраны')+'. Фрагмент фиксации '+(o.keep?'Есть':'<b style="color:'+C.red+'">отсутствует</b> (лицо может измениться)')+' · фрагмент запретов '+(o.neg?'Есть':'Нет')+'.';}
   draw();};
 
 P.p5_mask=function(h){var c=ctl(h),bot=rngIn(h,'bot'),wid=rngIn(h,'wid'),ln=rngIn(h,'len'),chk=c.querySelector('input[type=checkbox]'),W=512,H=768;
@@ -444,8 +444,8 @@ P.p5_mask=function(h){var c=ctl(h),bot=rngIn(h,'bot'),wid=rngIn(h,'wid'),ln=rngI
     el('ellipse',{cx:256,cy:250,rx:70,ry:90,fill:SKIN,stroke:INK,'stroke-width':3},s);[-1,1].forEach(function(d){el('ellipse',{cx:256+d*28,cy:255,rx:9,ry:13,fill:EYE.haru},s);});
     var mask=el('g',{opacity:0.5},s);el('rect',{x:x0,y:y0,width:mw,height:y1-y0,fill:C.orange},mask);if(prot)el('ellipse',{cx:256,cy:255,rx:70,ry:90,fill:'#fbfcfd'},s).setAttribute('opacity','0.55');
     var area=mw*(y1-y0)-(prot?Math.PI*70*90:0),tot=W*H,ratio=area/tot*100;var cut=y1<wigB;
-    out(h).innerHTML='Covered area ≈ '+Math.round(area).toLocaleString('ko-KR')+' ÷ total 512 × 768 = 393,216 → <b>'+f2(ratio,1)+'%</b> is drawn again. '+
-      (cut?'<b style="color:'+C.red+'">The new wig is longer than the coverage area</b> and ends abruptly at the bottom (widen the lower coverage). ':'There\'s plenty of room for the new wig. ')+(prot?'Лицо не входит в зону закрытия и остаётся открытым.':'<b style="color:'+C.red+'">Covers the face</b> and may change eye color and face shape (Part 6 f8).')+' Dotted line = space the new wig will occupy.';}
+    out(h).innerHTML='Площадь маски ≈ '+Math.round(area).toLocaleString('ko-KR')+' ÷ всё 512 × 768 = 393,216 → <b>'+f2(ratio,1)+'%</b> будет перерисовано. '+
+      (cut?'<b style="color:'+C.red+'">Новый парик длиннее маски</b> и снизу обрывается, как срезанный (расширьте маску вниз). ':'Места для нового парика достаточно. ')+(prot?'Лицо не входит в зону закрытия и остаётся открытым.':'<b style="color:'+C.red+'">Маска задела и лицо</b>: цвет глаз и форма лица могут измениться (часть 6, f8).')+' Пунктир = место нового парика.';}
   [bot,wid,ln].forEach(function(i){onIn(i,draw);});chk.addEventListener('change',draw);draw();};
 
 P.p5_vfx=function(h){var g=rngIn(h,'g'),f=rngIn(h,'f'),cl=rngIn(h,'c'),ku=rngIn(h,'k'),W=540,H=360;var cv=canvasOf(h,W,H),ctx=cv.getContext('2d');
@@ -454,28 +454,28 @@ P.p5_vfx=function(h){var g=rngIn(h,'g'),f=rngIn(h,'f'),cl=rngIn(h,'c'),ku=rngIn(
     for(var i=0;i<ng;i++){var t=(i+0.5)/ng,gx=150+t*240,gy=90-Math.sin(t*Math.PI)*60;function curve(dx0,dk){var pts=[];for(var j=0;j<=20;j++){var u=j/20;pts.push([gx+dx0*(1-u*Cl)+Math.sin(u*Math.PI*6+dk)*K*14*u,gy+u*240]);}return pts;}
       var thin=Math.min(10,Math.round(F/200));for(var q=0;q<thin;q++){var pp=curve((rr()-0.5)*26,rr()*6);ctx.strokeStyle='rgba(170,125,85,.55)';ctx.lineWidth=1;ctx.beginPath();pp.forEach(function(p_,k){if(k)ctx.lineTo(p_[0],p_[1]);else ctx.moveTo(p_[0],p_[1]);});ctx.stroke();}
       var gp=curve(0,0);ctx.strokeStyle='#6b4430';ctx.lineWidth=3.2;ctx.beginPath();gp.forEach(function(p_,k){if(k)ctx.lineTo(p_[0],p_[1]);else ctx.moveTo(p_[0],p_[1]);});ctx.stroke();}
-    var tot=G*F;ctx.fillStyle=C.ink;ctx.font='700 14px '+KFONT;ctx.fillText('Strands drawn '+tot.toLocaleString('ko-KR'),20,330);ctx.fillText('Computation '+f2(G/200,2)+'×',300,330);
-    out(h).innerHTML='Strand count = '+G+' × '+F+' = <b>'+tot.toLocaleString('ko-KR')+'</b> · computation scales with guide count, relative to the baseline (200) '+f2(G/200,2)+'× · mass '+cl.value+(Cl<0.2?' — spread evenly and looks like cotton wool':Cl>0.6?' — the bundles are clear':'')+' · curly '+ku.value+'.';}
+    var tot=G*F;ctx.fillStyle=C.ink;ctx.font='700 14px '+KFONT;ctx.fillText('Рисуемых волосков '+tot.toLocaleString('ko-KR'),20,330);ctx.fillText('Объём расчётов '+f2(G/200,2)+'×',300,330);
+    out(h).innerHTML='Число волосков = '+G+' × '+F+' = <b>'+tot.toLocaleString('ko-KR')+'</b> · объём вычислений растёт с числом направляющих; от базового (200) это '+f2(G/200,2)+' раз · сбивка в комки '+cl.value+(Cl<0.2?' — расходятся равномерно, похоже на ком ваты':Cl>0.6?' — пряди чёткие':'')+' · кудри '+ku.value+'.';}
   [g,f,cl,ku].forEach(function(i){onIn(i,draw);});draw();};
 
-var STYLEL={pixel:[4,0,'Пиксель-арт'],anime:[12,1,'Аниме-стиль'],semireal:[30,1,'Semi-realistic'],photo:[60,2,'Реалистичный стиль']};
+var STYLEL={pixel:[4,0,'Пиксель-арт'],anime:[12,1,'Аниме-стиль'],semireal:[30,1,'Полуреализм'],photo:[60,2,'Реалистичный стиль']};
 P.p5_style=function(h){var st='anime',W=540,H=330;seg(h,'button[data-s]',function(b){st=b.dataset.s;draw();});
   function draw(){var s=svgOf(h,W,H),S=STYLEL[st];el('rect',{x:0,y:0,width:W,height:H,fill:'#fbfcfd'},s);
     var o=headS(s,{cx:200,cy:130,r:66,who:'sia',col:HC.blonde,len:7,end:'in',bang:4,vol:10,wave:6,locks:S[0],inner:S[1],shine:0.55,innerW:st==='photo'?0.6:0.9,outfit:'#34363F'});
     if(st==='pixel')s.setAttribute('shape-rendering','crispEdges');if(st==='photo'){for(var i=0;i<14;i++){el('path',{d:'M'+P2(140+i*9,70)+' q '+(i%2?6:-6)+',-14 '+(i%2?2:-3)+',-22',fill:'none',stroke:'#c9a96c','stroke-width':0.8},s);}}
     el('line',{x1:110,y1:o.top+(130+66*0.2-o.top)*0.45,x2:290,y2:o.top+(130+66*0.2-o.top)*0.45,stroke:C.orange,'stroke-width':1,'stroke-dasharray':'4 4'},s);ktxt(s,20,o.top+(130+66*0.2-o.top)*0.45-6,'Высота блика (без изменений)',{size:12,fill:C.orange});
-    ktxt(s,400,60,S[2],{fill:C.ink,weight:700,size:15});ktxt(s,400,86,'Bundles '+S[0]+'pcs',{size:13});ktxt(s,400,108,'Inner lines in bundles '+S[1]+'pcs',{size:13});
-    out(h).innerHTML=S[2]+' — bundle <b>'+S[0]+'pcs</b>, inner lines in bundles '+S[1]+'pcs'+(st==='photo'?' + scattered fine strands':'')+'. Gloss band height and hair flow are the same across all four art styles (example ranges: pixel 3–5, anime 8–15, semi-realistic 20–40).';}
+    ktxt(s,400,60,S[2],{fill:C.ink,weight:700,size:15});ktxt(s,400,86,'Прядей '+S[0]+'шт.',{size:13});ktxt(s,400,108,'Линий в пряди '+S[1]+'шт.',{size:13});
+    out(h).innerHTML=S[2]+' — прядей <b>'+S[0]+' шт.</b>, линий в пряди '+S[1]+'шт.'+(st==='photo'?' + разлетевшиеся тонкие волоски':'')+'. Высота полосы блеска и поток волос одинаковы во всех четырёх стилях (примерные диапазоны: пиксель 3~5, аниме 8~15, полуреализм 20~40).';}
   draw();};
 
 /* ===================== 6부 ===================== */
-var CHECK=['① Framework (hairline · parting · volume)','② Bundles · flow (contact points · tie point)','③ Color · gloss','④ Motion (wind · weight · emotion)','⑤ Fixed · coverage area'];
-var FAILAT=[0,0,1,1,2,3,3,4];var FAILWHY=['The parting starts in front of the hairline and divides the forehead.','With zero volume, the wig stuck to the scalp.','Drawn strand by strand without bundles, it became a wire tangle.','The bundles did not converge at the tie point.','Блеск нанесён полосами вдоль направления прядей.','There are two wind directions — only the bangs are opposite.','Волосы мокрые, но пряди, объём и вес остались прежними.','The coverage area covers the face and there was no fixed piece.'];
+var CHECK=['① Скелет (линия лба, пробор, объём)','② Пряди и поток (касание, сбор)','③ Цвет и блеск','④ Движение (ветер, вес, эмоции)','⑤ Фиксация и маска'];
+var FAILAT=[0,0,1,1,2,3,3,4];var FAILWHY=['Пробор начинается перед линией лба и рассекает лоб.','Объём равен 0, и парик прилип к коже головы.','Без прядей, по волоску, получился пучок проволоки.','Пряди не сошлись в точку сбора.','Блеск нанесён полосами вдоль направления прядей.','Два направления ветра: чёлка летит против остальных.','Волосы мокрые, но пряди, объём и вес остались прежними.','Маска накрыла лицо, а фрагмента фиксации не было.'];
 P.p6_check=function(h){var c=ctl(h),sel=c.querySelector('select');h.innerHTML='';var list=document.createElement('div');list.style.cssText='display:flex;flex-direction:column;gap:6px';h.appendChild(list);var done=0;
   function build(){list.innerHTML='';done=0;CHECK.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='btn';b.style.textAlign='left';b.textContent=t;b.addEventListener('click',function(){press(i,b);});list.appendChild(b);});out(h).innerHTML='Проверьте чек-лист, нажимая <b>сверху вниз</b>.';}
-  function press(i,b){var f=+sel.value,at=FAILAT[f];if(i!==done){out(h).innerHTML='In order! First <b>'+CHECK[done]+'</b>. This is the order from big principles to small expressions.';return;}
-    if(i<at){b.style.borderColor=C.green;b.style.background='#ecf7ef';b.textContent=CHECK[i]+' — pass';done++;out(h).innerHTML=CHECK[i]+' Passed. Moving to the next item.';}
-    else{b.style.borderColor=C.red;b.style.background='#fdeceb';b.textContent=CHECK[i]+' — stuck here';done=99;out(h).innerHTML='<b>'+CHECK[i]+'</b> first failed at: '+FAILWHY[f]+' below failure card f'+(f+1)+'смотрите на фрагмент, который нужно исправить.';}}
+  function press(i,b){var f=+sel.value,at=FAILAT[f];if(done>=99)return;if(i!==done){out(h).innerHTML='По порядку! Сначала <b>'+CHECK[done]+'</b>. Порядок — от крупных принципов к мелким деталям.';return;}
+    if(i<at){b.style.borderColor=C.green;b.style.background='#ecf7ef';b.textContent=CHECK[i]+' — пройдено';done++;out(h).innerHTML=CHECK[i]+' пройдено. К следующему пункту.';}
+    else{b.style.borderColor=C.red;b.style.background='#fdeceb';b.textContent=CHECK[i]+' — здесь сбой';done=99;out(h).innerHTML='<b>'+CHECK[i]+'</b> — здесь первый сбой: '+FAILWHY[f]+' Ниже карточка сбоя f'+(f+1)+'смотрите на фрагмент, который нужно исправить.';}}
   sel.addEventListener('change',build);build();};
 function board(el_,items){el_.innerHTML=items.map(function(it){return '<div class="'+(it[2]?'good':'bad')+'"><span>'+it[0]+'</span><b>'+it[1]+'</b></div>';}).join('');}
 function say(el_,lines){el_.innerHTML=lines.map(function(l){return '<div class="line"><img src="../assets/chars/'+l[0]+'_'+l[1]+'.webp" alt="" width="48" height="48"><div class="bub"><b>'+l[2]+'</b>'+l[3]+'</div></div>';}).join('');}
@@ -488,8 +488,8 @@ function practice(){var root=document.getElementById('practice');if(!root)return
   tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t);});});var hsh=(location.hash||'').slice(1);show([].some.call(scenes,function(s){return s.id===hsh;})?hsh:'salon');
   salon();windT();workshop();desk();}
 function wire(S,f){var st={touched:false};S.querySelectorAll('input,select').forEach(function(i){i.addEventListener(i.tagName==='SELECT'||i.type==='checkbox'?'change':'input',function(){st.touched=true;f(st);});});f(st);}
-var RULE={"lively": "Length 5 or less + ends outward + bangs 6 or less + not half-up", "calm": "Ends inward + length 3–8 + bangs 7 or less + not a ponytail", "neat": "Straight ends + bangs 6 or less + wave 3 or less + (tied or length 5 or less)", "mystic": "Чёлка 9 и выше (закрывает один глаз) + концы прямые и внутрь + волна 4 и ниже", "glam": "Волна 6 и выше + объём 2,5 см и больше + длина 6 и выше"};
-var ORDN={lively:'Оживлённо',calm:'Спокойно',neat:'Neatly',mystic:'Mysteriously',glam:'Ярко'};
+var RULE={"lively": "Длина ≤5 + концы наружу + чёлка ≤6 + не мальвинка", "calm": "Концы внутрь + длина 3–8 + чёлка ≤7 + не конский хвост", "neat": "Ровные концы + чёлка ≤6 + волна ≤3 + (хвост или длина ≤5)", "mystic": "Чёлка 9 и выше (закрывает один глаз) + концы прямые и внутрь + волна 4 и ниже", "glam": "Волна 6 и выше + объём 2,5 см и больше + длина 6 и выше"};
+var ORDN={lively:'Оживлённо',calm:'Спокойно',neat:'Опрятно',mystic:'Таинственно',glam:'Ярко'};
 /* 인상 판정(예시 규칙) */
 function impressions(o){var m=[];if(o.bang>=9&&(o.end==='flat'||o.end==='in')&&o.wave<=4)m.push('mystic');
   if(o.len<=5&&o.end==='out'&&o.bang<=6&&o.tie!=='half')m.push('lively');
@@ -499,57 +499,57 @@ function impressions(o){var m=[];if(o.bang>=9&&(o.end==='flat'||o.end==='in')&&o
 function salon(){var S=document.getElementById('salon');if(!S)return;var q=function(n){return S.querySelector('[name='+n+']');};
   wire(S,function(st){var o={order:q('order').value,len:+q('len').value,end:q('end').value,bang:+q('bang').value,vol:+q('vol').value,tie:q('tie').value,part:+q('part').value,wave:+q('wave').value};
     var im=impressions(o),ok=o.part>=0&&o.vol>=1,hit=im.indexOf(o.order)>=0;
-    board(S.querySelector('.board'),[['Заказ',ORDN[o.order],true],['Читаемое впечатление',im.length?im.map(function(k){return {lively:'Оживлённость',calm:'Спокойствие',neat:'Neat',mystic:'Mystery',glam:'Яркий'}[k];}).join('·'):'Размытость',hit],['Length',lenName(o.len),true],['Putting on the wig',ok?'Correct':(o.part<0?'Parting in front of the forehead':'Insufficient volume'),ok]]);
-    var s=el('svg',{viewBox:'0 0 360 320',role:'img','aria-label':'A wig in a salon mirror'});var g1=S.querySelector('.g1');g1.innerHTML='';g1.appendChild(s);el('rect',{x:0,y:0,width:360,height:320,fill:'#fbfcfd'},s);
+    board(S.querySelector('.board'),[['Заказ',ORDN[o.order],true],['Читаемое впечатление',im.length?im.map(function(k){return {lively:'Оживлённость',calm:'Спокойствие',neat:'опрятно',mystic:'Тайна',glam:'Яркий'}[k];}).join('·'):'Размытость',hit],['Длина',lenName(o.len),true],['Надевание парика',ok?'Верно':(o.part<0?'Пробор перед лбом':'Мало объёма'),ok]]);
+    var s=el('svg',{viewBox:'0 0 360 320',role:'img','aria-label':'Парик в зеркале салона'});var g1=S.querySelector('.g1');g1.innerHTML='';g1.appendChild(s);el('rect',{x:0,y:0,width:360,height:320,fill:'#fbfcfd'},s);
     headS(s,{cx:180,cy:110,r:52,who:'haru',col:HC.bob,len:o.len,end:o.end,bang:o.bang,vol:o.vol*5.9,tie:o.tie,tieH:6,part:o.tie==='none'?o.part:null,wave:o.wave*1,locks:7,inner:1});
     var s2=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'Полоса оценки впечатления'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s2);
     Object.keys(ORDN).forEach(function(k,i){var on=im.indexOf(k)>=0;el('rect',{x:90,y:14+i*36,width:on?240:30,height:24,rx:5,fill:on?(k===o.order?C.teal:'#9fd8cf'):'#e3e8ee'},s2);ktxt(s2,84,31+i*36,ORDN[k],{size:12.5,anchor:'end',fill:C.ink});});
     var M=[o.order==='lively'&&hit&&ok,o.order==='mystic'&&hit&&ok,o.order==='neat'&&hit&&o.part>=2&&o.vol>=1];if(st.touched)missions(S.querySelector('.missions'),M,true);
-    say(S.querySelector('.talk'),[['doctor','e10','Doctor','Заказ — \\\''+ORDN[o.order]+'\'. '+(hit?'Читается так, как заказано.':'Пока что читается иначе, чем заказано.')],['haru','e10','Помощник',lenName(o.len)+', ends '+{out:'Outward',in:'Внутрь',flat:'Прямые'}[o.end]+', bangs '+o.bang+(o.bang>=9?'(covers one eye)':'')+', volume '+o.vol+'cm. Silhouette width 16 + 2 × '+o.vol+' = '+f2(16+2*o.vol,1)+'cm.'],
-      ['fruitfly','e09','Дрозофила','Правило оценки (пример): \\\''+ORDN[o.order]+'\' = '+RULE[o.order]+'. A properly fitted wig = parting at least 0 cm back + volume at least 1 cm.'],['x2','e09','Оценочная группа X2',o.part<0?'The parting is in front of the hairline. The forehead looks split.':o.vol<1?'The volume is under 1 cm. It looks like a helmet.':'Линия лба и объём уложены правильно.'],['jupanbot','e16','AbaBot',hit?'The customer is smiling!':'If I switch to a size larger wig… no, that\'s not it!']]);});}
+    say(S.querySelector('.talk'),[['doctor','e10','Доктор','Заказ — \\\''+ORDN[o.order]+'\'. '+(hit?'Читается так, как заказано.':'Пока что читается иначе, чем заказано.')],['haru','e10','Помощник',lenName(o.len)+', конец '+{out:'снаружи',in:'Внутрь',flat:'Прямые'}[o.end]+', чёлка '+o.bang+(o.bang>=9?'(закрыт один глаз)':'')+', объём '+o.vol+'см. Ширина силуэта 16 + 2 × '+o.vol+' = '+f2(16+2*o.vol,1)+'cm.'],
+      ['fruitfly','e09','Дрозофила','Правило оценки (пример): \\\''+ORDN[o.order]+'\' = '+RULE[o.order]+'. Верно надетый парик = пробор на 0 см или дальше + объём от 1 см.'],['x2','e09','Оценочная группа X2',o.part<0?'Пробор перед линией лба. Лоб выглядит расколотым.':o.vol<1?'Объём меньше 1 см. Похоже на шлем.':'Линия лба и объём уложены правильно.'],['jupanbot','e16','АбаБот',hit?'Клиент смеётся!':'Если взять парик на размер больше… нет, значит!']]);});}
 function windT(){var S=document.getElementById('wind');if(!S)return;var q=function(n){return S.querySelector('[name='+n+']');};var W=360,H=320;
   wire(S,function(st){var w=+q('wind').value,L=+q('len').value,sf=+q('stiff').value,wet=q('wet').checked;
     var Sd=settle(new Strands(hairRoots(6,18,0.5),L,12),{g:wet?1.3:1,wind:windForce(w,wet),stiff:stiffOf(sf)},600),dx=Sd.tipDx(),lag=L/150*24;
-    board(S.querySelector('.board'),[['End displacement',f2(dx,1)+'cm',dx>0],['Wind force (wind speed²)',f2(w*w,2),true],['Number of delayed frames',f2(lag,0)+'шт.',true],['Намокание',wet?'Weight 1.3×':'Diamond',true]]);
-    var g1=S.querySelector('.g1');g1.innerHTML='';var cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.style.cssText='width:100%;border-radius:10px';cv.setAttribute('role','img');cv.setAttribute('aria-label','Wind tunnel strand drawing');g1.appendChild(cv);var ctx=cv.getContext('2d');
+    board(S.querySelector('.board'),[['Смещение концов',f2(dx,1)+'cm',dx>0],['Сила ветра (скорость²)',f2(w*w,2),true],['Кадров задержки',f2(lag,0)+'шт.',true],['Намокание',wet?'Вес ×1.3':'Сухие',true]]);
+    var g1=S.querySelector('.g1');g1.innerHTML='';var cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.style.cssText='width:100%;border-radius:10px';cv.setAttribute('role','img');cv.setAttribute('aria-label','Пряди в аэротрубе');g1.appendChild(cv);var ctx=cv.getContext('2d');
     ctx.fillStyle='#fbfcfd';ctx.fillRect(0,0,W,H);var sc=Math.min(3.6,230/L);Sd.draw(ctx,sc,140,60,wet?'#6b4430':'#c9a47a',wet?4:6);headCanvas(ctx,140,80,38,wet?'#6b4430':'#c9a47a');
     for(var i=0;i<Math.round(w*2);i++){ctx.strokeStyle='rgba(36,88,214,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(10,40+i*26);ctx.lineTo(40+w*8,40+i*26);ctx.stroke();}
-    var s2=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'End displacement bar'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s2);
-    [['End displacement',clamp(dx,0,50)/50,C.teal],['Wind force',clamp(w*w,0,25)/25,C.blue],['Number of delayed frames',clamp(lag,0,10)/10,C.orange]].forEach(function(b,i){el('rect',{x:90,y:30+i*50,width:240*b[1],height:26,rx:5,fill:b[2]},s2);ktxt(s2,84,48+i*50,b[0],{size:12.5,anchor:'end',fill:C.ink});});
+    var s2=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'Шкала смещения концов'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s2);
+    [['Смещение концов',clamp(dx,0,50)/50,C.teal],['Сила ветра',clamp(w*w,0,25)/25,C.blue],['Кадров задержки',clamp(lag,0,10)/10,C.orange]].forEach(function(b,i){el('rect',{x:90,y:30+i*50,width:240*b[1],height:26,rx:5,fill:b[2]},s2);ktxt(s2,84,48+i*50,b[0],{size:12.5,anchor:'end',fill:C.ink});});
     var M=[w>=3&&dx>=25&&!wet,w>=3&&sf>=7&&dx<12&&!wet,wet&&w>=2&&dx<10];if(st.touched)missions(S.querySelector('.missions'),M,true);
-    say(S.querySelector('.talk'),[['doctor','e10','Doctor','Wind '+w+', force = wind speed² = '+f2(w*w,2)+'. '+(wet?'Намокнув, волосы становятся тяжелее, пряди слипаются и меньше развеваются.':'The ends move the most.')],['fruitfly','e09','Дрозофила','Calculated value (example): side force = 0.12 × wind speed²'+(wet?' × 0.6 (area the bundle gathers)':'')+' = '+f2(windForce(w,wet),3)+', weight '+(wet?'1.3':'1')+', stiffness '+sf+' → computes 12 strand segments over 600 steps and measures end displacement from the settled shape.'],['haru','e10','Помощник',L+'cm wig ends '+f2(dx,1)+'cm fly away. When turning the head '+L+' ÷ 150 × 24 ≈ '+f2(lag,0)+'подхватывают позже.'],
-      ['x3','e24','Оценочная группа X3',dx>=25?'Развеваются сильнее, чем капли с моего капюшона!':dx<5?'Almost no sway. Stronger wind?':'Gently swaying.'],['jupanbot','e16','AbaBot',sf>=7?'So stiff it holds like a board!':'Нам говорили, что нельзя наклонять всё целиком!']]);});}
+    say(S.querySelector('.talk'),[['doctor','e10','Доктор','Ветер '+w+', сила = скорость ветра² = '+f2(w*w,2)+'. '+(wet?'Намокнув, волосы становятся тяжелее, пряди слипаются и меньше развеваются.':'сильнее всего движутся концы.')],['fruitfly','e09','Дрозофила','Расчёт (пример): боковая сила = 0.12 × скорость²'+(wet?' × 0.6 (площадь слипшейся пряди)':'')+' = '+f2(windForce(w,wet),3)+', вес '+(wet?'1.3':'1')+', жёсткость '+sf+' → прядь из 12 звеньев просчитывается 600 раз, и по итоговой форме измеряется смещение конца.'],['haru','e10','Помощник',L+'cm: кончики парика разлетаются на '+f2(dx,1)+'cm. При повороте головы — '+L+' ÷ 150 × 24 ≈ '+f2(lag,0)+'подхватывают позже.'],
+      ['x3','e24','Оценочная группа X3',dx>=25?'Развеваются сильнее, чем капли с моего капюшона!':dx<5?'Почти не колышутся. Ветер посильнее?':'Легонько колышутся.'],['jupanbot','e16','АбаБот',sf>=7?'Жёсткие, держатся как доска!':'Нам говорили, что нельзя наклонять всё целиком!']]);});}
 function workshop(){var S=document.getElementById('workshop');if(!S)return;var touched=false;var get=hairForm(S.querySelector('.ow'),function(){touched=true;upd();});var job=S.querySelector('[name=job]');job.addEventListener('change',function(){touched=true;upd();});
   function upd(){var o=get();var r=hairPrompt(o);S.querySelector('.g1 pre').textContent=r.text;var jobOk={swap:o.keep&&!!o.len,wind:o.move==='wind'&&!!o.lock,manga:!!o.color&&!!o.shine}[job.value];
-    board(S.querySelector('.board'),[['Чек-лист',r.score+' / 8',r.score===8],['Соответствие запрошенной ситуации',jobOk?'Correct':'Insufficient',jobOk],['Fixed (face)',o.keep?'Есть':'Нет',o.keep],['Age notation',o.neg?'Adult specified':'Нет',o.neg]]);
+    board(S.querySelector('.board'),[['Чек-лист',r.score+' / 8',r.score===8],['Соответствие запрошенной ситуации',jobOk?'Верно':'Не хватает',jobOk],['Фиксация (лицо)',o.keep?'Есть':'Нет',o.keep],['Указание возраста',o.neg?'Явно взрослый':'Нет',o.neg]]);
     var s=el('svg',{viewBox:'0 0 360 270',role:'img','aria-label':'Полоса чек-листа'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s);HP.forEach(function(p,i){var ok=!!o[p[0]];el('rect',{x:110,y:10+i*31,width:ok?220:40,height:20,rx:4,fill:ok?C.teal:'#e3e8ee'},s);ktxt(s,104,25+i*31,p[1],{size:11.5,anchor:'end',fill:C.ink});});
     var M=[r.score===8,job.value==='wind'&&o.move==='wind'&&!!o.lock,o.color==='black'&&(o.shine==='band'||o.shine==='manga')&&/band/.test(r.text)];if(touched)missions(S.querySelector('.missions'),M,true);
-    say(S.querySelector('.talk'),[['doctor','e10','Doctor','Запрошенная ситуация: '+job.options[job.selectedIndex].text+'. '+(jobOk?'Содержит нужный фрагмент.':'Не хватает фрагмента, без которого в этой ситуации не обойтись.')],['haru','e10','Помощник','Чек-лист '+r.score+' / 8'+(r.miss.length?', missing: '+r.miss.join(', '):'!')],['fruitfly','e09','Дрозофила',o.keep?'With a fixed piece, only the wig changes and the face stays.':'Without a fixed piece, changing the wig may change the face too (Part 6 f8).'],['jupanbot','e16','AbaBot',r.score===8?'Восемь фрагментов собраны! На этот раз победа за мной!':'Остались фрагменты! Заполню их по одному!']]);}
-  var cp=S.querySelector('.copy');if(cp)cp.addEventListener('click',function(){var t=S.querySelector('.g1 pre').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){cp.textContent='Copied';},function(){cp.textContent='Выделите и скопируйте вручную';});});upd();}
-var DESK_CA=['Parting position (hairline)','No volume','No bundles (single strands)','Ignores the tie point','Направление блеска','Two wind directions','Вес мокрых волос','Coverage area excessive'];
-var DESK_SYM=['The parting line runs past the bangs up over the forehead','The wig fits the skull so tightly it looks like a swim cap','Hair covered by hundreds of thin lines looks like gray wire','Хвост, но волосы на макушке свисают вниз, как распущенные прямые','Белый блик проведён вертикальными полосами вдоль направления волос','Back hair blows right, bangs blow left','Сцена с промокшими волосами, но они выглядят пушистыми и сухими','Only the wig was changed, but eye color and face shape changed'];
+    say(S.querySelector('.talk'),[['doctor','e10','Доктор','Запрошенная ситуация: '+job.options[job.selectedIndex].text+'. '+(jobOk?'Содержит нужный фрагмент.':'Не хватает фрагмента, без которого в этой ситуации не обойтись.')],['haru','e10','Помощник','Чек-лист '+r.score+' / 8'+(r.miss.length?', не хватает: '+r.miss.join(', '):'!')],['fruitfly','e09','Дрозофила',o.keep?'Фрагмент фиксации есть: сменится только парик, а лицо останется.':'Без фрагмента фиксации вместе с париком может измениться и лицо (часть 6, f8).'],['jupanbot','e16','АбаБот',r.score===8?'Восемь фрагментов собраны! На этот раз победа за мной!':'Остались фрагменты! Заполню их по одному!']]);}
+  var cp=S.querySelector('.copy');if(cp)cp.addEventListener('click',function(){var t=S.querySelector('.g1 pre').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){cp.textContent='Скопировано';},function(){cp.textContent='Выделите и скопируйте вручную';});});upd();}
+var DESK_CA=['Место пробора (линия лба)','Нет объёма','Нет прядей (по волоску)','Точка сбора забыта','Направление блеска','Два ветра','Вес мокрых волос','Слишком большая маска'];
+var DESK_SYM=['Пробор прочерчен сквозь чёлку прямо по лбу','Парик облепил череп, как шапочка для плавания','Волосы из сотен тонких линий похожи на серую проволоку','Хвост, но волосы на макушке свисают вниз, как распущенные прямые','Белый блик проведён вертикальными полосами вдоль направления волос','Задние пряди летят вправо, а чёлка — влево','Сцена с промокшими волосами, но они выглядят пушистыми и сухими','Меняли только парик, а цвет глаз и форма лица стали другими'];
 function desk(){var S=document.getElementById('desk');if(!S)return;var CA=DESK_CA,SYM=DESK_SYM;
   var cur=0,streak=0,seen={},wrong=0,right=0,touched=false;var r=rng(Date.now()%9999+1);
   function next(){cur=Math.floor(r()*8);S.querySelector('.sym').textContent='Симптом: '+SYM[cur];var o=S.querySelector('.opts');o.innerHTML='';
     var opts=[cur];while(opts.length<4){var k=Math.floor(r()*8);if(opts.indexOf(k)<0)opts.push(k);}opts.sort(function(){return r()-.5;});
     opts.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=CA[k];b.addEventListener('click',function(){touched=true;if(k===cur){streak++;right++;seen[cur]=1;b.classList.add('ok');setTimeout(next,500);}else{streak=0;wrong++;b.classList.add('no');}upd();});o.appendChild(b);});}
-  function upd(){var n=Object.keys(seen).length;board(S.querySelector('.board'),[['Серия правильных ответов',streak,streak>=3],['Correct type',n+' / 8',n===8],['Correct',right,right>0],['Ошибка',wrong,wrong===0]]);
+  function upd(){var n=Object.keys(seen).length;board(S.querySelector('.board'),[['Серия правильных ответов',streak,streak>=3],['Угадано типов',n+' / 8',n===8],['Угадано',right,right>0],['Ошибка',wrong,wrong===0]]);
     var M=[streak>=3,n===8,right>=5&&wrong===0];if(touched)missions(S.querySelector('.missions'),M,true);
-    var s=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'Correct failure type'});var g=S.querySelector('.g2');g.innerHTML='';g.appendChild(s);CA.forEach(function(t,i){el('rect',{x:16+(i%4)*86,y:20+Math.floor(i/4)*90,width:78,height:70,rx:8,fill:seen[i]?'#e8f6ec':'#f2f4f7',stroke:seen[i]?C.green:'#d5dbe2'},s);ktxt(s,55+(i%4)*86,60+Math.floor(i/4)*90,'f'+(i+1)+(seen[i]?' ✓':''),{size:14,anchor:'middle',fill:seen[i]?C.green:C.muted,weight:700});});
-    say(S.querySelector('.talk'),[['doctor','e10','Doctor','Order: framework → bundles · flow → color · gloss → motion → fixed · coverage.'],['haru','e10','Помощник','Серия '+streak+'pcs, correct type '+n+' / it\'s 8.'],['x1','e09','Оценочная группа X1',wrong?'Ошибки можно повторить в карточках неудач части 6.':'Пока ошибок нет! Первое впечатление хорошее.'],['jupanbot','e16','AbaBot',streak>=3?'Серия правильных ответов! Это моя неудачная работа, я её хорошо знаю!':'I\'ll get the next question right!']]);}
+    var s=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'Угаданные типы сбоев'});var g=S.querySelector('.g2');g.innerHTML='';g.appendChild(s);CA.forEach(function(t,i){el('rect',{x:16+(i%4)*86,y:20+Math.floor(i/4)*90,width:78,height:70,rx:8,fill:seen[i]?'#e8f6ec':'#f2f4f7',stroke:seen[i]?C.green:'#d5dbe2'},s);ktxt(s,55+(i%4)*86,60+Math.floor(i/4)*90,'f'+(i+1)+(seen[i]?' ✓':''),{size:14,anchor:'middle',fill:seen[i]?C.green:C.muted,weight:700});});
+    say(S.querySelector('.talk'),[['doctor','e10','Доктор','Порядок: скелет → пряди и поток → цвет и блеск → движение → фиксация и маска.'],['haru','e10','Помощник','Серия '+streak+', угадано типов '+n+' / it\'s 8.'],['x1','e09','Оценочная группа X1',wrong?'Ошибки можно повторить в карточках неудач части 6.':'Пока ошибок нет! Первое впечатление хорошее.'],['jupanbot','e16','АбаБот',streak>=3?'Серия правильных ответов! Это моя неудачная работа, я её хорошо знаю!':'Следующую задачу угадаю я!']]);}
   next();upd();}
 
 /* 프롬프트 복사 버튼(직접 만들기 실습·5부 조립기) */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.promptbox .copy');if(!b||b.closest('#workshop'))return;var pre=b.parentNode.querySelector('pre');if(!pre)return;var t=pre.textContent;
-  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';},function(){b.textContent='Выделите и скопируйте вручную';});else b.textContent='Выделите и скопируйте вручную';});
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Скопировано';},function(){b.textContent='Выделите и скопируйте вручную';});else b.textContent='Выделите и скопируйте вручную';});
 /* ===================== 퀴즈·지식 색인·꾸러미 ===================== */
 function quiz(q){var ans=+q.getAttribute('data-ans');var fb=q.querySelector('.fb');var OK=q.querySelector('.qok'),NO=q.querySelector('.qno');q.querySelectorAll('.opts button').forEach(function(b,i){b.addEventListener('click',function(){q.querySelectorAll('.opts button').forEach(function(x){x.classList.remove('ok','no');});b.classList.add(i===ans?'ok':'no');fb.innerHTML=i===ans?'⭕ '+OK.innerHTML:'❌ '+NO.innerHTML;});});}
-function kg(){var raw=document.getElementById('kg-raw');var mount=document.getElementById('kg-mount');if(!raw||!mount)return;var K=JSON.parse(raw.textContent);
-  mount.innerHTML='<input class="kg-search" type="search"><div class="kg-list"></div>';var list=mount.querySelector('.kg-list'),inp=mount.querySelector('input');inp.placeholder='Find the concept (e.g., shadow, wrinkle, intensity)';inp.setAttribute('aria-label','Поиск по индексу знаний');
-  var TY={Concept:'Concept',Method:'Method',Analogy:'Analogy',Application:'Применение',OpenQuestion:'Открытый вопрос'};var pre=document.body.getAttribute('data-root')||'';
-  function render(){var qv=inp.value.trim().toLowerCase();list.innerHTML=K.nodes.filter(function(n){return !qv||(n.label.ko+' '+n.label.en+' '+((n.definition||{}).ko||'')).toLowerCase().indexOf(qv)>=0;}).map(function(n){
-    var nb=K.edges.filter(function(e){return e.s===n.id||e.o===n.id;}).map(function(e){var o=e.s===n.id?e.o:e.s;var m=K.nodes.filter(function(x){return x.id===o;})[0];return m?m.label.ko:'';}).filter(Boolean);
-    return '<div class="kg-item"><span class="t">'+(TY[n.type]||n.type)+'</span><b>'+n.label.ko+'</b><span class="muted">'+n.label.en+'</span><div>'+((n.definition||{}).ko||'')+'</div>'+(nb.length?'<div class="muted" style="font-size:12.5px">Neighbor: '+nb.join(', ')+'</div>':'')+'<a href="'+pre+n.page+n.anchor+'">Go to explanation →</a></div>';}).join('');}
+function kg(){var raw=document.getElementById('kg-raw');var mount=document.getElementById('kg-mount');if(!raw||!mount)return;var K=JSON.parse(raw.textContent);var LG=(document.documentElement.lang||'ko').slice(0,2);function tx(o){o=o||{};return o[LG]||o.en||o.ko||'';}
+  mount.innerHTML='<input class="kg-search" type="search"><div class="kg-list"></div>';var list=mount.querySelector('.kg-list'),inp=mount.querySelector('input');inp.placeholder='Поиск понятий (напр.: тень, складки, сила)';inp.setAttribute('aria-label','Поиск по индексу знаний');
+  var TY={Concept:'понятие',Method:'метод',Analogy:'Аналогия',Application:'Применение',OpenQuestion:'Открытый вопрос'};var pre=document.body.getAttribute('data-root')||'';
+  function render(){var qv=inp.value.trim().toLowerCase();list.innerHTML=K.nodes.filter(function(n){return !qv||(n.label.ko+' '+n.label.en+' '+tx(n.label)+' '+tx(n.definition||{ko:''})).toLowerCase().indexOf(qv)>=0;}).map(function(n){
+    var nb=K.edges.filter(function(e){return e.s===n.id||e.o===n.id;}).map(function(e){var o=e.s===n.id?e.o:e.s;var m=K.nodes.filter(function(x){return x.id===o;})[0];return m?tx(m.label):'';}).filter(Boolean);
+    return '<div class="kg-item"><span class="t">'+(TY[n.type]||n.type)+'</span><b>'+tx(n.label)+'</b><span class="muted">'+(tx(n.label)===n.label.en?'':n.label.en)+'</span><div>'+tx(n.definition||{ko:''})+'</div>'+(nb.length?'<div class="muted" style="font-size:12.5px">Рядом: '+nb.join(', ')+'</div>':'')+'<a href="'+pre+n.page+n.anchor+'">К объяснению →</a></div>';}).join('');}
   inp.addEventListener('input',render);render();var ex=document.getElementById('export-mount');if(!ex)return;
   ex.innerHTML='<div class="exp-btns"><button class="btn" data-x="json">kg.json</button><button class="btn" data-x="ld">JSON-LD</button><button class="btn" data-x="ttl">Turtle (Protégé)</button><button class="btn" data-x="csv">CSV (Neo4j·Gephi)</button><button class="btn" data-x="bib">BibTeX</button><button class="btn" data-x="ris">RIS</button></div>';
   function dl(name,text,type){var b=new Blob([text],{type:type||'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
@@ -566,4 +566,35 @@ function boot(){document.querySelectorAll('[data-panel]').forEach(function(h){va
   document.querySelectorAll('.quiz').forEach(quiz);kg();practice();
   var pr=document.getElementById('prog');if(pr)window.addEventListener('scroll',function(){var d=document.documentElement;pr.style.width=(100*d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight))+'%';},{passive:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+/* ---------- 외국어판: 그림 안 글자가 상자·옆 글자·그림 밖으로 넘치면 글자 크기만 줄인다 ---------- */
+(function(){
+  var T=0;
+  function bb(e){try{return e.getBBox();}catch(x){return null;}}
+  function shrink(t,k){var b=+t.dataset.fs0||parseFloat(getComputedStyle(t).fontSize)||12;t.dataset.fs0=b;var c=parseFloat(t.style.fontSize)||b;t.style.fontSize=Math.max(b*0.55,c*k).toFixed(2)+'px';}
+  function one(svg){
+    var vb=svg.viewBox&&svg.viewBox.baseVal;if(!vb||!vb.width||!svg.getClientRects().length)return;
+    var ts=[].slice.call(svg.querySelectorAll('text')).filter(function(t){return !t.closest('[transform],defs')&&t.textContent.trim().length>1;});if(!ts.length)return;
+    var rs=[].slice.call(svg.querySelectorAll('rect')).filter(function(r){return !r.closest('[transform],defs');}).map(bb).filter(function(r){return r&&r.width>24&&r.height>12&&r.height<90&&r.width<vb.width*0.8;});
+    ts.forEach(function(t){t.style.fontSize='';
+      var b=bb(t);if(!b||!b.width)return;
+      var L=vb.x+2,R=vb.x+vb.width-2,an=getComputedStyle(t).textAnchor,x=an==='middle'?b.x+b.width/2:an==='end'?b.x+b.width:b.x;
+      var room=an==='middle'?2*Math.min(x-L,R-x):an==='end'?x-L:R-x;if(room>20&&b.width>room)shrink(t,room/b.width);
+      b=bb(t);var cy=b.y+b.height/2;
+      rs.forEach(function(r){if(cy<r.y||cy>r.y+r.height||x<r.x-1||x>r.x+r.width+1)return;if(an!=='middle'&&b.width>r.width*2.2)return;
+        var w=an==='middle'?2*Math.min(x-r.x,r.x+r.width-x)-4:an==='end'?x-r.x-3:r.x+r.width-x-3;
+        if(w>r.width*0.5&&b.width>w){shrink(t,w/b.width);b=bb(t);}});
+    });
+    for(var n=0;n<3;n++){var B=ts.map(bb),hit=false;
+      for(var i=0;i<ts.length;i++)for(var j=i+1;j<ts.length;j++){var p=B[i],q=B[j];if(!p||!q)continue;
+        var oy=Math.min(p.y+p.height,q.y+q.height)-Math.max(p.y,q.y),ox=Math.min(p.x+p.width,q.x+q.width)-Math.max(p.x,q.x);
+        if(oy>Math.min(p.height,q.height)*0.5&&ox>-4&&ox<Math.min(p.width,q.width)*0.9){var k=Math.max(0.7,1-(ox+6)/(p.width+q.width));shrink(ts[i],k);shrink(ts[j],k);B[i]=bb(ts[i]);B[j]=bb(ts[j]);hit=true;}}
+      if(!hit)break;}
+  }
+  function run(){T=0;document.querySelectorAll('svg[viewBox]').forEach(function(s){if(s.querySelector('text'))one(s);});}
+  function ask(){if(!T)T=requestAnimationFrame(run);}
+  ['input','change','click'].forEach(function(e){document.addEventListener(e,ask);});
+  window.addEventListener('load',function(){ask();setTimeout(ask,400);});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ask);
+  if('IntersectionObserver' in window)document.addEventListener('DOMContentLoaded',function(){var o=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;}))ask();});document.querySelectorAll('.panel,.scene').forEach(function(p){o.observe(p);});});
 })();
